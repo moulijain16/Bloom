@@ -1,0 +1,181 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { useCart } from "@/components/CartContext";
+import { useWishlist } from "@/components/WishlistContext";
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Shop", href: "/shop" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
+];
+
+// Top navigation bar with brand mark, primary links, search bar, utility icons, and mobile menu.
+export default function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const { itemCount, isLoaded: cartLoaded } = useCart();
+  const { productIds, isLoaded: wishlistLoaded } = useWishlist();
+
+  function handleSearchSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    setMobileOpen(false);
+    router.push(
+      trimmed ? `/shop?search=${encodeURIComponent(trimmed)}` : "/shop"
+    );
+  }
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[#B08D57]/45 bg-[#FAF7F2]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-10">
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="inline-flex items-center justify-center p-1.5 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:hidden"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? (
+            <X className="h-5 w-5" strokeWidth={1.5} />
+          ) : (
+            <Menu className="h-5 w-5" strokeWidth={1.5} />
+          )}
+        </button>
+
+        {/* Brand logo */}
+        <Link
+          href="/"
+          className="font-serif text-2xl font-normal tracking-tight text-[#222222] transition-colors hover:text-[#6B1E2E] sm:text-[28px]"
+        >
+          Bloom
+        </Link>
+
+        {/* Desktop navigation links */}
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : link.href === "/shop" && pathname.startsWith("/shop");
+
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`border-b pb-0.5 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E] ${
+                  isActive ? "border-[#B08D57]" : "border-transparent"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Search bar and utility icons */}
+        <div className="flex items-center gap-3 sm:gap-5">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="hidden items-center border-b border-[#D6CFC3] pb-1 transition-colors focus-within:border-[#6B1E2E] md:flex"
+            role="search"
+          >
+            <Search
+              className="mr-2 h-4 w-4 text-[#5C5752]"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search pieces"
+              aria-label="Search pieces"
+              className="w-36 bg-transparent text-xs text-[#222222] placeholder-[#7A746C] focus:outline-none lg:w-44"
+            />
+          </form>
+
+          <Link
+            href="/wishlist"
+            aria-label={`Wishlist${wishlistLoaded ? `, ${productIds.length} items` : ""}`}
+            className="relative p-1.5 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+          >
+            <Heart className="h-5 w-5" strokeWidth={1.5} />
+            {wishlistLoaded && productIds.length > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6B1E2E] px-1 text-[9px] font-medium leading-none text-[#FAF7F2]">
+                {productIds.length > 99 ? "99+" : productIds.length}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            href="/cart"
+            aria-label={`Shopping bag${cartLoaded ? `, ${itemCount} items` : ""}`}
+            className="relative p-1.5 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+          >
+            <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
+            {cartLoaded && itemCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6B1E2E] px-1 text-[9px] font-medium leading-none text-[#FAF7F2]">
+                {itemCount > 99 ? "99+" : itemCount}
+              </span>
+            )}
+          </Link>
+        </div>
+      </div>
+
+      {/* Mobile navigation drawer */}
+      {mobileOpen && (
+        <div className="border-t border-[#B08D57]/45 bg-[#FAF7F2] px-4 py-6 sm:px-6 lg:hidden">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="mb-6 flex items-center border-b border-[#D6CFC3] pb-2 focus-within:border-[#6B1E2E]"
+            role="search"
+          >
+            <Search
+              className="mr-2.5 h-4 w-4 text-[#5C5752]"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search kurtis, dresses, sarees"
+              aria-label="Search pieces"
+              className="w-full bg-transparent text-sm text-[#222222] placeholder-[#7A746C] focus:outline-none"
+            />
+          </form>
+
+          <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
+            {NAV_LINKS.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : link.href === "/shop" && pathname.startsWith("/shop");
+
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`border-b pb-3 text-sm uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E] ${
+                    isActive ? "border-[#B08D57]" : "border-[#EDE8DF]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

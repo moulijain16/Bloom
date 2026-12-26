@@ -1,0 +1,232 @@
+[
+  {
+    "id": "1",
+    "name": "Chanderi Straight Kurti",
+    "slug": "chanderi-straight-kurti",
+    "price": 2450,
+    "category": "Kurtis",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["Ivory", "Deep Maroon", "Sand"],
+    "description": "Handwoven Chanderi cotton-silk kurti cut in a relaxed straight silhouette with fine pintuck detailing along the placket.",
+    "image": "/images/products/kurti-1-white-front.jpg",
+    "colorImages": {
+      "Ivory": [
+        "/images/products/kurti-1-white-front.jpg",
+        "/images/products/kurti-1-white-detail.png"
+      ],
+      "Deep Maroon": [
+        "/images/products/kuti-1-red-front.png",
+        "/images/products/kurti-1-red-detail.png"
+      ]
+    }
+  },
+  {
+    "id": "2",
+    "name": "Mulmul A-Line Kurti",
+    "slug": "mulmul-a-line-kurti",
+    "price": 1950,
+    "category": "Kurtis",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": ["Oatmeal", "Terracotta"],
+    "description": "Breathable double-layered cotton mulmul kurti with three-quarter sleeves and subtle tonal embroidery at the cuffs.",
+    "image": "/images/products/kurti-2-white-front.png",
+    "colorImages": {
+      "Oatmeal": ["/images/products/kurti-2-white-front.png"]
+    }
+  },
+  {
+    "id": "3",
+    "name": "Linen Anarkali Kurti",
+    "slug": "linen-anarkali-kurti",
+    "price": 3200,
+    "category": "Kurtis",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["Deep Maroon", "Warm Stone"],
+    "description": "Flared panel kurti tailored from washed European linen with a clean mandarin collar and side-seam pockets.",
+    "image": "/images/products/kurti-3-maroon-front.png",
+    "colorImages": {
+      "Deep Maroon": ["/images/products/kurti-3-maroon-front.png"]
+    }
+  },
+  {
+    "id": "4",
+    "name": "Pleated Linen Midi Dress",
+    "slug": "pleated-linen-midi-dress",
+    "price": 3850,
+    "category": "Dresses",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["Soft Pink", "White"],
+    "description": "Mid-calf dress shaped with soft waist pleats, a square neckline, and an adjustable tie back for an effortless drape.",
+    "image": "/images/products/dress-1-softpink-front.png",
+    "colorImages": {
+      "Soft Pink": [
+        "/images/products/dress-1-softpink-front.png",
+        "/images/products/dress-1-softpink-detail.png"
+      ],
+      "White": [
+        "/images/products/dress-1-white-front.png",
+        "/images/products/dress-1-white-detail.png"
+      ]
+    }
+  },
+  {
+    "id": "5",
+    "name": "Wrap Poplin Shirt Dress",
+    "slug": "wrap-poplin-shirt-dress",
+    "price": 3400,
+    "category": "Dresses",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": ["Deep Maroon", "Olive"],
+    "description": "Crisp organic cotton poplin wrap dress featuring a structured collar, dropped shoulders, and wide cuffed sleeves.",
+    "image": "/images/products/dress-2-maroon-front.png",
+    "colorImages": {
+      "Deep Maroon": [
+        "/images/products/dress-2-maroon-front.png",
+        "/images/products/dress-2-maroon-detail.png"
+      ],
+      "Olive": [
+        "/images/products/dress-2-olive-front.png",
+        "/images/products/dress-2-olive-detail.png"
+      ]
+    }
+  },
+  {
+    "id": "6",
+    "name": "Tiered Handloom Maxi Dress",
+    "slug": "tiered-handloom-maxi-dress",
+    "price": 4100,
+    "category": "Dresses",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["Black", "Pitch"],
+    "description": "Full-length tiered dress crafted from lightweight slub cotton, finished with delicate gathers and a breathable voile lining.",
+    "image": "/images/products/dress-3-black-front.png",
+    "colorImages": {
+      "Black": [
+        "/images/products/dress-3-black-front.png",
+        "/images/products/dress-3-black-detail.png"
+      ],
+      "Pitch": [
+        "/images/products/dress-3-pitch-front.png",
+        "/images/products/dress-3-pitch-detail.png"
+      ]
+    }
+  },
+  {
+    "id": "7",
+    "name": "Structured Linen Crop Top",
+    "slug": "structured-linen-crop-top",
+    "price": 1650,
+    "category": "Tops",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["Black", "Lavender", "White"],
+    "description": "Boxy cropped blouse in mid-weight flax linen with horn buttons down the back and clean bound seams.",
+    "image": "/images/products/top-1-black-front.png",
+    "colorImages": {
+      "Black": ["/images/products/top-1-black-front.png"],
+      "Lavender": ["/images/products/top-1-lavender-front.png"],
+      "White": ["/images/products/top-1-white-front.png"]
+    }
+  },
+  {
+    "id": "8",
+    "name": "Gathered Cotton Peplum Top",
+    "slug": "gathered-cotton-peplum-top",
+    "price": 1850,
+    "category": "Tops",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["Chocolate", "Deep Maroon"],
+    "description": "Softly gathered cotton cambric top with a scooped neckline and subtle volume through the hem.",
+    "image": "/images/products/top-2-chocolate-front.png",
+    "colorImages": {
+      "Chocolate": [
+        "/images/products/top-2-chocolate-front.png",
+        "/images/products/top-2-chocolate-detail.png"
+      ],
+      "Deep Maroon": [
+        "/images/products/top-2-maroon-front.png",
+        "/images/products/top-2-maroon-detail.png"
+      ]
+    }
+  },
+  {
+    "id": "9",
+    "name": "Silk-Blend Tie Neck Blouse",
+    "slug": "silk-blend-tie-neck-blouse",
+    "price": 2300,
+    "category": "Tops",
+    "sizes": ["S", "M", "L"],
+    "colors": ["Burgundy", "Beige", "Black", "Blue", "Ivory"],
+    "description": "Fluid viscose-silk blouse detailed with a slender scarf collar and tailored button cuffs for day-to-evening wear.",
+    "image": "/images/products/top-3-bargendy-front.png",
+    "colorImages": {
+      "Burgundy": ["/images/products/top-3-bargendy-front.png"],
+      "Beige": ["/images/products/top-3-beize-front.png"],
+      "Black": ["/images/products/top-3-black-front.png"],
+      "Blue": ["/images/products/top-3-blue-front.png"],
+      "Ivory": ["/images/products/top-3-ivory-front.png"]
+    }
+  },
+  {
+    "id": "10",
+    "name": "Tissue Organza Zari Saree",
+    "slug": "tissue-organza-zari-saree",
+    "price": 6800,
+    "category": "Sarees",
+    "sizes": ["Free Size"],
+    "colors": ["Red", "Off-White"],
+    "description": "Sheer woven tissue organza saree framed by a fine zari border and paired with an unstitched raw silk blouse piece.",
+    "image": "/images/products/saree-1-red-front.png",
+    "colorImages": {
+      "Red": [
+        "/images/products/saree-1-red-front.png",
+        "/images/products/saree-1-red-detail.png"
+      ],
+      "Off-White": [
+        "/images/products/saree-1-offwhite-front.png",
+        "/images/products/saree-1-offwhite-detail.png"
+      ]
+    }
+  },
+  {
+    "id": "11",
+    "name": "Maheshwari Silk Cotton Saree",
+    "slug": "maheshwari-silk-cotton-saree",
+    "price": 5400,
+    "category": "Sarees",
+    "sizes": ["Free Size"],
+    "colors": ["Maroon", "White"],
+    "description": "Lightweight Maheshwari weave featuring a reversible geometric border and delicate stripes along the pallu.",
+    "image": "/images/products/saree-2-maroon-front.png",
+    "colorImages": {
+      "Maroon": [
+        "/images/products/saree-2-maroon-front.png",
+        "/images/products/saree-2-maroon-detail.png"
+      ],
+      "White": [
+        "/images/products/saree-2-white-front.png",
+        "/images/products/saree-2-white-detail.png"
+      ]
+    }
+  },
+  {
+    "id": "12",
+    "name": "Handspun Khadi Border Saree",
+    "slug": "handspun-khadi-border-saree",
+    "price": 4950,
+    "category": "Sarees",
+    "sizes": ["Free Size"],
+    "colors": ["Green", "White"],
+    "description": "Textured handspun cotton khadi saree accented with a minimal contrast selvedge and hand-knotted tassels.",
+    "image": "/images/products/saree-3-green-front.png",
+    "colorImages": {
+      "Green": [
+        "/images/products/saree-3-green-front.png",
+        "/images/products/saree-3-green-detail.png"
+      ],
+      "White": [
+        "/images/products/saree-3-white-front.png",
+        "/images/products/saree-3-white-detail.png"
+      ]
+    }
+  }
+]

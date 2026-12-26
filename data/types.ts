@@ -1,0 +1,14 @@
+export type ProductCategory = "Kurtis" | "Dresses" | "Tops" | "Sarees";
+
+export interface Product {
+  id: string;
+  name: string;
+  slug: string;
+  price: number;
+  category: ProductCategory;
+  sizes: string[];
+  colors: string[];
+  description: string;
+  image: string | null;
+  colorImages?: Record<string, string[]>;
+}
