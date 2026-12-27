@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 // Resolves all existing colorImages paths on the server and drops colors without existing images.
 function resolveProductColorImages(
-  colorImages?: Record<string, string[]>
+  colorImages?: Partial<Record<string, string[]>>
 ): Record<string, string[]> | undefined {
   if (!colorImages) {
     return undefined;
@@ -26,6 +26,10 @@ function resolveProductColorImages(
 
   const resolved: Record<string, string[]> = {};
   for (const [color, paths] of Object.entries(colorImages)) {
+    if (!Array.isArray(paths)) {
+      continue;
+    }
+
     const existing = paths
       .map((itemPath) => resolveImage(itemPath))
       .filter((itemPath): itemPath is string => itemPath !== null);

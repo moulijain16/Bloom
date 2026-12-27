@@ -85,7 +85,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
             {CATEGORY_OPTIONS.map((category) => (
               <label
                 key={category}
-                className="flex cursor-pointer items-center gap-2.5 text-sm text-[#222222]"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -113,7 +113,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
             {PRICE_RANGE_OPTIONS.map((option) => (
               <label
                 key={option.key}
-                className="flex cursor-pointer items-center gap-2.5 text-sm text-[#222222]"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -144,7 +144,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
             {SIZE_OPTIONS.map((size) => (
               <label
                 key={size}
-                className="flex cursor-pointer items-center gap-2.5 text-sm text-[#222222]"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -172,7 +172,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
             {allColors.map((color) => (
               <label
                 key={color}
-                className="flex cursor-pointer items-center gap-2.5 text-sm text-[#222222]"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -196,7 +196,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
           <button
             type="button"
             onClick={clearAllFilters}
-            className="w-full rounded-[2px] border border-[#222222] px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E]"
+            className="min-h-11 w-full rounded-[2px] border border-[#222222] px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
           >
             Clear all filters
           </button>
@@ -244,7 +244,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#D6CFC3] px-3.5 py-2 text-xs uppercase tracking-[0.15em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:hidden"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[#D6CFC3] px-3.5 py-2 text-xs uppercase tracking-[0.15em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:hidden"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Filters
@@ -275,7 +275,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                     sort: e.target.value as SortOption,
                   })
                 }
-                className="rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3 py-2 text-xs text-[#222222] transition-colors focus:border-[#6B1E2E] focus:outline-none"
+                className="min-h-11 rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3 py-2 text-xs text-[#222222] transition-colors focus:border-[#6B1E2E] focus:outline-none lg:min-h-0"
               >
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -322,7 +322,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-6 inline-flex items-center justify-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
               >
                 Clear filters
               </button>
@@ -346,7 +346,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="p-1 text-[#222222] hover:text-[#6B1E2E]"
+                className="flex h-11 w-11 items-center justify-center text-[#222222] hover:text-[#6B1E2E]"
               >
                 <X className="h-5 w-5" strokeWidth={1.5} />
               </button>

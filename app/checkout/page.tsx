@@ -259,7 +259,7 @@ export default function CheckoutPage() {
               Payment method
             </legend>
             <div className="mt-4 space-y-3">
-              <label className="flex cursor-pointer items-center gap-3 text-sm text-[#5C5752]">
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[#5C5752]">
                 <input
                   type="radio"
                   name="paymentMethod"
@@ -270,7 +270,7 @@ export default function CheckoutPage() {
                 />
                 Cash on delivery
               </label>
-              <label className="flex cursor-pointer items-center gap-3 text-sm text-[#5C5752]">
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[#5C5752]">
                 <input
                   type="radio"
                   name="paymentMethod"
@@ -296,7 +296,7 @@ export default function CheckoutPage() {
           )}
           <button
             type="submit"
-            className="w-full rounded-[2px] bg-[#6B1E2E] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] sm:w-auto sm:min-w-56"
+            className="min-h-12 w-full rounded-[2px] bg-[#6B1E2E] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] sm:w-auto sm:min-w-56 lg:min-h-0"
           >
             Place order
           </button>

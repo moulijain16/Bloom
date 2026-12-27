@@ -10,5 +10,5 @@ export interface Product {
   colors: string[];
   description: string;
   image: string | null;
-  colorImages?: Record<string, string[]>;
+  colorImages?: Partial<Record<string, string[]>>;
 }

@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-// Minimal editorial footer with brand note, category links, and studio contact details.
 export default function Footer() {
   return (
     <footer
@@ -8,7 +7,7 @@ export default function Footer() {
       className="border-t border-[#B08D57]/45 bg-[#FAF7F2] text-[#222222]"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5">
           <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
@@ -24,9 +23,14 @@ export default function Footer() {
 
           <div>
             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
-              Collections
+              Shop
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
+              <li>
+                <Link href="/shop" className="transition-colors hover:text-[#6B1E2E]">
+                  All pieces
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/shop?category=Kurtis"
@@ -64,39 +68,39 @@ export default function Footer() {
 
           <div>
             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
-              House
+              Help
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
               <li>
                 <Link
-                  href="/"
+                  href="/shipping"
                   className="transition-colors hover:text-[#6B1E2E]"
                 >
-                  Home
+                  Shipping
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/shop"
+                  href="/returns"
                   className="transition-colors hover:text-[#6B1E2E]"
                 >
-                  New Arrivals
+                  Returns &amp; exchanges
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/orders"
+                  href="/faq"
                   className="transition-colors hover:text-[#6B1E2E]"
                 >
-                  My Orders
+                  FAQ
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#about"
+                  href="/privacy"
                   className="transition-colors hover:text-[#6B1E2E]"
                 >
-                  Our Craft
+                  Privacy
                 </Link>
               </li>
             </ul>
@@ -104,12 +108,50 @@ export default function Footer() {
 
           <div>
             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
-              Studio
+              About
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
-              <li>studio@bloomatelier.com</li>
+              <li>
+                <Link href="/about" className="transition-colors hover:text-[#6B1E2E]">
+                  Our story
+                </Link>
+              </li>
+              <li>
+                <Link href="/orders" className="transition-colors hover:text-[#6B1E2E]">
+                  My orders
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+              Contact
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
+              <li>
+                <Link href="/contact" className="transition-colors hover:text-[#6B1E2E]">
+                  Contact the studio
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="mailto:studio@bloomatelier.com"
+                  className="transition-colors hover:text-[#6B1E2E]"
+                >
+                  studio@bloomatelier.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+912248902180"
+                  className="transition-colors hover:text-[#6B1E2E]"
+                >
+                  +91 22 4890 2180
+                </a>
+              </li>
               <li>14 Kala Ghoda Lane, Mumbai</li>
-              <li>Mon – Sat, 10:00 – 19:00</li>
+              <li>Mon – Sat, 10:00 am – 7:00 pm</li>
             </ul>
           </div>
         </div>

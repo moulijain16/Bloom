@@ -48,7 +48,7 @@ export default function WishlistView({ products }: { products: Product[] }) {
           </p>
           <Link
             href="/shop"
-            className="mt-7 inline-flex rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+            className="mt-7 inline-flex min-h-11 items-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
           >
             Explore the collection
           </Link>

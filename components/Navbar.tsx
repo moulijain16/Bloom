@@ -39,7 +39,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center p-1.5 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center text-[#222222] transition-colors hover:text-[#6B1E2E] lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
         >
@@ -84,7 +84,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3 sm:gap-5">
           <form
             onSubmit={handleSearchSubmit}
-            className="hidden items-center border-b border-[#D6CFC3] pb-1 transition-colors focus-within:border-[#6B1E2E] md:flex"
+            className="hidden min-h-11 items-center border-b border-[#D6CFC3] pb-1 transition-colors focus-within:border-[#6B1E2E] md:flex lg:min-h-0"
             role="search"
           >
             <Search
@@ -98,14 +98,14 @@ export default function Navbar() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search pieces"
               aria-label="Search pieces"
-              className="w-36 bg-transparent text-xs text-[#222222] placeholder-[#7A746C] focus:outline-none lg:w-44"
+              className="min-h-11 w-36 bg-transparent text-xs text-[#222222] placeholder-[#7A746C] focus:outline-none lg:min-h-0 lg:w-44"
             />
           </form>
 
           <Link
             href="/wishlist"
             aria-label={`Wishlist${wishlistLoaded ? `, ${productIds.length} items` : ""}`}
-            className="relative p-1.5 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+            className="relative inline-flex h-11 w-11 items-center justify-center text-[#222222] transition-colors hover:text-[#6B1E2E] lg:h-8 lg:w-8"
           >
             <Heart className="h-5 w-5" strokeWidth={1.5} />
             {wishlistLoaded && productIds.length > 0 && (
@@ -118,7 +118,7 @@ export default function Navbar() {
           <Link
             href="/cart"
             aria-label={`Shopping bag${cartLoaded ? `, ${itemCount} items` : ""}`}
-            className="relative p-1.5 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+            className="relative inline-flex h-11 w-11 items-center justify-center text-[#222222] transition-colors hover:text-[#6B1E2E] lg:h-8 lg:w-8"
           >
             <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
             {cartLoaded && itemCount > 0 && (
@@ -149,7 +149,7 @@ export default function Navbar() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search kurtis, dresses, sarees"
               aria-label="Search pieces"
-              className="w-full bg-transparent text-sm text-[#222222] placeholder-[#7A746C] focus:outline-none"
+              className="min-h-11 w-full bg-transparent text-sm text-[#222222] placeholder-[#7A746C] focus:outline-none"
             />
           </form>
 
@@ -165,7 +165,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`border-b pb-3 text-sm uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E] ${
+                  className={`min-h-11 border-b pb-3 text-sm uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E] ${
                     isActive ? "border-[#B08D57]" : "border-[#EDE8DF]"
                   }`}
                 >

@@ -63,14 +63,14 @@ export default function HomePage() {
             <div className="mt-8 flex items-center gap-6">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-3 rounded-[2px] bg-[#6B1E2E] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors duration-300 hover:bg-[#541623]"
+                className="inline-flex min-h-11 items-center gap-3 rounded-[2px] bg-[#6B1E2E] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors duration-300 hover:bg-[#541623] lg:min-h-0"
               >
                 Shop Now
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Link>
               <Link
                 href="#categories"
-                className="border-b border-[#222222] pb-1 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E]"
+                className="inline-flex min-h-11 items-center border-b border-[#222222] pb-1 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
               >
                 View Categories
               </Link>

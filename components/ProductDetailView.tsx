@@ -238,7 +238,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                         setCartFeedback(null);
                       }
                     }}
-                    className={`min-w-[3rem] rounded-[2px] border px-3.5 py-2 text-xs uppercase tracking-[0.12em] transition-colors ${
+                    className={`min-h-11 min-w-[3rem] rounded-[2px] border px-3.5 py-2 text-xs uppercase tracking-[0.12em] transition-colors lg:min-h-0 ${
                       isSelected
                         ? "border-[#6B1E2E] bg-[#6B1E2E] text-[#FAF7F2]"
                         : "border-[#D6CFC3] bg-transparent text-[#222222] hover:border-[#6B1E2E] hover:text-[#6B1E2E]"
@@ -276,7 +276,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                       hasColorImage ? "" : " (image unavailable)"
                     }`}
                     title={`${color}${hasColorImage ? "" : " (image unavailable)"}`}
-                    className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40 lg:h-7 lg:w-7 ${
                       isSelected
                         ? "border-[#6B1E2E] ring-1 ring-[#6B1E2E]"
                         : "border-[#C9C1B4] enabled:hover:border-[#6B1E2E]"
@@ -302,7 +302,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
-                className="px-3 py-3 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+                className="min-h-11 min-w-11 px-3 py-3 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
               >
                 <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
               </button>
@@ -313,7 +313,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
                 aria-label="Increase quantity"
-                className="px-3 py-3 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+                className="min-h-11 min-w-11 px-3 py-3 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
               >
                 <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
               </button>

@@ -45,7 +45,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               : `Add ${product.name} to wishlist`
           }
           aria-pressed={isSaved}
-          className="absolute right-2 top-2 z-10 rounded-full bg-[#FAF7F2]/90 p-2 text-[#6B1E2E] shadow-sm transition-colors hover:bg-[#FAF7F2]"
+          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#FAF7F2]/90 text-[#6B1E2E] shadow-sm transition-colors hover:bg-[#FAF7F2] lg:h-8 lg:w-8"
         >
           <Heart
             className="h-4 w-4"

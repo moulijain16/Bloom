@@ -53,7 +53,7 @@ export default function CartPage() {
           </p>
           <Link
             href="/shop"
-            className="mt-7 inline-flex rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+            className="mt-7 inline-flex min-h-11 items-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
           >
             Explore the collection
           </Link>
@@ -107,7 +107,7 @@ export default function CartPage() {
                           )
                         }
                         aria-label={`Decrease ${item.name} quantity`}
-                        className="px-2.5 py-2 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+                        className="min-h-11 min-w-11 px-2.5 py-2 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
                       >
                         <Minus className="h-3 w-3" strokeWidth={1.5} />
                       </button>
@@ -125,7 +125,7 @@ export default function CartPage() {
                           )
                         }
                         aria-label={`Increase ${item.name} quantity`}
-                        className="px-2.5 py-2 text-[#222222] transition-colors hover:text-[#6B1E2E]"
+                        className="min-h-11 min-w-11 px-2.5 py-2 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
                       >
                         <Plus className="h-3 w-3" strokeWidth={1.5} />
                       </button>
@@ -135,7 +135,7 @@ export default function CartPage() {
                       onClick={() =>
                         removeFromCart(item.id, item.size, item.color)
                       }
-                      className="inline-flex items-center gap-1.5 text-xs text-[#6E6860] transition-colors hover:text-[#6B1E2E]"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs text-[#6E6860] transition-colors hover:text-[#6B1E2E] lg:min-h-0"
                       aria-label={`Remove ${item.name} from cart`}
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -185,7 +185,7 @@ export default function CartPage() {
             </div>
             <Link
               href="/checkout"
-              className="mt-7 flex w-full items-center justify-center rounded-[2px] bg-[#6B1E2E] px-5 py-3.5 text-center text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+              className="mt-7 flex min-h-11 w-full items-center justify-center rounded-[2px] bg-[#6B1E2E] px-5 py-3.5 text-center text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
             >
               Proceed to checkout
             </Link>
