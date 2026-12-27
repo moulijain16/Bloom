@@ -1,11 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { useCart } from "@/components/CartContext";
 import { useWishlist } from "@/components/WishlistContext";
+import { createClient } from "@/lib/supabase/client";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -20,8 +22,63 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [accountRole, setAccountRole] = useState<"customer" | "admin" | null>(
+    null
+  );
   const { itemCount, isLoaded: cartLoaded } = useCart();
   const { productIds, isLoaded: wishlistLoaded } = useWishlist();
+
+  useEffect(() => {
+    const supabase = createClient();
+    let isMounted = true;
+
+    async function loadAccountRole(userId: string | null) {
+      if (!userId) {
+        if (isMounted) setAccountRole(null);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Unable to load the signed-in user's role.", error);
+      }
+      if (isMounted) {
+        setAccountRole(data?.role === "admin" ? "admin" : "customer");
+      }
+    }
+
+    supabase.auth
+      .getUser()
+      .then(({ data, error }) => {
+        if (error && error.name !== "AuthSessionMissingError") {
+          console.error("Unable to check the current user.", error);
+        }
+        return loadAccountRole(data.user?.id ?? null);
+      })
+      .catch((error: unknown) => {
+        console.error("Unable to check the current user.", error);
+      });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      void loadAccountRole(session?.user.id ?? null);
+    });
+
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const accountHref = accountRole === null
+    ? `/login?next=${encodeURIComponent(pathname || "/")}`
+    : "/account";
 
   function handleSearchSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -78,6 +135,14 @@ export default function Navbar() {
               </Link>
             );
           })}
+          {accountRole === "admin" && (
+            <Link
+              href="/admin"
+              className="border-b border-transparent pb-0.5 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E]"
+            >
+              Admin
+            </Link>
+          )}
         </nav>
 
         {/* Search bar and utility icons */}
@@ -127,6 +192,13 @@ export default function Navbar() {
               </span>
             )}
           </Link>
+          <Link
+            href={accountHref}
+            aria-label={accountRole === null ? "Log in" : "My account"}
+            className="inline-flex h-11 w-11 items-center justify-center text-[#222222] transition-colors hover:text-[#6B1E2E] lg:h-8 lg:w-8"
+          >
+            <UserRound className="h-5 w-5" strokeWidth={1.5} />
+          </Link>
         </div>
       </div>
 
@@ -173,6 +245,22 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <Link
+              href={accountHref}
+              onClick={() => setMobileOpen(false)}
+              className="min-h-11 border-b border-[#EDE8DF] pb-3 text-sm uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E]"
+            >
+              {accountRole === null ? "Login" : "Account"}
+            </Link>
+            {accountRole === "admin" && (
+              <Link
+                href="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="min-h-11 border-b border-[#EDE8DF] pb-3 text-sm uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E]"
+              >
+                Admin
+              </Link>
+            )}
           </nav>
         </div>
       )}
