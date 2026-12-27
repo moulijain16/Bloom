@@ -2,11 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import EditorialImage from "@/components/EditorialImage";
 import ProductCard from "@/components/ProductCard";
-import productsData from "@/data/products.json";
 import { resolveImage } from "@/data/resolveImage";
-import { Product } from "@/data/types";
-
-const rawProducts = productsData as Product[];
+import { getStorefrontProducts } from "@/lib/products";
 
 const CATEGORIES = [
   {
@@ -32,16 +29,15 @@ const CATEGORIES = [
 ] as const;
 
 // Home page featuring the editorial hero banner, category showcase, brand note, and New Arrivals grid.
-export default function HomePage() {
+export default async function HomePage() {
   const heroImage = resolveImage("/images/hero");
   const categories = CATEGORIES.map((category) => ({
     ...category,
     resolvedImage: resolveImage(category.image),
   }));
-  const products = rawProducts.map((product) => ({
-    ...product,
-    image: product.image ? resolveImage(product.image) : null,
-  }));
+  const products = (await getStorefrontProducts()).filter(
+    (product) => product.isNew
+  );
 
   return (
     <div>

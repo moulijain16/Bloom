@@ -8,7 +8,10 @@ export interface Product {
   category: ProductCategory;
   sizes: string[];
   colors: string[];
+  colorHex?: Partial<Record<string, string>>;
   description: string;
   image: string | null;
   colorImages?: Partial<Record<string, string[]>>;
+  stock?: number;
+  isNew?: boolean;
 }

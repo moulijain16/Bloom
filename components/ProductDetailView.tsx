@@ -265,7 +265,10 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 const isSelected = selectedColor === color;
                 const hasColorImage =
                   (product.colorImages?.[color]?.length ?? 0) > 0;
-                const swatchHex = COLOR_HEX_MAP[color] ?? "#D6CFC3";
+                const swatchHex =
+                  product.colorHex?.[color] ??
+                  COLOR_HEX_MAP[color] ??
+                  "#D6CFC3";
                 return (
                   <button
                     key={color}

@@ -1,17 +1,10 @@
 import { Suspense } from "react";
 import ShopCatalog from "@/components/ShopCatalog";
-import productsData from "@/data/products.json";
-import { resolveImage } from "@/data/resolveImage";
-import { Product } from "@/data/types";
+import { getStorefrontProducts } from "@/lib/products";
 
-const rawProducts = productsData as Product[];
-
-// Shop page resolving product image extensions on the server and rendering the catalog.
-export default function ShopPage() {
-  const products = rawProducts.map((product) => ({
-    ...product,
-    image: product.image ? resolveImage(product.image) : null,
-  }));
+// Shop page reads its catalog from Supabase before rendering the filters and product grid.
+export default async function ShopPage() {
+  const products = await getStorefrontProducts();
 
   return (
     <Suspense

@@ -1,51 +1,23 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import ProductDetailView from "@/components/ProductDetailView";
-import productsData from "@/data/products.json";
-import { resolveImage } from "@/data/resolveImage";
 import { Product } from "@/data/types";
-
-const rawProducts = productsData as Product[];
+import {
+  getStorefrontProductBySlug,
+  getStorefrontProducts,
+} from "@/lib/products";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Pre-generates static routes for all catalog products.
-export function generateStaticParams() {
-  return rawProducts.map((product) => ({ slug: product.slug }));
-}
-
-// Resolves all existing colorImages paths on the server and drops colors without existing images.
-function resolveProductColorImages(
-  colorImages?: Partial<Record<string, string[]>>
-): Record<string, string[]> | undefined {
-  if (!colorImages) {
-    return undefined;
-  }
-
-  const resolved: Record<string, string[]> = {};
-  for (const [color, paths] of Object.entries(colorImages)) {
-    if (!Array.isArray(paths)) {
-      continue;
-    }
-
-    const existing = paths
-      .map((itemPath) => resolveImage(itemPath))
-      .filter((itemPath): itemPath is string => itemPath !== null);
-
-    if (existing.length > 0) {
-      resolved[color] = existing;
-    }
-  }
-
-  return Object.keys(resolved).length > 0 ? resolved : undefined;
-}
-
-// Product detail page loading a piece by slug with resolved images and related pieces.
+// Product detail page loading the product and related pieces from Supabase.
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const rawProduct = rawProducts.find((item) => item.slug === slug);
+  const [rawProduct, allProducts] = await Promise.all([
+    getStorefrontProductBySlug(slug),
+    getStorefrontProducts(),
+  ]);
 
   if (!rawProduct) {
     return (
@@ -69,31 +41,23 @@ export default async function ProductPage({ params }: ProductPageProps) {
     );
   }
 
-  const product: Product = {
-    ...rawProduct,
-    image: rawProduct.image ? resolveImage(rawProduct.image) : null,
-    colorImages: resolveProductColorImages(rawProduct.colorImages),
-  };
-
   // Prioritize other pieces in the same category, then fill up to 4 cards from the catalog.
-  const sameCategory = rawProducts.filter(
+  const sameCategory = allProducts.filter(
     (item) =>
       item.category === rawProduct.category && item.slug !== rawProduct.slug
   );
-  const otherPieces = rawProducts.filter(
+  const otherPieces = allProducts.filter(
     (item) =>
       item.category !== rawProduct.category && item.slug !== rawProduct.slug
   );
-  const relatedProducts: Product[] = [...sameCategory, ...otherPieces]
-    .slice(0, 4)
-    .map((item) => ({
-      ...item,
-      image: item.image ? resolveImage(item.image) : null,
-    }));
+  const relatedProducts: Product[] = [...sameCategory, ...otherPieces].slice(
+    0,
+    4
+  );
 
   return (
     <div>
-      <ProductDetailView product={product} />
+      <ProductDetailView product={rawProduct} />
 
       {/* You may also like */}
       <section className="border-t border-[#B08D57]/45 bg-[#F1EADF] py-16 sm:py-20">

@@ -8,6 +8,9 @@ export function resolveImage(basePath: string): string | null {
   if (!basePath) {
     return null;
   }
+  if (/^https?:\/\//i.test(basePath)) {
+    return basePath;
+  }
 
   const normalized = basePath.startsWith("/") ? basePath : `/${basePath}`;
   const withoutExt = normalized.replace(/\.(jpg|jpeg|png|webp)$/i, "");
