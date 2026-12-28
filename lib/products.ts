@@ -78,6 +78,7 @@ export function mapProductRecord(row: ProductRecord): Product {
 
   return {
     id: row.id,
+    databaseId: row.id,
     slug: row.slug,
     name: row.name,
     price: row.price,

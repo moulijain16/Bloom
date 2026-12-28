@@ -115,6 +115,18 @@ type ReturnRequestRow = {
   created_at: string;
 };
 
+type ReviewRow = {
+  id: string;
+  product_id: string;
+  user_id: string;
+  rating: number;
+  title: string | null;
+  comment: string | null;
+  reviewer_name: string;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -169,6 +181,16 @@ export type Database = {
         Update: Partial<ReturnRequestRow>;
         Relationships: [];
       };
+      reviews: {
+        Row: ReviewRow;
+        Insert: Omit<ReviewRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<ReviewRow>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -194,3 +216,4 @@ export type ProductRecord = ProductRow;
 export type OrderRecord = OrderRow;
 export type OrderItemRecord = OrderItemRow;
 export type ReturnRequestRecord = ReturnRequestRow;
+export type ReviewRecord = ReviewRow;

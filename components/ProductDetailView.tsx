@@ -5,13 +5,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight, Heart, Minus, Plus } from "lucide-react";
 import EditorialImage from "@/components/EditorialImage";
+import CustomerReviews from "@/components/CustomerReviews";
 import { useCart } from "@/components/CartContext";
 import { useWishlist } from "@/components/WishlistContext";
 import { Product } from "@/data/types";
 import { resolveColorHex } from "@/data/colorHex";
+import type { ProductReviewsData } from "@/lib/reviews";
 
 interface ProductDetailViewProps {
   product: Product;
+  reviews: ProductReviewsData;
 }
 
 const priceFormatter = new Intl.NumberFormat("en-IN", {
@@ -21,7 +24,10 @@ const priceFormatter = new Intl.NumberFormat("en-IN", {
 });
 
 // Interactive product detail layout with color-aware gallery, selectors, cart feedback, and accordions.
-export default function ProductDetailView({ product }: ProductDetailViewProps) {
+export default function ProductDetailView({
+  product,
+  reviews,
+}: ProductDetailViewProps) {
   const router = useRouter();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
@@ -57,10 +63,6 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
     {
       title: "Fabric and care",
       body: "Crafted from natural breathable weaves. Hand wash separately in cold water with mild detergent or dry clean. Dry in shade and press with a warm steam iron.",
-    },
-    {
-      title: "Shipping and returns",
-      body: "Orders dispatch within 2 to 4 business days from our Mumbai studio. Unworn pieces with original tags may be exchanged or returned within 14 days of delivery.",
     },
   ];
 
@@ -409,6 +411,59 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 </div>
               );
             })}
+            <div
+              id="customer-reviews"
+              className="border-b border-[#B08D57]/45"
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenAccordion(
+                    openAccordion === "Customer Reviews"
+                      ? null
+                      : "Customer Reviews"
+                  )
+                }
+                aria-expanded={openAccordion === "Customer Reviews"}
+                className="flex w-full flex-wrap items-center justify-between gap-2 py-4 text-left text-xs font-medium uppercase tracking-[0.16em] text-[#222222] transition-colors hover:text-[#6B1E2E]"
+              >
+                <span>
+                  Customer Reviews ({reviews.reviews.length})
+                  <span className="ml-2 inline-flex items-center gap-1 normal-case tracking-normal">
+                    <span className="inline-flex gap-0.5" aria-hidden="true">
+                      {Array.from({ length: 5 }, (_, index) => (
+                        <span
+                          key={index}
+                          className={
+                            index < Math.round(reviews.averageRating)
+                              ? "text-[#B08D57]"
+                              : "text-[#D6CFC3]"
+                          }
+                        >
+                          ★
+                        </span>
+                      ))}
+                    </span>
+                    <span className="text-[#5C5752]">
+                      {reviews.averageRating.toFixed(1)}
+                    </span>
+                  </span>
+                </span>
+                {openAccordion === "Customer Reviews" ? (
+                  <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                ) : (
+                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                )}
+              </button>
+              {openAccordion === "Customer Reviews" && product.databaseId && (
+                <CustomerReviews
+                  productId={product.databaseId}
+                  productSlug={product.slug}
+                  reviews={reviews.reviews}
+                  currentUserId={reviews.currentUserId}
+                />
+              )}
+            </div>
           </div>
         </div>
       </div>

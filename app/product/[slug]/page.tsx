@@ -6,6 +6,7 @@ import {
   getStorefrontProductBySlug,
   getStorefrontProducts,
 } from "@/lib/products";
+import { getProductReviews } from "@/lib/reviews";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -41,6 +42,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
     );
   }
 
+  if (!rawProduct.databaseId) {
+    throw new Error("The product is missing its database identifier.");
+  }
+  const reviews = await getProductReviews(rawProduct.databaseId);
+
   // Prioritize other pieces in the same category, then fill up to 4 cards from the catalog.
   const sameCategory = allProducts.filter(
     (item) =>
@@ -57,7 +63,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div>
-      <ProductDetailView product={rawProduct} />
+      <ProductDetailView product={rawProduct} reviews={reviews} />
 
       {/* You may also like */}
       <section className="border-t border-[#B08D57]/45 bg-[#F1EADF] py-16 sm:py-20">
