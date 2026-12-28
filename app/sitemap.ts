@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getStorefrontProducts } from "@/lib/products";
-import { absoluteSiteUrl, isIndexingAllowed } from "@/lib/seo";
+import { absoluteSiteUrl } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 const publicRoutes = [
   "/",
@@ -13,8 +15,6 @@ const publicRoutes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  if (!isIndexingAllowed()) return [];
-
   const products = await getStorefrontProducts();
   return [
     ...publicRoutes.map((path) => ({

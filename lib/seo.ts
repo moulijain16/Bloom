@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 
-const INDEXING_ALLOWED = process.env.ALLOW_INDEXING === "true";
-
 export function getSiteOrigin(): string {
   const configuredUrl = process.env.SITE_URL?.trim();
   if (!configuredUrl) return "http://localhost:3000";
@@ -11,10 +9,6 @@ export function getSiteOrigin(): string {
   } catch {
     throw new Error("SITE_URL must be a valid absolute URL.");
   }
-}
-
-export function isIndexingAllowed(): boolean {
-  return INDEXING_ALLOWED;
 }
 
 export function absoluteSiteUrl(path: string): string {
@@ -30,7 +24,7 @@ export function createPageMetadata(
     title,
     description,
     alternates: { canonical: path },
-    robots: { index: INDEXING_ALLOWED, follow: INDEXING_ALLOWED },
+    robots: { index: false, follow: false },
     openGraph: {
       title,
       description,
