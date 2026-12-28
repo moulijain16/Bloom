@@ -102,6 +102,15 @@ export function mapStorefrontProductRecord(row: ProductRecord): Product {
   };
 }
 
+export function getCanonicalProductSlugFromLegacyId(
+  legacyId: string
+): string | null {
+  return (
+    Object.entries(LEGACY_PRODUCT_IDS).find(([, id]) => id === legacyId)?.[0] ??
+    null
+  );
+}
+
 export async function getStorefrontProducts(): Promise<Product[]> {
   const supabase = await createClient();
   const { data, error } = await supabase

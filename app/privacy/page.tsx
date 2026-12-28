@@ -1,4 +1,11 @@
 import PolicyPage from "@/components/PolicyPage";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Privacy Policy",
+  "Read how Bloom's demo storefront handles account, order and contact details.",
+  "/privacy"
+);
 
 export default function PrivacyPage() {
   return (

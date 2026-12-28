@@ -1,5 +1,9 @@
 import { requireAdmin } from "@/lib/supabase/auth";
 import AdminNavigation from "@/app/admin/AdminNavigation";
+import type { Metadata } from "next";
+import { createPrivateMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPrivateMetadata("Admin");
 
 export default async function AdminLayout({
   children,

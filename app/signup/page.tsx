@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import SignupForm from "@/components/SignupForm";
+import { createPrivateMetadata } from "@/lib/seo";
+
+export const metadata = createPrivateMetadata("Create an Account");
 
 export default function SignupPage() {
   return (

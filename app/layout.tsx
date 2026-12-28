@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StoreProviders from "@/components/StoreProviders";
+import { getSiteOrigin } from "@/lib/seo";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -20,9 +21,19 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Bloom | Women's Apparel",
+  metadataBase: new URL(getSiteOrigin()),
+  title: {
+    default: "Bloom | Handwoven Indian Clothing",
+    template: "%s | Bloom",
+  },
   description:
-    "Contemporary women's fashion crafted in natural handwoven fabrics.",
+    "Contemporary women's clothing made in handwoven Indian fabrics and small seasonal batches.",
+  robots: { index: false, follow: false },
+  openGraph: {
+    siteName: "Bloom",
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 // Root application layout configuring Playfair Display and Inter fonts with persistent navigation and footer.

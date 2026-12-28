@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Frequently Asked Questions",
+  "Find answers about Bloom orders, delivery, shipping, returns and payment.",
+  "/faq"
+);
 
 const questions = [
   {

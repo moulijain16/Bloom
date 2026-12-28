@@ -133,7 +133,7 @@ export default async function AdminPage() {
                   {product.image && (
                     <Image
                       src={product.image}
-                      alt=""
+                      alt={product.name}
                       fill
                       sizes="48px"
                       className="object-cover"

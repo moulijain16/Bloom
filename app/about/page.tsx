@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { ChevronRight, Handshake, Leaf, Scissors } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Our Story",
+  "Learn how Bloom works with handwoven Indian fabrics and makes clothing in thoughtful seasonal batches.",
+  "/about"
+);
 
 const values = [
   {

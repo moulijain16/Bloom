@@ -1,4 +1,11 @@
 import PolicyPage from "@/components/PolicyPage";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Shipping Information",
+  "Bloom shipping timelines, delivery coverage and shipping charges across India.",
+  "/shipping"
+);
 
 export default function ShippingPage() {
   return (

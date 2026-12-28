@@ -104,7 +104,7 @@ export default function ProductsManager({
                       {product.image && (
                         <Image
                           src={product.image}
-                          alt=""
+                          alt={product.name}
                           fill
                           sizes="48px"
                           className="object-cover"

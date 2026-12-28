@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import LoginForm from "@/components/LoginForm";
+import { createPrivateMetadata } from "@/lib/seo";
+
+export const metadata = createPrivateMetadata("Log in");
 
 export default function LoginPage() {
   return (

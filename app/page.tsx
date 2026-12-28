@@ -4,6 +4,13 @@ import EditorialImage from "@/components/EditorialImage";
 import ProductCard from "@/components/ProductCard";
 import { resolveImage } from "@/data/resolveImage";
 import { getStorefrontProducts } from "@/lib/products";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Handwoven Indian Clothing",
+  "Explore Bloom's small seasonal collections of handwoven kurtis, dresses, tops and sarees.",
+  "/"
+);
 
 const CATEGORIES = [
   {

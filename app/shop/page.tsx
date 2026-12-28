@@ -1,6 +1,13 @@
 import { Suspense } from "react";
 import ShopCatalog from "@/components/ShopCatalog";
 import { getStorefrontProducts } from "@/lib/products";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Shop Handwoven Clothing",
+  "Browse Bloom's collection of handwoven kurtis, dresses, tops and sarees.",
+  "/shop"
+);
 
 // Shop page reads its catalog from Supabase before rendering the filters and product grid.
 export default async function ShopPage() {

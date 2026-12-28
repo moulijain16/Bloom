@@ -1,20 +1,54 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import ProductCard from "@/components/ProductCard";
 import ProductDetailView from "@/components/ProductDetailView";
 import { Product } from "@/data/types";
 import {
+  getCanonicalProductSlugFromLegacyId,
   getStorefrontProductBySlug,
   getStorefrontProducts,
 } from "@/lib/products";
 import { getProductReviews } from "@/lib/reviews";
+import { absoluteSiteUrl, createPageMetadata } from "@/lib/seo";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export async function generateMetadata({
+  params,
+}: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const canonicalSlug = getCanonicalProductSlugFromLegacyId(slug) ?? slug;
+  const product = await getStorefrontProductBySlug(canonicalSlug);
+  if (!product) {
+    return createPageMetadata(
+      "Product Not Found",
+      "This Bloom piece is no longer available. Browse the current collection.",
+      `/product/${canonicalSlug}`
+    );
+  }
+
+  const metadata = createPageMetadata(
+    product.name,
+    product.description,
+    `/product/${product.slug}`
+  );
+  metadata.openGraph = {
+    ...metadata.openGraph,
+    type: "website",
+    images: product.image ? [absoluteSiteUrl(product.image)] : undefined,
+  };
+  return metadata;
+}
+
 // Product detail page loading the product and related pieces from Supabase.
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
+  const canonicalSlug = getCanonicalProductSlugFromLegacyId(slug);
+  if (canonicalSlug) redirect(`/product/${canonicalSlug}`);
+
   const [rawProduct, allProducts] = await Promise.all([
     getStorefrontProductBySlug(slug),
     getStorefrontProducts(),
@@ -60,9 +94,55 @@ export default async function ProductPage({ params }: ProductPageProps) {
     0,
     4
   );
+  const structuredProduct = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: rawProduct.name,
+    description: rawProduct.description,
+    sku: rawProduct.slug,
+    url: absoluteSiteUrl(`/product/${rawProduct.slug}`),
+    ...(rawProduct.image
+      ? {
+          image: [
+            ...new Set([
+              rawProduct.image,
+              ...Object.values(rawProduct.colorImages ?? {}).flat(),
+            ]),
+          ].map(absoluteSiteUrl),
+        }
+      : {}),
+    offers: {
+      "@type": "Offer",
+      url: absoluteSiteUrl(`/product/${rawProduct.slug}`),
+      priceCurrency: "INR",
+      price: rawProduct.price,
+      availability:
+        rawProduct.stock > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+    ...(reviews.reviews.length > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(reviews.averageRating.toFixed(1)),
+            reviewCount: reviews.reviews.length,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
+  };
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredProduct).replace(/</g, "\\u003c"),
+        }}
+      />
       <ProductDetailView product={rawProduct} reviews={reviews} />
 
       {/* You may also like */}
