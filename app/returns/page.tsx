@@ -1,29 +1,33 @@
-import PolicyPage from "@/components/PolicyPage";
+import CustomerAccountLayout from "@/components/CustomerAccountLayout";
+import ReturnRequestCard from "@/components/ReturnRequestCard";
+import { getReturnRequestsForCurrentUser } from "@/lib/orders/returns";
 
-export default function ReturnsPage() {
+export default async function ReturnsPage() {
+  const requests = await getReturnRequestsForCurrentUser();
+
   return (
-    <PolicyPage
-      title="Returns and exchanges"
-      sections={[
-        {
-          heading: "A 7-day window",
-          paragraphs: [
-            "You may request a return or exchange within 7 days of delivery. Please contact us at studio@bloomatelier.com with your order number and the reason for your request.",
-          ],
-        },
-        {
-          heading: "Condition of the piece",
-          paragraphs: [
-            "Items should be unworn, unwashed, and returned with their original tags and packaging. Please keep the parcel safe until we confirm the return arrangements.",
-          ],
-        },
-        {
-          heading: "Exchanges and refunds",
-          paragraphs: [
-            "Exchanges depend on availability of the requested size or colour. Once an approved return reaches us and is checked, we’ll be in touch about the next step. Return shipping arrangements are confirmed with you when the request is approved.",
-          ],
-        },
-      ]}
-    />
+    <CustomerAccountLayout active="returns">
+      <section>
+        <h1 className="font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+          Return Requests
+        </h1>
+        {requests.length === 0 ? (
+          <div className="mt-6 border border-[#B08D57]/45 bg-[#F1EADF] p-6">
+            <p className="font-serif text-xl text-[#222222]">
+              No return or exchange requests
+            </p>
+            <p className="mt-2 text-sm text-[#5C5752]">
+              Requests for delivered orders will appear here.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-6 space-y-4">
+            {requests.map((request) => (
+              <ReturnRequestCard key={request.id} request={request} />
+            ))}
+          </div>
+        )}
+      </section>
+    </CustomerAccountLayout>
   );
 }

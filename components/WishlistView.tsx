@@ -13,7 +13,7 @@ export default function WishlistView({ products }: { products: Product[] }) {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+    <div className="min-w-0">
       <nav
         aria-label="Breadcrumb"
         className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
@@ -56,7 +56,11 @@ export default function WishlistView({ products }: { products: Product[] }) {
       ) : (
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 border-t border-[#B08D57]/45 pt-8 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
           {savedProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              showColorSwatches
+            />
           ))}
         </div>
       )}

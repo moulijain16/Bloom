@@ -20,6 +20,7 @@ export interface CartItem {
   image: string | null;
   size: string;
   color: string;
+  colorHex?: string;
   quantity: number;
 }
 
@@ -55,6 +56,7 @@ function isCartItem(value: unknown): value is CartItem {
     (typeof item.image === "string" || item.image === null) &&
     typeof item.size === "string" &&
     typeof item.color === "string" &&
+    (item.colorHex === undefined || typeof item.colorHex === "string") &&
     typeof item.quantity === "number" &&
     Number.isInteger(item.quantity) &&
     item.quantity > 0

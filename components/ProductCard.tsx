@@ -5,9 +5,11 @@ import { Heart } from "lucide-react";
 import { Product } from "@/data/types";
 import EditorialImage from "@/components/EditorialImage";
 import { useWishlist } from "@/components/WishlistContext";
+import { resolveColorHex } from "@/data/colorHex";
 
 interface ProductCardProps {
   product: Product;
+  showColorSwatches?: boolean;
 }
 
 const priceFormatter = new Intl.NumberFormat("en-IN", {
@@ -17,7 +19,10 @@ const priceFormatter = new Intl.NumberFormat("en-IN", {
 });
 
 // Displays a single linked product tile with an image placeholder, title, price, and subtle hover transition.
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  showColorSwatches = false,
+}: ProductCardProps) {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const isSaved = isInWishlist(product.id);
 
@@ -72,6 +77,24 @@ export default function ProductCard({ product }: ProductCardProps) {
           {priceFormatter.format(product.price)}
         </span>
       </Link>
+      {showColorSwatches && (
+        <div className="mt-3 flex flex-wrap gap-2" aria-label="Available colors">
+          {product.colors.map((color) => (
+            <span
+              key={color}
+              title={color}
+              aria-label={color}
+              className="h-4 w-4 rounded-full border border-[#C9C1B4]"
+              style={{
+                backgroundColor: resolveColorHex(
+                  color,
+                  product.colorHex?.[color]
+                ),
+              }}
+            />
+          ))}
+        </div>
+      )}
     </article>
   );
 }

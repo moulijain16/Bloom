@@ -81,5 +81,5 @@ export async function requireAdmin() {
     redirect("/");
   }
 
-  return { user, profile };
+  return { supabase, user, profile };
 }

@@ -1,17 +1,64 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Json, ProductRecord } from "@/lib/supabase/database.types";
 import type { ProductCategory } from "@/data/types";
+import { colorHexFromName, resolveColorHex } from "@/data/colorHex";
 import { createClient } from "@/lib/supabase/client";
 
 const CATEGORIES: ProductCategory[] = ["Kurtis", "Dresses", "Tops", "Sarees"];
 const SIZES = ["XS", "S", "M", "L", "XL", "Free Size"];
+const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
+const SUPPORTED_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-type ColorRow = { name: string; hex: string };
+type ColorRow = { id: string; name: string; hex: string; photos: string[] };
 type FormErrors = Record<string, string>;
+
+function isSupportedPhoto(file: File): boolean {
+  return (
+    SUPPORTED_PHOTO_TYPES.includes(file.type) ||
+    /\.(jpe?g|png|webp)$/i.test(file.name)
+  );
+}
+
+async function compressPhoto(file: File): Promise<Blob> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = new window.Image();
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error("Unable to read this image."));
+      image.src = objectUrl;
+    });
+    if (!image.naturalWidth || !image.naturalHeight) {
+      throw new Error("Unable to read this image.");
+    }
+
+    const scale = Math.min(1, 1200 / image.naturalWidth);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Image optimization is unavailable.");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const webp = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (blob) =>
+          blob?.type === "image/webp"
+            ? resolve(blob)
+            : reject(new Error("Your browser could not create a WebP image.")),
+        "image/webp",
+        0.8
+      );
+    });
+    return webp;
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
 
 function readStringList(value: Json | undefined): string[] {
   return Array.isArray(value)
@@ -40,32 +87,34 @@ function isValidHex(value: string): boolean {
   return /^#[0-9a-fA-F]{6}$/.test(value);
 }
 
-function isSupportedImagePath(value: string): boolean {
-  if (value.startsWith("/") && !value.startsWith("//")) return true;
-  const configuredSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!configuredSupabaseUrl) return false;
-
-  try {
-    const imageUrl = new URL(value);
-    const supabaseUrl = new URL(configuredSupabaseUrl);
-    return (
-      imageUrl.origin === supabaseUrl.origin &&
-      imageUrl.pathname.startsWith(
-        "/storage/v1/object/public/product-images/"
-      )
-    );
-  } catch {
-    return false;
-  }
+function readImageMap(value: Json | undefined): Record<string, string[]> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      (entry): entry is [string, string[]] =>
+        Array.isArray(entry[1]) &&
+        entry[1].every((image): image is string => typeof image === "string")
+    )
+  );
 }
 
 function getInitialColors(product?: ProductRecord): ColorRow[] {
-  if (!product) return [{ name: "", hex: "#B08D57" }];
+  if (!product) {
+    return [{ id: "new-color-0", name: "", hex: "#B08D57", photos: [] }];
+  }
   const colors = readStringList(product.colors);
   const colorHex = readStringMap(product.color_hex);
-  return colors.map((name) => ({
+  const colorImages = readImageMap(product.color_images);
+  const firstColor = colors[0];
+  if (firstColor && product.image && !colorImages[firstColor]?.includes(product.image)) {
+    colorImages[firstColor] = [product.image, ...(colorImages[firstColor] ?? [])];
+  }
+
+  return colors.map((name, index) => ({
+    id: `existing-color-${index}`,
     name,
-    hex: colorHex[name] ?? "#B08D57",
+    hex: resolveColorHex(name, colorHex[name]),
+    photos: colorImages[name] ?? [],
   }));
 }
 
@@ -96,26 +145,12 @@ export default function ProductForm({
   );
   const [stock, setStock] = useState(product ? String(product.stock) : "10");
   const [isNew, setIsNew] = useState(product?.is_new ?? false);
-  const [imagePath, setImagePath] = useState(product?.image ?? "");
-  const [photo, setPhoto] = useState<File | null>(null);
-  const [photoPreview, setPhotoPreview] = useState("");
-  const [uploadedImage, setUploadedImage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [formError, setFormError] = useState("");
-  const [uploadError, setUploadError] = useState("");
+  const [photoErrors, setPhotoErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-
-  useEffect(() => {
-    if (!photo) {
-      setPhotoPreview("");
-      return;
-    }
-
-    const objectUrl = URL.createObjectURL(photo);
-    setPhotoPreview(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
-  }, [photo]);
+  const [uploadingColorId, setUploadingColorId] = useState<string | null>(null);
+  const [optimizingColorId, setOptimizingColorId] = useState<string | null>(null);
 
   function validate(): FormErrors {
     const nextErrors: FormErrors = {};
@@ -156,6 +191,10 @@ export default function ProductForm({
         if (!isValidHex(color.hex)) {
           nextErrors[`color-${index}-hex`] = "Use a six-digit hex color.";
         }
+        if (color.photos.length === 0) {
+          nextErrors[`color-${color.id}-photos`] =
+            "Add at least one photo for this color.";
+        }
       });
     }
     if (
@@ -164,10 +203,6 @@ export default function ProductForm({
       parsedStock < 0
     ) {
       nextErrors.stock = "Enter a whole number of zero or more.";
-    }
-    if (!isSupportedImagePath(imagePath.trim())) {
-      nextErrors.image =
-        "Use a local public image path or a product-images URL.";
     }
     return nextErrors;
   }
@@ -180,66 +215,110 @@ export default function ProductForm({
     );
   }
 
-  function updateColor(index: number, field: keyof ColorRow, value: string) {
+  function updateColor(index: number, field: "name" | "hex", value: string) {
+    const suggestedHex = field === "name" ? colorHexFromName(value) : null;
     setColors((current) =>
       current.map((color, currentIndex) =>
-        currentIndex === index ? { ...color, [field]: value } : color
+        currentIndex === index
+          ? field === "name"
+            ? {
+                ...color,
+                name: value,
+                hex: suggestedHex ?? color.hex,
+              }
+            : { ...color, hex: value }
+          : color
       )
     );
     setErrors((current) => {
       const next = { ...current };
       delete next[`color-${index}-${field}`];
+      if (suggestedHex) delete next[`color-${index}-hex`];
       return next;
     });
   }
 
-  async function uploadPhoto() {
-    if (!photo) {
-      setUploadError("Choose an image before uploading.");
+  async function addPhotos(colorId: string, selectedFiles: File[]) {
+    if (uploadingColorId) return;
+    if (selectedFiles.some((file) => file.size > MAX_PHOTO_SIZE)) {
+      setPhotoErrors((current) => ({
+        ...current,
+        [colorId]: "Choose photos no larger than 10 MB each.",
+      }));
       return;
     }
-    if (!photo.type.startsWith("image/")) {
-      setUploadError("Choose an image file.");
-      return;
-    }
-    if (photo.size > 5 * 1024 * 1024) {
-      setUploadError("Choose an image smaller than 5 MB.");
+    if (selectedFiles.some((file) => !isSupportedPhoto(file))) {
+      setPhotoErrors((current) => ({
+        ...current,
+        [colorId]: "Choose JPG, PNG, or WEBP photos.",
+      }));
       return;
     }
 
-    setUploading(true);
-    setUploadError("");
+    setUploadingColorId(colorId);
+    setPhotoErrors((current) => ({ ...current, [colorId]: "" }));
     try {
-      const extension =
-        photo.name.split(".").pop()?.replace(/[^a-z0-9]/gi, "").toLowerCase() ||
-        "jpg";
-      const path = `products/${crypto.randomUUID()}.${extension}`;
       const supabase = createClient();
-      const { error } = await supabase.storage
-        .from("product-images")
-        .upload(path, photo, { contentType: photo.type, upsert: false });
+      for (const file of selectedFiles) {
+        setOptimizingColorId(colorId);
+        const compressedBlob = await compressPhoto(file);
+        setOptimizingColorId(null);
+        const compressedPhoto = new File(
+          [compressedBlob],
+          `${crypto.randomUUID()}.webp`,
+          { type: "image/webp" }
+        );
+        const path = `products/${compressedPhoto.name}`;
+        const { error } = await supabase.storage
+          .from("product-images")
+          .upload(path, compressedPhoto, {
+            contentType: "image/webp",
+            upsert: false,
+          });
+        if (error) throw new Error(`Unable to upload photo: ${error.message}`);
 
-      if (error) {
-        setUploadError(`Unable to upload image: ${error.message}`);
-        return;
+        const { data } = supabase.storage
+          .from("product-images")
+          .getPublicUrl(path);
+        setColors((current) =>
+          current.map((color) =>
+            color.id === colorId
+              ? { ...color, photos: [...color.photos, data.publicUrl] }
+              : color
+          )
+        );
+        setErrors((current) => {
+          const next = { ...current };
+          delete next[`color-${colorId}-photos`];
+          return next;
+        });
       }
-
-      const { data } = supabase.storage
-        .from("product-images")
-        .getPublicUrl(path);
-      setUploadedImage(data.publicUrl);
-      setPhoto(null);
     } catch (error) {
-      setUploadError(
+      setPhotoErrors((current) => ({
+        ...current,
+        [colorId]:
         error instanceof Error ? error.message : "Unable to upload image."
-      );
+      }));
     } finally {
-      setUploading(false);
+      setOptimizingColorId(null);
+      setUploadingColorId(null);
     }
+  }
+
+  function updatePhotos(
+    colorId: string,
+    update: (photos: string[]) => string[]
+  ) {
+    setColors((current) =>
+      current.map((color) =>
+        color.id === colorId ? { ...color, photos: update(color.photos) } : color
+      )
+    );
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (uploadingColorId) return;
     const nextErrors = validate();
     setErrors(nextErrors);
     setFormError("");
@@ -248,7 +327,9 @@ export default function ProductForm({
     const colorHex = Object.fromEntries(
       colors.map((color) => [color.name.trim(), color.hex])
     );
-    const colorImages = product?.color_images ?? {};
+    const colorImages = Object.fromEntries(
+      colors.map((color) => [color.name.trim(), color.photos])
+    );
     const productValues = {
       name: name.trim(),
       slug: slug.trim(),
@@ -259,7 +340,7 @@ export default function ProductForm({
       colors: colors.map((color) => color.name.trim()),
       color_hex: colorHex,
       color_images: colorImages,
-      image: imagePath.trim(),
+      image: colors[0]?.photos[0] ?? "",
       stock: Number(stock),
       is_new: isNew,
     };
@@ -409,53 +490,188 @@ export default function ProductForm({
           <div className="space-y-3">
             {colors.map((color, index) => (
               <div
-                key={index}
-                className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+                key={color.id}
+                className="border border-[#B08D57]/35 bg-[#FAF7F2] p-3 sm:p-4"
               >
-                <label className="block">
-                  <span className="sr-only">Color name</span>
-                  <input
-                    value={color.name}
-                    onChange={(event) =>
-                      updateColor(index, "name", event.target.value)
-                    }
-                    placeholder="Color name"
-                    className={inputClassName}
-                  />
-                  {errors[`color-${index}-name`] && (
-                    <span className="mt-1 block text-sm text-red-700">
-                      {errors[`color-${index}-name`]}
+                <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+                  <label className="block">
+                    <span className="sr-only">Color name</span>
+                    <input
+                      value={color.name}
+                      onChange={(event) =>
+                        updateColor(index, "name", event.target.value)
+                      }
+                      placeholder="Color name"
+                      className={inputClassName}
+                    />
+                    {errors[`color-${index}-name`] && (
+                      <span className="mt-1 block text-sm text-red-700">
+                        {errors[`color-${index}-name`]}
+                      </span>
+                    )}
+                  </label>
+                  <label className="block">
+                    <span className="sr-only">Color hex value</span>
+                    <span className="flex items-center gap-2">
+                      <input
+                        value={color.hex}
+                        onChange={(event) =>
+                          updateColor(index, "hex", event.target.value)
+                        }
+                        placeholder="#B08D57"
+                        className={inputClassName}
+                      />
+                      <span
+                        aria-label={`${color.name || "Color"} swatch`}
+                        className="h-7 w-7 shrink-0 rounded-full border border-[#C9C1B4]"
+                        style={{ backgroundColor: color.hex }}
+                      />
                     </span>
-                  )}
-                </label>
-                <label className="block">
-                  <span className="sr-only">Color hex value</span>
-                  <input
-                    value={color.hex}
-                    onChange={(event) =>
-                      updateColor(index, "hex", event.target.value)
+                    {errors[`color-${index}-hex`] && (
+                      <span className="mt-1 block text-sm text-red-700">
+                        {errors[`color-${index}-hex`]}
+                      </span>
+                    )}
+                  </label>
+                  <button
+                    type="button"
+                    disabled={uploadingColorId === color.id}
+                    onClick={() =>
+                      setColors((current) =>
+                        current.filter((item) => item.id !== color.id)
+                      )
                     }
-                    placeholder="#B08D57"
-                    className={inputClassName}
-                  />
-                  {errors[`color-${index}-hex`] && (
-                    <span className="mt-1 block text-sm text-red-700">
-                      {errors[`color-${index}-hex`]}
-                    </span>
+                    className="min-h-11 border border-[#B08D57]/45 px-3 text-sm text-[#6B1E2E] hover:bg-[#FAF7F2] disabled:opacity-50"
+                    aria-label={`Remove ${color.name || "color"}`}
+                  >
+                    Remove
+                  </button>
+                </div>
+
+                <div className="mt-3">
+                  <label className="inline-flex min-h-11 cursor-pointer items-center border border-[#6B1E2E] px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E] hover:bg-[#F1EADF]">
+                    Add photos
+                    <input
+                      type="file"
+                      multiple
+                      accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                      disabled={uploadingColorId !== null}
+                      onChange={(event) => {
+                        const selectedFiles = Array.from(
+                          event.currentTarget.files ?? []
+                        );
+                        event.currentTarget.value = "";
+                        if (selectedFiles.length > 0) {
+                          void addPhotos(color.id, selectedFiles);
+                        }
+                      }}
+                      className="sr-only"
+                    />
+                  </label>
+                  {uploadingColorId === color.id && (
+                    <p role="status" className="mt-2 text-xs text-[#5C5752]">
+                      {optimizingColorId === color.id
+                        ? "Optimizing image..."
+                        : "Uploading photos..."}
+                    </p>
                   )}
-                </label>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setColors((current) =>
-                      current.filter((_, currentIndex) => currentIndex !== index)
-                    )
-                  }
-                  className="min-h-11 border border-[#B08D57]/45 px-3 text-sm text-[#6B1E2E] hover:bg-[#FAF7F2]"
-                  aria-label={`Remove ${color.name || "color"}`}
-                >
-                  Remove
-                </button>
+                  {photoErrors[color.id] && (
+                    <p role="alert" className="mt-2 text-sm text-red-700">
+                      {photoErrors[color.id]}
+                    </p>
+                  )}
+                  {errors[`color-${color.id}-photos`] && color.photos.length === 0 && (
+                    <p className="mt-2 text-sm text-red-700">
+                      {errors[`color-${color.id}-photos`]}
+                    </p>
+                  )}
+
+                  {color.photos.length > 0 && (
+                    <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                      {color.photos.map((photoUrl, photoIndex) => (
+                        <article
+                          key={`${photoUrl}-${photoIndex}`}
+                          className="min-w-0 border border-[#B08D57]/35 bg-[#F1EADF] p-2"
+                        >
+                          <div className="relative aspect-[3/4] overflow-hidden bg-[#FAF7F2]">
+                            <Image
+                              src={photoUrl}
+                              alt={`${color.name || "Color"} photo ${photoIndex + 1}`}
+                              fill
+                              unoptimized
+                              sizes="(max-width: 640px) 45vw, 160px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="mt-2 flex flex-wrap gap-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updatePhotos(color.id, (photos) =>
+                                  photos.filter((_, itemIndex) => itemIndex !== photoIndex)
+                                )
+                              }
+                              className="min-h-11 flex-1 border border-[#B08D57]/45 px-2 text-[10px] uppercase tracking-[0.08em] text-[#6B1E2E]"
+                            >
+                              Remove
+                            </button>
+                            <button
+                              type="button"
+                              disabled={photoIndex === 0}
+                              onClick={() =>
+                                updatePhotos(color.id, (photos) => {
+                                  const next = [...photos];
+                                  const [selected] = next.splice(photoIndex, 1);
+                                  next.unshift(selected);
+                                  return next;
+                                })
+                              }
+                              className="min-h-11 flex-1 border border-[#B08D57]/45 px-2 text-[10px] uppercase tracking-[0.08em] text-[#6B1E2E] disabled:opacity-40"
+                            >
+                              Make first
+                            </button>
+                            <button
+                              type="button"
+                              disabled={photoIndex === 0}
+                              onClick={() =>
+                                updatePhotos(color.id, (photos) => {
+                                  const next = [...photos];
+                                  [next[photoIndex - 1], next[photoIndex]] = [
+                                    next[photoIndex],
+                                    next[photoIndex - 1],
+                                  ];
+                                  return next;
+                                })
+                              }
+                              aria-label="Move photo left"
+                              className="min-h-11 min-w-11 border border-[#B08D57]/45 text-sm text-[#6B1E2E] disabled:opacity-40"
+                            >
+                              ←
+                            </button>
+                            <button
+                              type="button"
+                              disabled={photoIndex === color.photos.length - 1}
+                              onClick={() =>
+                                updatePhotos(color.id, (photos) => {
+                                  const next = [...photos];
+                                  [next[photoIndex], next[photoIndex + 1]] = [
+                                    next[photoIndex + 1],
+                                    next[photoIndex],
+                                  ];
+                                  return next;
+                                })
+                              }
+                              aria-label="Move photo right"
+                              className="min-h-11 min-w-11 border border-[#B08D57]/45 text-sm text-[#6B1E2E] disabled:opacity-40"
+                            >
+                              →
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -463,7 +679,15 @@ export default function ProductForm({
           <button
             type="button"
             onClick={() =>
-              setColors((current) => [...current, { name: "", hex: "#B08D57" }])
+              setColors((current) => [
+                ...current,
+                {
+                  id: `new-color-${crypto.randomUUID()}`,
+                  name: "",
+                  hex: "#B08D57",
+                  photos: [],
+                },
+              ])
             }
             className="mt-3 min-h-11 border border-[#B08D57]/60 px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E] hover:bg-[#FAF7F2]"
           >
@@ -496,117 +720,12 @@ export default function ProductForm({
           New
         </label>
 
-        <div className="md:col-span-2">
-          <label className="block">
-            <span className="mb-2 block text-xs uppercase tracking-[0.13em]">
-              Main image path or URL
-            </span>
-            <input
-              value={imagePath}
-              onChange={(event) => setImagePath(event.target.value)}
-              placeholder="/images/products/example.png"
-              className={inputClassName}
-            />
-            {errors.image && <span className="mt-1 block text-sm text-red-700">{errors.image}</span>}
-          </label>
-          <label className="mt-4 block">
-            <span className="mb-2 block text-xs uppercase tracking-[0.13em]">
-              Upload a photo
-            </span>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(event) => {
-                setPhoto(event.target.files?.[0] ?? null);
-                setUploadedImage("");
-                setUploadError("");
-              }}
-              className="block min-h-11 w-full text-sm text-[#5C5752] file:mr-4 file:min-h-11 file:border-0 file:bg-[#6B1E2E] file:px-4 file:text-xs file:uppercase file:tracking-[0.12em] file:text-[#FAF7F2]"
-            />
-          </label>
-          {photoPreview && (
-            <div className="mt-3 flex flex-wrap items-center gap-4">
-              <div className="relative h-32 w-24 bg-[#FAF7F2]">
-                <Image
-                  src={photoPreview}
-                  alt="Selected product photo preview"
-                  fill
-                  unoptimized
-                  sizes="96px"
-                  className="object-cover"
-                />
-              </div>
-              <button
-                type="button"
-                onClick={() => void uploadPhoto()}
-                disabled={uploading}
-                className="min-h-11 border border-[#6B1E2E] px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E] disabled:opacity-50"
-              >
-                {uploading ? "Uploading…" : "Upload photo"}
-              </button>
-            </div>
-          )}
-          {uploadError && (
-            <p role="alert" className="mt-2 text-sm text-red-700">
-              {uploadError}
-            </p>
-          )}
-          {uploadedImage && (
-            <div className="mt-4 flex flex-wrap items-center gap-4 border border-[#B08D57]/45 bg-[#FAF7F2] p-3">
-              <div className="relative h-20 w-16 shrink-0">
-                <Image
-                  src={uploadedImage}
-                  alt="Uploaded product photo"
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm text-[#222222]">Photo uploaded</p>
-                <p className="mt-1 break-all text-xs text-[#5C5752]">
-                  {uploadedImage}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setImagePath(uploadedImage);
-                  setErrors((current) => {
-                    const next = { ...current };
-                    delete next.image;
-                    return next;
-                  });
-                }}
-                className="min-h-11 border border-[#6B1E2E] px-3 text-xs uppercase tracking-[0.1em] text-[#6B1E2E]"
-              >
-                Set as main image
-              </button>
-            </div>
-          )}
-          {isSupportedImagePath(imagePath) && (
-            <div className="mt-4 flex items-center gap-4">
-              <div className="relative h-24 w-20 shrink-0 bg-[#FAF7F2]">
-                <Image
-                  src={imagePath}
-                  alt="Current main product image"
-                  fill
-                  sizes="80px"
-                  className="object-cover"
-                />
-              </div>
-              <p className="break-all text-xs text-[#5C5752]">
-                Current main image
-              </p>
-            </div>
-          )}
-        </div>
       </div>
 
       <div className="mt-7 flex flex-wrap gap-3 border-t border-[#B08D57]/35 pt-5">
         <button
           type="submit"
-          disabled={saving || uploading}
+          disabled={saving || uploadingColorId !== null}
           className="min-h-11 bg-[#6B1E2E] px-6 text-xs uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save product"}

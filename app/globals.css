@@ -14,3 +14,12 @@ body {
   color: #222222;
   font-family: var(--font-sans);
 }
+
+.product-thumbnail-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.product-thumbnail-strip::-webkit-scrollbar {
+  display: none;
+}

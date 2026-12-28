@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ChevronRight, Heart, Minus, Plus } from "lucide-react";
 import EditorialImage from "@/components/EditorialImage";
 import { useCart } from "@/components/CartContext";
 import { useWishlist } from "@/components/WishlistContext";
 import { Product } from "@/data/types";
+import { resolveColorHex } from "@/data/colorHex";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -18,42 +20,9 @@ const priceFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-const COLOR_HEX_MAP: Record<string, string> = {
-  Ivory: "#F5F0E6",
-  White: "#FFFFFF",
-  "Deep Maroon": "#6B1E2E",
-  Maroon: "#6B1E2E",
-  Burgundy: "#722F37",
-  Red: "#A83232",
-  Sand: "#D4C3A8",
-  Oatmeal: "#DDD2C0",
-  Terracotta: "#A85842",
-  Olive: "#73734A",
-  "Warm Stone": "#B7AEA0",
-  "Warm Cream": "#F3EAD8",
-  Charcoal: "#2E2E2E",
-  Black: "#171717",
-  Pitch: "#242124",
-  Ecru: "#EAE1D0",
-  "Soft Clay": "#C79B86",
-  "Soft Pink": "#D9A6A1",
-  Lavender: "#A99AC5",
-  "Off-White": "#F7F4EE",
-  "Warm Beige": "#D8C7B2",
-  Beige: "#D8C7B2",
-  Chocolate: "#5A3825",
-  Blue: "#476D9A",
-  Green: "#55734B",
-  Champagne: "#E6D4B8",
-  Espresso: "#4A3429",
-  "Antique Gold": "#B08D57",
-  "Warm Ivory": "#F4EFE4",
-  Wine: "#5A1D2B",
-  "Unbleached Ecru": "#E6DEC8",
-};
-
 // Interactive product detail layout with color-aware gallery, selectors, cart feedback, and accordions.
 export default function ProductDetailView({ product }: ProductDetailViewProps) {
+  const router = useRouter();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const [selectedColor, setSelectedColor] = useState<string>(
@@ -73,6 +42,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
   // Use the selected color's resolved gallery if available; otherwise show only the single main image.
   const colorGallery = product.colorImages?.[selectedColor] ?? [];
   const hasColorGallery = colorGallery.length > 0;
+  const hasMultipleColorImages = colorGallery.length > 1;
   const mainImage = hasColorGallery
     ? colorGallery[selectedImageIndex] ?? colorGallery[0]
     : product.image;
@@ -113,14 +83,74 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
       image: mainImage,
       size: selectedSize,
       color: selectedColor,
+      colorHex: resolveColorHex(
+        selectedColor,
+        product.colorHex?.[selectedColor]
+      ),
       quantity,
     });
     setCartFeedback({ type: "success" });
   }
 
+  function handleBuyNow() {
+    if (!selectedSize) {
+      setCartFeedback({ type: "error" });
+      return;
+    }
+
+    addToCart({
+      id: product.id,
+      slug: product.slug,
+      name: product.name,
+      price: product.price,
+      image: mainImage,
+      size: selectedSize,
+      color: selectedColor,
+      colorHex: resolveColorHex(
+        selectedColor,
+        product.colorHex?.[selectedColor]
+      ),
+      quantity,
+    });
+    const params = new URLSearchParams({
+      buyNow: product.slug,
+      size: selectedSize,
+      color: selectedColor,
+    });
+    router.push(`/checkout?${params.toString()}`);
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-10 lg:pb-24 lg:pt-12">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
+      >
+        <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
+          Home
+        </Link>
+        <ChevronRight
+          className="h-3.5 w-3.5 shrink-0"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+        <Link href="/shop" className="transition-colors hover:text-[#6B1E2E]">
+          Shop
+        </Link>
+        <ChevronRight
+          className="h-3.5 w-3.5 shrink-0"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+        <Link
+          href={`/shop?category=${encodeURIComponent(product.category)}`}
+          className="transition-colors hover:text-[#6B1E2E]"
+        >
+          {product.category}
+        </Link>
+      </nav>
+
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Left column: Fixed 3:4 main image and color-driven thumbnail row */}
         <div className="lg:col-span-6">
           <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#E5E4E0]">
@@ -133,8 +163,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             />
           </div>
 
-          {hasColorGallery && (
-            <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
+          {hasMultipleColorImages && (
+            <div className="product-thumbnail-strip mt-4 flex w-full flex-nowrap gap-2 overflow-x-auto overflow-y-hidden">
               {colorGallery.map((imageSrc, index) => {
                 const isSelected = selectedImageIndex === index;
                 return (
@@ -142,8 +172,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                     key={`${selectedColor}-${imageSrc}-${index}`}
                     type="button"
                     onClick={() => setSelectedImageIndex(index)}
+                    onMouseEnter={() => setSelectedImageIndex(index)}
                     aria-label={`View ${selectedColor} image ${index + 1} of ${product.name}`}
-                    className={`aspect-[3/4] overflow-hidden rounded-[2px] bg-[#E5E4E0] transition-colors ${
+                    className={`aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-[2px] bg-[#E5E4E0] transition-colors sm:w-[72px] ${
                       isSelected
                         ? "border-2 border-[#6B1E2E]"
                         : "border border-[#B08D57]/40 hover:border-[#6B1E2E]"
@@ -153,7 +184,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                       src={imageSrc}
                       alt={`${product.name} ${selectedColor} thumbnail ${index + 1}`}
                       label={product.category}
-                      sizes="(max-width: 1024px) 30vw, 15vw"
+                      sizes="(max-width: 640px) 64px, 72px"
                     />
                   </button>
                 );
@@ -162,46 +193,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           )}
         </div>
 
-        {/* Right column: Breadcrumb, product info, selectors, actions, accordions */}
+        {/* Right column: Product info, selectors, actions, accordions */}
         <div className="lg:col-span-6">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
-          >
-            <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
-              Home
-            </Link>
-            <ChevronRight
-              className="h-3.5 w-3.5 shrink-0"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <Link
-              href="/shop"
-              className="transition-colors hover:text-[#6B1E2E]"
-            >
-              Shop
-            </Link>
-            <ChevronRight
-              className="h-3.5 w-3.5 shrink-0"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <Link
-              href={`/shop?category=${encodeURIComponent(product.category)}`}
-              className="transition-colors hover:text-[#6B1E2E]"
-            >
-              {product.category}
-            </Link>
-            <ChevronRight
-              className="h-3.5 w-3.5 shrink-0"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <span className="text-[#222222]">{product.name}</span>
-          </nav>
-
           <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
             {product.name}
           </h1>
@@ -265,10 +258,10 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 const isSelected = selectedColor === color;
                 const hasColorImage =
                   (product.colorImages?.[color]?.length ?? 0) > 0;
-                const swatchHex =
-                  product.colorHex?.[color] ??
-                  COLOR_HEX_MAP[color] ??
-                  "#D6CFC3";
+                const swatchHex = resolveColorHex(
+                  color,
+                  product.colorHex?.[color]
+                );
                 return (
                   <button
                     key={color}
@@ -325,9 +318,17 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             <button
               type="button"
               onClick={handleAddToCart}
-              className="flex-1 rounded-[2px] bg-[#6B1E2E] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+              className="min-h-11 flex-1 rounded-[2px] bg-[#6B1E2E] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
             >
               Add to cart
+            </button>
+
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="min-h-11 flex-1 rounded-[2px] border border-[#6B1E2E] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
+            >
+              Buy now
             </button>
 
             <button

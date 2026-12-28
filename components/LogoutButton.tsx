@@ -4,7 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function LogoutButton() {
+export default function LogoutButton({
+  className,
+  label = "Log out",
+}: {
+  className?: string;
+  label?: string;
+}) {
   const router = useRouter();
   const [error, setError] = useState("");
 
@@ -26,9 +32,12 @@ export default function LogoutButton() {
       <button
         type="button"
         onClick={handleLogout}
-        className="min-h-11 rounded-[2px] border border-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E] hover:text-[#FAF7F2] lg:min-h-0"
+        className={
+          className ??
+          "min-h-11 rounded-[2px] border border-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E] hover:text-[#FAF7F2] lg:min-h-0"
+        }
       >
-        Log out
+        {label}
       </button>
       {error && (
         <p role="alert" className="mt-2 text-xs text-red-700">

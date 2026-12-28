@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import EditorialImage from "@/components/EditorialImage";
 import { useCart } from "@/components/CartContext";
+import { resolveColorHex } from "@/data/colorHex";
 
 const priceFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -88,7 +89,20 @@ export default function CartPage() {
                     Size: {item.size}
                   </p>
                   <p className="mt-1 text-xs text-[#5C5752]">
-                    Color: {item.color}
+                    <span className="inline-flex items-center gap-1.5">
+                      Color:
+                      <span
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 rounded-full border border-[#C9C1B4]"
+                        style={{
+                          backgroundColor: resolveColorHex(
+                            item.color,
+                            item.colorHex
+                          ),
+                        }}
+                      />
+                      {item.color}
+                    </span>
                   </p>
                   <p className="mt-2 text-sm font-medium text-[#222222]">
                     {priceFormatter.format(item.price)}

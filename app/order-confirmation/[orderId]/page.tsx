@@ -1,10 +1,7 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { redirect } from "next/navigation";
 import EditorialImage from "@/components/EditorialImage";
-import { Order, getOrders } from "@/data/orders";
+import { getOrderForCurrentUser } from "@/lib/orders/read";
 
 const priceFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -12,40 +9,27 @@ const priceFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-export default function OrderConfirmationPage() {
-  const params = useParams<{ orderId: string }>();
-  const [order, setOrder] = useState<Order | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [loadError, setLoadError] = useState("");
+export default async function OrderConfirmationPage({
+  params,
+}: {
+  params: Promise<{ orderId: string }>;
+}) {
+  const { orderId } = await params;
+  const order = await getOrderForCurrentUser(
+    orderId,
+    `/order-confirmation/${encodeURIComponent(orderId)}`
+  );
 
-  useEffect(() => {
-    try {
-      setOrder(
-        getOrders().find((savedOrder) => savedOrder.id === params.orderId) ?? null
-      );
-    } catch (error) {
-      console.error("Unable to load the order.", error);
-      setLoadError("We couldn't load this order. Please try again.");
-    } finally {
-      setIsLoaded(true);
-    }
-  }, [params.orderId]);
-
-  if (!isLoaded) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-[#5C5752] sm:px-6 lg:px-10">
-        Loading your order...
-      </div>
-    );
+  if (order && orderId !== order.displayNumber) {
+    redirect(`/order-confirmation/${encodeURIComponent(order.displayNumber)}`);
   }
 
   if (!order) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-10">
         <h1 className="font-serif text-3xl font-normal text-[#222222] sm:text-4xl">
-          {loadError ? "Unable to load order" : "Order not found"}
+          Order not found
         </h1>
-        {loadError && <p className="mt-3 text-sm text-[#5C5752]">{loadError}</p>}
         <Link
           href="/shop"
           className="mt-7 inline-flex min-h-11 items-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
@@ -67,7 +51,10 @@ export default function OrderConfirmationPage() {
           Your order is placed
         </h1>
         <p className="mt-3 text-sm text-[#5C5752]">
-          Order <span className="font-medium text-[#222222]">{order.id}</span>
+          Order{" "}
+          <span className="font-medium text-[#222222]">
+            {order.displayNumber}
+          </span>
         </p>
         <p className="mt-2 text-sm text-[#5C5752]">
           Estimated delivery: 5 to 7 days
@@ -78,11 +65,15 @@ export default function OrderConfirmationPage() {
         <section>
           <h2 className="font-serif text-xl text-[#222222]">Delivery address</h2>
           <address className="mt-3 text-sm not-italic leading-relaxed text-[#5C5752]">
-            <span className="font-medium text-[#222222]">{customer.fullName}</span>
+            <span className="font-medium text-[#222222]">
+              {customer.fullName}
+            </span>
             <br />
             {customer.addressLine}
             <br />
             {customer.city}, {customer.state} {customer.pinCode}
+            <br />
+            {customer.country}
             <br />
             {customer.phone}
           </address>
@@ -92,6 +83,11 @@ export default function OrderConfirmationPage() {
           <p className="mt-3 text-sm text-[#5C5752]">
             {priceFormatter.format(order.total)}
           </p>
+          <p className="mt-1 text-xs text-[#6E6860]">
+            Payment:{" "}
+            {order.paymentStatus[0].toUpperCase() +
+              order.paymentStatus.slice(1)}
+          </p>
         </section>
       </div>
 
@@ -100,7 +96,7 @@ export default function OrderConfirmationPage() {
         <div className="mt-5 space-y-5">
           {order.items.map((item) => (
             <article
-              key={`${item.id}-${item.size}-${item.color}`}
+              key={item.id}
               className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-4"
             >
               <div className="aspect-[3/4] overflow-hidden rounded-[2px] bg-[#E5E4E0]">
@@ -112,7 +108,9 @@ export default function OrderConfirmationPage() {
                 />
               </div>
               <div className="text-sm text-[#5C5752]">
-                <h3 className="font-serif text-base text-[#222222]">{item.name}</h3>
+                <h3 className="font-serif text-base text-[#222222]">
+                  {item.name}
+                </h3>
                 <p className="mt-1 text-xs">
                   Size: {item.size} · Color: {item.color} · Qty: {item.quantity}
                 </p>

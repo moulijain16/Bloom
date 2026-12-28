@@ -15,7 +15,25 @@ export default async function AdminPage() {
     throw new Error(`Unable to load the product dashboard: ${error.message}`);
   }
 
+  const { data: orders, error: orderError } = await supabase
+    .from("orders")
+    .select("total, payment_method, payment_status, refund_status, status");
+
+  if (orderError) {
+    throw new Error(`Unable to load the order dashboard: ${orderError.message}`);
+  }
+
   const products = data;
+  const revenue = orders.reduce(
+    (total, order) =>
+      order.refund_status === "none" &&
+      ((order.payment_status === "paid" && order.status !== "cancelled") ||
+        (order.payment_method === "cod" && order.status === "delivered"))
+        ? total + order.total
+        : total,
+    0
+  );
+  const ordersToPack = orders.filter((order) => order.status === "placed").length;
   const lowStockProducts = products.filter((product) => product.stock < 5);
   const categoryCounts = CATEGORIES.map((category) => ({
     category,
@@ -33,15 +51,23 @@ export default async function AdminPage() {
             A quick view of the Bloom collection.
           </p>
         </div>
-        <Link
-          href="/admin/products"
-          className="inline-flex min-h-11 items-center justify-center bg-[#6B1E2E] px-5 text-xs uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
-        >
-          Manage products
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/admin/orders"
+            className="inline-flex min-h-11 items-center justify-center border border-[#6B1E2E] px-5 text-xs uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
+          >
+            Manage orders
+          </Link>
+          <Link
+            href="/admin/products"
+            className="inline-flex min-h-11 items-center justify-center bg-[#6B1E2E] px-5 text-xs uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+          >
+            Manage products
+          </Link>
+        </div>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5">
         <div className="border border-[#B08D57]/45 bg-[#F1EADF] p-5">
           <p className="text-xs uppercase tracking-[0.15em] text-[#5C5752]">
             Total products
@@ -59,6 +85,33 @@ export default async function AdminPage() {
             <p className="mt-3 font-serif text-3xl">{count}</p>
           </div>
         ))}
+        <div className="border border-[#B08D57]/45 bg-[#F1EADF] p-5">
+          <p className="text-xs uppercase tracking-[0.15em] text-[#5C5752]">
+            Total orders
+          </p>
+          <p className="mt-3 font-serif text-3xl">{orders.length}</p>
+        </div>
+        <div className="border border-[#B08D57]/45 bg-[#F1EADF] p-5">
+          <p className="text-xs uppercase tracking-[0.15em] text-[#5C5752]">
+            Revenue
+          </p>
+          <p className="mt-3 font-serif text-3xl">
+            {new Intl.NumberFormat("en-IN", {
+              style: "currency",
+              currency: "INR",
+              maximumFractionDigits: 0,
+            }).format(revenue)}
+          </p>
+          <p className="mt-1 text-xs text-[#6E6860]">
+            Paid orders and delivered cash on delivery
+          </p>
+        </div>
+        <div className="border border-[#B08D57]/45 bg-[#F1EADF] p-5">
+          <p className="text-xs uppercase tracking-[0.15em] text-[#5C5752]">
+            Waiting to be packed
+          </p>
+          <p className="mt-3 font-serif text-3xl">{ordersToPack}</p>
+        </div>
       </div>
 
       <div className="mt-9">

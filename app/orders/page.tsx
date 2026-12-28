@@ -1,7 +1,12 @@
 import OrdersList from "@/components/OrdersList";
-import { requireUser } from "@/lib/supabase/auth";
+import CustomerAccountLayout from "@/components/CustomerAccountLayout";
+import { getOrdersForCurrentUser } from "@/lib/orders/read";
 
 export default async function OrdersPage() {
-  await requireUser("/orders");
-  return <OrdersList />;
+  const orders = await getOrdersForCurrentUser();
+  return (
+    <CustomerAccountLayout active="orders">
+      <OrdersList orders={orders} />
+    </CustomerAccountLayout>
+  );
 }

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronRight, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { Product } from "@/data/types";
+import { DEFAULT_COLOR_HEX, resolveColorHex } from "@/data/colorHex";
 import {
   buildShopQueryString,
   CATEGORY_OPTIONS,
@@ -38,6 +39,18 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
     () => Array.from(new Set(products.flatMap((product) => product.colors))).sort(),
     [products]
   );
+  const colorHexByName = useMemo(() => {
+    const result = new Map<string, string>();
+    for (const product of products) {
+      for (const color of product.colors) {
+        const hex = resolveColorHex(color, product.colorHex?.[color]);
+        if (!result.has(color) || result.get(color) === DEFAULT_COLOR_HEX) {
+          result.set(color, hex);
+        }
+      }
+    }
+    return result;
+  }, [products]);
 
   const filteredProducts = useMemo(
     () => filterAndSortProducts(products, filters),
@@ -184,6 +197,14 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                     })
                   }
                   className="h-4 w-4 rounded-[2px] border-[#C9C1B4] accent-[#6B1E2E]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 rounded-full border border-[#C9C1B4]"
+                  style={{
+                    backgroundColor:
+                      colorHexByName.get(color) ?? DEFAULT_COLOR_HEX,
+                  }}
                 />
                 <span>{color}</span>
               </label>

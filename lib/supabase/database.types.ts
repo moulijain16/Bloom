@@ -40,6 +40,81 @@ type ProductRow = {
   created_at: string;
 };
 
+export type OrderStatus =
+  | "placed"
+  | "packed"
+  | "shipped"
+  | "delivered"
+  | "cancelled";
+
+export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
+export type RefundStatus = "none" | "initiated" | "refunded";
+export type ReturnRequestType = "return" | "exchange";
+export type ReturnStatus =
+  | "requested"
+  | "approved"
+  | "picked_up"
+  | "received"
+  | "refunded"
+  | "new_item_shipped"
+  | "completed";
+
+type OrderRow = {
+  id: string;
+  order_number: string;
+  user_id: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  address_line: string;
+  city: string;
+  state: string;
+  pin_code: string;
+  country: string;
+  payment_method: "cod" | "razorpay";
+  payment_status: PaymentStatus;
+  refund_status: RefundStatus;
+  cancellation_reason: string | null;
+  delivered_at: string | null;
+  razorpay_order_id: string | null;
+  razorpay_payment_id: string | null;
+  razorpay_signature: string | null;
+  subtotal: number;
+  shipping: number;
+  total: number;
+  status: OrderStatus;
+  created_at: string;
+  updated_at: string;
+};
+
+type OrderItemRow = {
+  id: string;
+  order_id: string;
+  product_id: string | null;
+  product_slug: string;
+  product_name: string;
+  image: string | null;
+  size: string;
+  color: string;
+  quantity: number;
+  unit_price: number;
+  line_total: number;
+};
+
+type ReturnRequestRow = {
+  id: string;
+  order_id: string;
+  order_item_id: string;
+  type: ReturnRequestType;
+  reason: string;
+  details: string;
+  new_size: string | null;
+  new_color: string | null;
+  upi_id: string | null;
+  status: ReturnStatus;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -58,12 +133,64 @@ export type Database = {
         Update: Partial<ProductRow>;
         Relationships: [];
       };
+      orders: {
+        Row: OrderRow;
+        Insert: Omit<
+          OrderRow,
+          | "id"
+          | "created_at"
+          | "updated_at"
+          | "delivered_at"
+          | "refund_status"
+          | "cancellation_reason"
+        > & {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+          delivered_at?: string | null;
+          refund_status?: RefundStatus;
+          cancellation_reason?: string | null;
+        };
+        Update: Partial<OrderRow>;
+        Relationships: [];
+      };
+      order_items: {
+        Row: OrderItemRow;
+        Insert: Omit<OrderItemRow, "id"> & { id?: string };
+        Update: Partial<OrderItemRow>;
+        Relationships: [];
+      };
+      return_requests: {
+        Row: ReturnRequestRow;
+        Insert: Omit<ReturnRequestRow, "id" | "created_at"> & {
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<ReturnRequestRow>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      next_order_number: {
+        Args: Record<never, never>;
+        Returns: string;
+      };
+      advance_return_request: {
+        Args: {
+          p_request_id: string;
+          p_next_status: string;
+          p_actor: string;
+        };
+        Returns: string;
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
 };
 
 export type ProductRecord = ProductRow;
+export type OrderRecord = OrderRow;
+export type OrderItemRecord = OrderItemRow;
+export type ReturnRequestRecord = ReturnRequestRow;
