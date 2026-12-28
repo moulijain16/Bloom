@@ -108,7 +108,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
               rawProduct.image,
               ...Object.values(rawProduct.colorImages ?? {}).flat(),
             ]),
-          ].map(absoluteSiteUrl),
+         ]
+  .filter((path): path is string => Boolean(path))
+  .map((path) => absoluteSiteUrl(path)),
         }
       : {}),
     offers: {
@@ -117,7 +119,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       priceCurrency: "INR",
       price: rawProduct.price,
       availability:
-        rawProduct.stock > 0
+        (rawProduct.stock ?? 0) > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
