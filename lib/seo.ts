@@ -24,7 +24,7 @@ export function createPageMetadata(
     title,
     description,
     alternates: { canonical: path },
-    robots: { index: false, follow: false },
+   robots: { index: true, follow: true },
     openGraph: {
       title,
       description,
