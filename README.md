@@ -1,6 +1,18 @@
 
 # Bloom 
 
+Bloom is a full-stack e-commerce platform for women's clothing.
+
+## Features
+- Product search, filters, cart and wishlist
+- Customer and admin login
+- Cash on Delivery and Razorpay checkout
+- Orders, returns and product reviews
+- Admin panel for products and orders
+
+## Tech stack
+Next.js, TypeScript, Tailwind CSS, Supabase, Razorpay, AWS Amplify
+
 **Live demo:** https://bloom-ip3ow9.amplify.app/
 
 ## SEO features
