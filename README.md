@@ -14,3 +14,12 @@ For AWS Amplify, set the server-side `SITE_URL` environment variable to the
 site's public origin (for example `https://your-domain.example`) for each
 branch and redeploy. Sitemap and robots URLs are generated at request time
 from this value; local development defaults to `http://localhost:3000`.
+
+## SEO results
+![Rich Results Test](docs/rich-results.png)
+![PageSpeed Insights](docs/pagespeed.png)
+![Search Console](docs/search-console.png)
+![Sitemap](docs/sitemap.png)
+![Robots](docs/robots.png)
+![Product schema](docs/schema.png)
+![WhatsApp preview](docs/whatsapp.png)
