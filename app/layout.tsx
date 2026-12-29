@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   description:
     "Contemporary women's clothing made in handwoven Indian fabrics and small seasonal batches.",
-  robots: { index: false, follow: false },
+ robots: { index: true, follow: true },
   openGraph: {
     siteName: "Bloom",
     locale: "en_IN",
