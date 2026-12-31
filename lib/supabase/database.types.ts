@@ -123,6 +123,7 @@ type ReviewRow = {
   title: string | null;
   comment: string | null;
   reviewer_name: string;
+  photo_paths: string[];
   created_at: string;
   updated_at: string;
 };

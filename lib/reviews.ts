@@ -3,12 +3,15 @@ import "server-only";
 import type { ReviewRecord } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
+import { getReviewPhotoPublicUrl } from "@/lib/reviewPhotos";
 
 export interface ProductReviewView {
   id: string;
   rating: number;
   title: string | null;
   comment: string | null;
+  photoPaths: string[];
+  photoUrls: string[];
   reviewerName: string;
   createdAt: string;
   verifiedPurchase: boolean;
@@ -32,6 +35,8 @@ function mapReview(
     rating: review.rating,
     title: review.title,
     comment: review.comment,
+    photoPaths: review.photo_paths ?? [],
+    photoUrls: (review.photo_paths ?? []).map(getReviewPhotoPublicUrl),
     reviewerName: review.reviewer_name,
     createdAt: review.created_at,
     verifiedPurchase: verifiedUsers.has(review.user_id),

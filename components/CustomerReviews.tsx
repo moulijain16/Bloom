@@ -2,6 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { X } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import {
+  REVIEW_PHOTO_LIMIT,
+  REVIEW_PHOTO_MAX_BYTES,
+  REVIEW_PHOTO_MIME_TYPES,
+} from "@/lib/reviewPhotos";
 import type { ProductReviewView } from "@/lib/reviews";
 
 const dateFormatter = new Intl.DateTimeFormat("en-IN", {
@@ -40,6 +48,14 @@ interface ReviewInput {
   rating: number;
   title: string;
   comment: string;
+  photoPaths: string[];
+}
+
+interface ReviewPhotoItem {
+  key: string;
+  path?: string;
+  file?: File;
+  preview: string;
 }
 
 async function readApiResponse(response: Response) {
@@ -51,6 +67,7 @@ async function readApiResponse(response: Response) {
     error?: unknown;
     review?: ProductReviewView;
     deleted?: boolean;
+    warning?: string;
   };
 }
 
@@ -69,6 +86,8 @@ export default function CustomerReviews({
   const [rating, setRating] = useState(0);
   const [title, setTitle] = useState("");
   const [comment, setComment] = useState("");
+  const [photoItems, setPhotoItems] = useState<ReviewPhotoItem[]>([]);
+  const [largePhoto, setLargePhoto] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [ratingError, setRatingError] = useState(false);
@@ -90,6 +109,15 @@ export default function CustomerReviews({
     `/product/${productSlug}#customer-reviews`
   )}`;
 
+  function currentReviewPhotos(review: ProductReviewView | undefined) {
+    if (!review) return [];
+    return (review.photoPaths ?? []).map((path, index) => ({
+      key: `${path}-${index}`,
+      path,
+      preview: review.photoUrls[index],
+    }));
+  }
+
   function openEditForm() {
     if (!ownReview) return;
     setRating(ownReview.rating);
@@ -98,6 +126,7 @@ export default function CustomerReviews({
     setRatingError(false);
     setErrorMessage("");
     setSuccessMessage("");
+    setPhotoItems(currentReviewPhotos(ownReview));
     setIsEditing(true);
     setShowForm(true);
   }
@@ -106,11 +135,49 @@ export default function CustomerReviews({
     setRating(0);
     setTitle("");
     setComment("");
+    setPhotoItems([]);
     setRatingError(false);
     setErrorMessage("");
     setSuccessMessage("");
     setIsEditing(false);
     setShowForm(true);
+  }
+
+  function removePhoto(photo: ReviewPhotoItem) {
+    if (photo.file) URL.revokeObjectURL(photo.preview);
+    setPhotoItems((current) =>
+      current.filter((item) => item.key !== photo.key)
+    );
+  }
+
+  function selectPhotos(files: FileList | null) {
+    if (!files?.length) return;
+    setErrorMessage("");
+    const selected = Array.from(files);
+    const validFiles: File[] = [];
+    const allowedTypes = new Set<string>(REVIEW_PHOTO_MIME_TYPES);
+    for (const file of selected) {
+      if (!allowedTypes.has(file.type)) {
+        setErrorMessage("Choose JPG, PNG or WebP photos.");
+        continue;
+      }
+      if (file.size > REVIEW_PHOTO_MAX_BYTES) {
+        setErrorMessage("Each photo must be 2 MB or smaller.");
+        continue;
+      }
+      validFiles.push(file);
+    }
+
+    const available = REVIEW_PHOTO_LIMIT - photoItems.length;
+    if (validFiles.length > available) {
+      setErrorMessage("You can add up to 3 photos to a review.");
+    }
+    const added = validFiles.slice(0, Math.max(available, 0)).map((file) => ({
+      key: `${file.name}-${crypto.randomUUID()}`,
+      file,
+      preview: URL.createObjectURL(file),
+    }));
+    setPhotoItems((current) => [...current, ...added]);
   }
 
   async function submitReview(event: FormEvent<HTMLFormElement>) {
@@ -121,11 +188,43 @@ export default function CustomerReviews({
       setRatingError(true);
       return;
     }
+    if (!currentUserId) {
+      setErrorMessage("Please sign in to upload review photos.");
+      return;
+    }
 
     setRatingError(false);
     setIsSaving(true);
-    const input: ReviewInput = { rating, title, comment };
+    const supabase = createClient();
+    const uploadedPaths: string[] = [];
     try {
+      const photoPaths: string[] = [];
+      for (const photo of photoItems) {
+        if (photo.path) {
+          photoPaths.push(photo.path);
+          continue;
+        }
+        if (!photo.file) continue;
+
+        const extension =
+          photo.file.type === "image/jpeg"
+            ? "jpg"
+            : photo.file.type === "image/png"
+              ? "png"
+              : "webp";
+        const path = `${currentUserId}/${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await supabase.storage
+          .from("review-photos")
+          .upload(path, photo.file, {
+            contentType: photo.file.type,
+            upsert: false,
+          });
+        if (uploadError) throw new Error(`Unable to upload photo: ${uploadError.message}`);
+        uploadedPaths.push(path);
+        photoPaths.push(path);
+      }
+
+      const input: ReviewInput = { rating, title, comment, photoPaths };
       const response = await fetch(
         isEditing && ownReview
           ? `/api/reviews/${encodeURIComponent(ownReview.id)}`
@@ -166,9 +265,21 @@ export default function CustomerReviews({
       setSuccessMessage(
         isEditing ? "Your review has been updated. Thank you!" : "Thank you for your review!"
       );
+      if (result.warning) setErrorMessage(result.warning);
+      photoItems
+        .filter((photo) => photo.file)
+        .forEach((photo) => URL.revokeObjectURL(photo.preview));
       setShowForm(false);
       setIsEditing(false);
     } catch (error) {
+      if (uploadedPaths.length > 0) {
+        const { error: cleanupError } = await supabase.storage
+          .from("review-photos")
+          .remove(uploadedPaths);
+        if (cleanupError) {
+          console.error("Unable to clean up uploaded review photos.", cleanupError);
+        }
+      }
       setErrorMessage(
         error instanceof Error ? error.message : "Unable to save your review."
       );
@@ -199,6 +310,8 @@ export default function CustomerReviews({
       }
       setReviews((current) => current.filter((review) => review.id !== ownReview.id));
       setSuccessMessage("Your review has been deleted.");
+      setPhotoItems([]);
+      if (result.warning) setErrorMessage(result.warning);
       setShowForm(false);
       setIsEditing(false);
     } catch (error) {
@@ -357,6 +470,55 @@ export default function CustomerReviews({
               {comment.length}/1000
             </span>
           </label>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+              Photos (optional, up to 3)
+            </p>
+            <p className="mt-1 text-xs text-[#6E6860]">
+              JPG, PNG or WebP · 2 MB maximum per photo
+            </p>
+            {photoItems.length < REVIEW_PHOTO_LIMIT && (
+              <label className="mt-2 inline-flex min-h-11 cursor-pointer items-center border border-[#6B1E2E] px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E]">
+                Add photos
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  disabled={isSaving}
+                  onChange={(event) => {
+                    selectPhotos(event.currentTarget.files);
+                    event.currentTarget.value = "";
+                  }}
+                  className="sr-only"
+                />
+              </label>
+            )}
+            {photoItems.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-3">
+                {photoItems.map((photo) => (
+                  <div key={photo.key} className="relative h-20 w-20 shrink-0">
+                    <Image
+                      src={photo.preview}
+                      alt="Review photo preview"
+                      fill
+                      sizes="80px"
+                      unoptimized
+                      className="rounded-[2px] object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removePhoto(photo)}
+                      disabled={isSaving}
+                      aria-label="Remove photo"
+                      className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#6B1E2E] text-white disabled:opacity-60"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
           {errorMessage && (
             <p role="alert" className="text-sm text-red-700">
               {errorMessage}
@@ -372,7 +534,16 @@ export default function CustomerReviews({
             </button>
             <button
               type="button"
-              onClick={() => setShowForm(false)}
+              onClick={() => {
+                photoItems
+                  .filter((photo) => photo.file)
+                  .forEach((photo) => URL.revokeObjectURL(photo.preview));
+                setPhotoItems(
+                  isEditing ? currentReviewPhotos(ownReview) : []
+                );
+                setShowForm(false);
+                setErrorMessage("");
+              }}
               disabled={isSaving}
               className="min-h-11 border border-[#6B1E2E] px-5 text-xs uppercase tracking-[0.14em] text-[#6B1E2E] disabled:opacity-60"
             >
@@ -422,12 +593,67 @@ export default function CustomerReviews({
                   {review.comment}
                 </p>
               )}
+              {review.photoUrls.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {review.photoUrls.map((photoUrl, index) => (
+                    <button
+                      key={review.photoPaths[index] ?? photoUrl}
+                      type="button"
+                      onClick={() => setLargePhoto(photoUrl)}
+                      aria-label={`View review photo ${index + 1}`}
+                      className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#B08D57]/50 sm:h-20 sm:w-20"
+                    >
+                      <Image
+                        src={photoUrl}
+                        alt={`Review photo ${index + 1}`}
+                        fill
+                        sizes="80px"
+                        unoptimized
+                        className="object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
               <p className="mt-3 text-xs text-[#6E6860]">
                 {review.reviewerName} ·{" "}
                 {dateFormatter.format(new Date(review.createdAt))}
               </p>
             </article>
           ))}
+        </div>
+      )}
+      {largePhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Review photo"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <button
+            type="button"
+            onClick={() => setLargePhoto(null)}
+            aria-label="Close photo"
+            className="absolute inset-0 cursor-default"
+          />
+          <button
+            type="button"
+            onClick={() => setLargePhoto(null)}
+            aria-label="Close photo"
+            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#FAF7F2] text-[#6B1E2E]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <div className="relative z-[1] h-[80vh] w-full max-w-3xl">
+            <Image
+              src={largePhoto}
+              alt="Enlarged customer review photo"
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              unoptimized
+              className="object-contain"
+            />
+          </div>
         </div>
       )}
     </div>

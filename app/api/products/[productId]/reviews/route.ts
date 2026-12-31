@@ -1,5 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
 import { hasVerifiedPurchase } from "@/lib/reviews";
+import {
+  readReviewPhotoPaths,
+  verifyReviewPhotoObjects,
+} from "@/lib/reviewPhotosServer";
 
 interface RouteContext {
   params: Promise<{ productId: string }>;
@@ -62,6 +66,30 @@ export async function POST(request: Request, { params }: RouteContext) {
       { status: 400 }
     );
   }
+  const photoPaths = readReviewPhotoPaths(
+    isRecord(body) ? body.photoPaths : undefined,
+    user.id
+  );
+  if (!photoPaths) {
+    return Response.json(
+      { error: "Choose up to three photos from your own review uploads." },
+      { status: 400 }
+    );
+  }
+  try {
+    if (!(await verifyReviewPhotoObjects(supabase, user.id, photoPaths))) {
+      return Response.json(
+        { error: "One or more review photos could not be found." },
+        { status: 400 }
+      );
+    }
+  } catch (error) {
+    console.error("Unable to verify review photos.", error);
+    return Response.json(
+      { error: "Unable to verify review photos. Please try again." },
+      { status: 500 }
+    );
+  }
 
   const { productId } = await params;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(productId)) {
@@ -102,6 +130,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       user_id: user.id,
       ...input,
       reviewer_name: reviewerName,
+      photo_paths: photoPaths,
     })
     .select("*")
     .single();
@@ -123,6 +152,11 @@ export async function POST(request: Request, { params }: RouteContext) {
       rating: review.rating,
       title: review.title,
       comment: review.comment,
+      photoPaths: review.photo_paths,
+      photoUrls: review.photo_paths.map(
+        (path) =>
+          supabase.storage.from("review-photos").getPublicUrl(path).data.publicUrl
+      ),
       reviewerName: review.reviewer_name,
       createdAt: review.created_at,
       verifiedPurchase,

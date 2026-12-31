@@ -1,4 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
+import {
+  readReviewPhotoPaths,
+  verifyReviewPhotoObjects,
+} from "@/lib/reviewPhotosServer";
 
 interface RouteContext {
   params: Promise<{ reviewId: string }>;
@@ -47,12 +51,12 @@ async function getReviewOwner(
 ) {
   const { data, error } = await supabase
     .from("reviews")
-    .select("id, user_id")
+    .select("id, user_id, photo_paths")
     .eq("id", reviewId)
     .maybeSingle();
   if (error) throw new Error(`Unable to check review ownership: ${error.message}`);
-  if (!data || data.user_id !== userId) return false;
-  return true;
+  if (!data || data.user_id !== userId) return null;
+  return data;
 }
 
 async function getAuthenticatedUser() {
@@ -90,18 +94,35 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       { status: 400 }
     );
   }
+  const photoPaths = readReviewPhotoPaths(
+    isRecord(body) ? body.photoPaths : undefined,
+    user.id
+  );
+  if (!photoPaths) {
+    return Response.json(
+      { error: "Choose up to three photos from your own review uploads." },
+      { status: 400 }
+    );
+  }
 
   const { reviewId } = await params;
   if (!isUuid(reviewId)) {
     return Response.json({ error: "Review not found." }, { status: 404 });
   }
   try {
-    if (!(await getReviewOwner(supabase, reviewId, user.id))) {
+    const ownerReview = await getReviewOwner(supabase, reviewId, user.id);
+    if (!ownerReview) {
       return Response.json({ error: "Review not found." }, { status: 404 });
+    }
+    if (!(await verifyReviewPhotoObjects(supabase, user.id, photoPaths))) {
+      return Response.json(
+        { error: "One or more review photos could not be found." },
+        { status: 400 }
+      );
     }
     const { data, error } = await supabase
       .from("reviews")
-      .update(input)
+      .update({ ...input, photo_paths: photoPaths })
       .eq("id", reviewId)
       .eq("user_id", user.id)
       .select("*")
@@ -112,12 +133,51 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     }
     if (!data) return Response.json({ error: "Review not found." }, { status: 404 });
 
+    const removedPhotos = (ownerReview.photo_paths ?? []).filter(
+      (path) => !photoPaths.includes(path)
+    );
+    if (removedPhotos.length > 0) {
+      const { error: photoError } = await supabase.storage
+        .from("review-photos")
+        .remove(removedPhotos);
+      if (photoError) {
+        console.error("Unable to remove review photos.", photoError);
+        return Response.json(
+          {
+            warning:
+              "Your review was saved, but one or more removed photos could not be deleted.",
+            review: {
+              id: data.id,
+              rating: data.rating,
+              title: data.title,
+              comment: data.comment,
+              photoPaths: data.photo_paths,
+              photoUrls: data.photo_paths.map(
+                (path) =>
+                  supabase.storage
+                    .from("review-photos")
+                    .getPublicUrl(path).data.publicUrl
+              ),
+              reviewerName: data.reviewer_name,
+              createdAt: data.created_at,
+              isOwn: true,
+            },
+          }
+        );
+      }
+    }
+
     return Response.json({
       review: {
         id: data.id,
         rating: data.rating,
         title: data.title,
         comment: data.comment,
+        photoPaths: data.photo_paths,
+        photoUrls: data.photo_paths.map(
+          (path) =>
+            supabase.storage.from("review-photos").getPublicUrl(path).data.publicUrl
+        ),
         reviewerName: data.reviewer_name,
         createdAt: data.created_at,
         isOwn: true,
@@ -143,7 +203,8 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
     return Response.json({ error: "Review not found." }, { status: 404 });
   }
   try {
-    if (!(await getReviewOwner(supabase, reviewId, user.id))) {
+    const ownerReview = await getReviewOwner(supabase, reviewId, user.id);
+    if (!ownerReview) {
       return Response.json({ error: "Review not found." }, { status: 404 });
     }
     const { error } = await supabase
@@ -154,6 +215,19 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
     if (error) {
       console.error("Unable to delete product review.", error);
       return Response.json({ error: "Unable to delete your review." }, { status: 500 });
+    }
+    const photoPaths = ownerReview.photo_paths ?? [];
+    if (photoPaths.length > 0) {
+      const { error: photoError } = await supabase.storage
+        .from("review-photos")
+        .remove(photoPaths);
+      if (photoError) {
+        console.error("Unable to remove deleted review photos.", photoError);
+        return Response.json({
+          deleted: true,
+          warning: "Your review was deleted, but some photos could not be removed.",
+        });
+      }
     }
     return Response.json({ deleted: true });
   } catch (error) {
