@@ -32,7 +32,9 @@ export default function ProductDetailView({
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const [selectedColor, setSelectedColor] = useState<string>(
-    product.colors[0] ?? ""
+    (product.colorImages
+      ? product.colors.find((color) => (product.colorImages?.[color]?.length ?? 0) > 0)
+      : product.colors[0]) ?? ""
   );
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
@@ -41,9 +43,7 @@ export default function ProductDetailView({
     type: "error" | "success";
   } | null>(null);
   const wishlisted = isInWishlist(product.id);
-  const [openAccordion, setOpenAccordion] = useState<string | null>(
-    "Product details"
-  );
+  const [openAccordions, setOpenAccordions] = useState<string[]>([]);
 
   // Use the selected color's resolved gallery if available; otherwise show only the single main image.
   const colorGallery = product.colorImages?.[selectedColor] ?? [];
@@ -253,10 +253,10 @@ export default function ProductDetailView({
             </span>
 
             <div className="mt-3 flex items-center gap-3">
-              {product.colors.map((color) => {
+              {product.colors
+                .filter((color) => (product.colorImages?.[color]?.length ?? 0) > 0)
+                .map((color) => {
                 const isSelected = selectedColor === color;
-                const hasColorImage =
-                  (product.colorImages?.[color]?.length ?? 0) > 0;
                 const swatchHex = resolveColorHex(
                   color,
                   product.colorHex?.[color]
@@ -266,15 +266,12 @@ export default function ProductDetailView({
                     key={color}
                     type="button"
                     onClick={() => handleColorSelect(color)}
-                    disabled={!hasColorImage}
-                    aria-label={`Select color ${color}${
-                      hasColorImage ? "" : " (image unavailable)"
-                    }`}
-                    title={`${color}${hasColorImage ? "" : " (image unavailable)"}`}
-                    className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40 lg:h-7 lg:w-7 ${
+                    aria-label={`Select color ${color}`}
+                    title={color}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:h-7 lg:w-7 ${
                       isSelected
                         ? "border-[#6B1E2E] ring-1 ring-[#6B1E2E]"
-                        : "border-[#6B1E2E]/30 enabled:hover:border-[#6B1E2E]"
+                        : "border-[#6B1E2E]/30 hover:border-[#6B1E2E]"
                     }`}
                   >
                     <span
@@ -379,7 +376,7 @@ export default function ProductDetailView({
           {/* Accordions */}
           <div className="mt-10 border-t border-[#6B1E2E]/45">
             {accordions.map((item) => {
-              const isOpen = openAccordion === item.title;
+              const isOpen = openAccordions.includes(item.title);
               return (
                 <div
                   key={item.title}
@@ -388,7 +385,11 @@ export default function ProductDetailView({
                   <button
                     type="button"
                     onClick={() =>
-                      setOpenAccordion(isOpen ? null : item.title)
+                      setOpenAccordions((current) =>
+                        isOpen
+                          ? current.filter((title) => title !== item.title)
+                          : [...current, item.title]
+                      )
                     }
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between py-4 text-left text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:text-[#6B1E2E]"
@@ -412,47 +413,7 @@ export default function ProductDetailView({
               id="customer-reviews"
               className="border-b border-[#6B1E2E]/45"
             >
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenAccordion(
-                    openAccordion === "Customer Reviews"
-                      ? null
-                      : "Customer Reviews"
-                  )
-                }
-                aria-expanded={openAccordion === "Customer Reviews"}
-                className="flex w-full flex-wrap items-center justify-between gap-2 py-4 text-left text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:text-[#6B1E2E]"
-              >
-                <span>
-                  Customer Reviews ({reviews.reviews.length})
-                  <span className="ml-2 inline-flex items-center gap-1 normal-case tracking-normal">
-                    <span className="inline-flex gap-0.5" aria-hidden="true">
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <span
-                          key={index}
-                          className={
-                            index < Math.round(reviews.averageRating)
-                              ? "text-[#6B1E2E]"
-                              : "text-[#F2EADF]"
-                          }
-                        >
-                          ★
-                        </span>
-                      ))}
-                    </span>
-                    <span className="text-[#6B1E2E]">
-                      {reviews.averageRating.toFixed(1)}
-                    </span>
-                  </span>
-                </span>
-                {openAccordion === "Customer Reviews" ? (
-                  <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
-                ) : (
-                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
-                )}
-              </button>
-              {openAccordion === "Customer Reviews" && product.databaseId && (
+              {product.databaseId && (
                 <CustomerReviews
                   productId={product.databaseId}
                   productSlug={product.slug}

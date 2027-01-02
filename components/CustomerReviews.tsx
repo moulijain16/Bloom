@@ -324,12 +324,14 @@ export default function CustomerReviews({
   }
 
   return (
-    <div className="pb-5">
+    <div className="pb-5 pt-5">
+      <h2 className="mb-5 font-serif text-xl text-[#6B1E2E] sm:text-2xl">
+        Customer Reviews
+      </h2>
       <section className="grid gap-6 border-b border-[#6B1E2E]/35 pb-6 sm:grid-cols-[minmax(10rem,0.8fr)_minmax(0,1.2fr)]">
         <div>
           <p className="font-serif text-4xl text-[#6B1E2E]">
             {averageRating.toFixed(1)}
-            <span className="ml-1 text-lg text-[#6B1E2E]">out of 5</span>
           </p>
           <RatingStars
             rating={averageRating}
@@ -341,10 +343,10 @@ export default function CustomerReviews({
         </div>
         <div className="space-y-2">
           {ratingCounts.map(({ rating: value, count }) => (
-            <div key={value} className="flex items-center gap-3 text-xs text-[#6B1E2E]">
-              <span className="w-8 shrink-0">{value} star</span>
+            <div key={value} className="grid grid-cols-[4.5rem_minmax(0,1fr)_1.5rem] items-center gap-3 text-xs text-[#6B1E2E]">
+              <span className="w-full whitespace-nowrap">{value} stars</span>
               <div
-                className="h-2 flex-1 overflow-hidden rounded-full bg-[#F2EADF]"
+                className="h-2 w-full overflow-hidden rounded-full bg-[#6B1E2E]/15"
                 role="progressbar"
                 aria-label={`${value} star reviews`}
                 aria-valuemin={0}
@@ -363,46 +365,6 @@ export default function CustomerReviews({
           ))}
         </div>
       </section>
-
-      <div className="flex flex-wrap items-center gap-3 py-5">
-        {!ownReview ? (
-          currentUserId ? (
-            <button
-              type="button"
-              onClick={openNewForm}
-              className="inline-flex min-h-11 items-center border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] hover:bg-[#6B1E2E]/5"
-            >
-              Write a Review
-            </button>
-          ) : (
-            <Link
-              href={loginPath}
-              className="inline-flex min-h-11 items-center border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] hover:bg-[#6B1E2E]/5"
-            >
-              Write a Review
-            </Link>
-          )
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={openEditForm}
-              disabled={isSaving}
-              className="inline-flex min-h-11 items-center border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] disabled:opacity-50"
-            >
-              Edit your review
-            </button>
-            <button
-              type="button"
-              onClick={deleteReview}
-              disabled={isSaving}
-              className="inline-flex min-h-11 items-center px-3 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] underline underline-offset-4 disabled:opacity-50"
-            >
-              Delete your review
-            </button>
-          </>
-        )}
-      </div>
 
       {showForm && (
         <form
@@ -428,7 +390,9 @@ export default function CustomerReviews({
                   aria-label={`${value} star${value === 1 ? "" : "s"}`}
                   aria-pressed={rating === value}
                   className={`min-h-11 min-w-11 text-2xl ${
-                    value <= rating ? "text-[#6B1E2E]" : "text-[#F2EADF]"
+                    value <= rating
+  ? "text-[#6B1E2E]"
+  : "text-transparent [-webkit-text-stroke:1.5px_#6B1E2E]"
                   }`}
                 >
                   ★
@@ -623,6 +587,45 @@ export default function CustomerReviews({
           ))}
         </div>
       )}
+      <div className="flex flex-wrap items-center gap-3 pt-5">
+        {!ownReview ? (
+          currentUserId ? (
+            <button
+              type="button"
+              onClick={openNewForm}
+              className="inline-flex min-h-11 items-center rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
+            >
+              Write a Review
+            </button>
+          ) : (
+            <Link
+              href={loginPath}
+              className="inline-flex min-h-11 items-center rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
+            >
+              Write a Review
+            </Link>
+          )
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={openEditForm}
+              disabled={isSaving}
+              className="inline-flex min-h-11 items-center rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] disabled:opacity-50"
+            >
+              Edit your review
+            </button>
+            <button
+              type="button"
+              onClick={deleteReview}
+              disabled={isSaving}
+              className="inline-flex min-h-11 items-center rounded-md px-3 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] underline underline-offset-4 disabled:opacity-50"
+            >
+              Delete your review
+            </button>
+          </>
+        )}
+      </div>
       {largePhoto && (
         <div
           role="dialog"

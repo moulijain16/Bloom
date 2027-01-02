@@ -149,7 +149,9 @@ export default function ProductCard({
       </Link>
       {showColorSwatches && (
         <div className="mt-3 flex flex-wrap gap-2" aria-label="Available colors">
-          {product.colors.map((color) => (
+          {product.colors
+            .filter((color) => (product.colorImages?.[color]?.length ?? 0) > 0)
+            .map((color) => (
             <span
               key={color}
               title={color}
