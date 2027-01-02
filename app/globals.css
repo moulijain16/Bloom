@@ -44,3 +44,12 @@ input[type="search"]::-webkit-search-cancel-button {
 .product-thumbnail-strip::-webkit-scrollbar {
   display: none;
 }
+
+
+.footer-link {
+  transition: opacity 0.2s ease;
+}
+
+.footer-link:hover {
+  opacity: 0.65;
+}
