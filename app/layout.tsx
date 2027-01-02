@@ -44,7 +44,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body className="flex min-h-screen flex-col bg-[#FAF7F2] font-sans text-[#222222] antialiased">
+      <body className="flex min-h-screen flex-col bg-cream font-sans text-maroon antialiased">
         <StoreProviders>
           <Navbar />
           <main className="flex-1">{children}</main>

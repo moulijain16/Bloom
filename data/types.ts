@@ -12,6 +12,7 @@ export interface Product {
   colorHex?: Partial<Record<string, string>>;
   description: string;
   image: string | null;
+  hoverImages?: string[];
   colorImages?: Partial<Record<string, string[]>>;
   stock?: number;
   isNew?: boolean;

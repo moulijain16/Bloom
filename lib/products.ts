@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Json, ProductRecord } from "@/lib/supabase/database.types";
 import { LEGACY_PRODUCT_IDS } from "@/data/legacyProductIds";
 import { Product, ProductCategory } from "@/data/types";
-import { resolveImage } from "@/data/resolveImage";
+import { resolveImage, resolveSiblingProductViews } from "@/data/resolveImage";
 
 const PRODUCT_CATEGORIES = new Set<ProductCategory>([
   "Kurtis",
@@ -76,6 +76,14 @@ export function mapProductRecord(row: ProductRecord): Product {
       : [image, ...primaryGallery];
   }
 
+  // Enrich each color gallery with any matching front/back/side/detail files on disk.
+  for (const [color, gallery] of Object.entries(colorImages)) {
+    colorImages[color] = resolveSiblingProductViews(gallery[0] ?? null, gallery);
+  }
+
+  const primaryGallery = primaryColor ? colorImages[primaryColor] : undefined;
+  const hoverImages = resolveSiblingProductViews(image, primaryGallery);
+
   return {
     id: row.id,
     databaseId: row.id,
@@ -87,7 +95,8 @@ export function mapProductRecord(row: ProductRecord): Product {
     sizes: row.sizes,
     colors: row.colors,
     colorHex,
-    image,
+    image: hoverImages[0] ?? image,
+    hoverImages,
     colorImages,
     stock: row.stock,
     isNew: row.is_new,

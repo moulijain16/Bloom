@@ -1,18 +1,39 @@
 @import "tailwindcss";
 
+:root {
+  --bloom-cream: #FAF7F2;
+  --bloom-maroon: #6B1E2E;
+  color-scheme: light;
+}
+
 @theme {
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --color-cream: #FAF7F2;
+  --color-maroon: #6B1E2E;
 }
 
-html {
+html,
+body {
+  background-color: var(--bloom-cream);
+  color: var(--bloom-maroon);
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: #FAF7F2;
-  color: #222222;
-  font-family: var(--font-sans);
+::selection {
+  background-color: var(--bloom-maroon);
+  color: var(--bloom-cream);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--bloom-maroon);
+  outline-offset: 2px;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .product-thumbnail-strip {
