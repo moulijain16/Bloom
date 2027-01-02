@@ -171,7 +171,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#FAF7F2] px-6 py-12 text-[#6B1E2E] sm:px-10 lg:px-16">
+    <footer className="w-full bg-[#F1EADF] px-6 py-12 text-[#6B1E2E] sm:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl">
 
         {/* Main Footer */}

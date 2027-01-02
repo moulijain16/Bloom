@@ -49,16 +49,16 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-10 lg:pb-24 lg:pt-16">
+      <section className="mx-auto max-w-7xl bg-[#F2EADF] px-4 pb-16 pt-10 sm:px-6 lg:px-10 lg:pb-24 lg:pt-16">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="order-2 lg:order-1 lg:col-span-5">
             <p className="text-xs uppercase tracking-[0.22em] text-[#6B1E2E]">
               Seasonal Edit
             </p>
-            <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.12] tracking-tight text-[#222222] sm:text-5xl lg:text-[54px]">
+            <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.12] tracking-tight text-[#6B1E2E] sm:text-5xl lg:text-[54px]">
               Quietly tailored for everyday ease.
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-[#5C5752]">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-[#6B1E2E] sm:text-lg lg:max-w-sm lg:text-[17px]">
               Natural cotton, washed linen, and handwoven silk-blends cut in
               clean silhouettes that move effortlessly from morning light to
               evening gatherings.
@@ -73,7 +73,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="#categories"
-                className="inline-flex min-h-11 items-center border-b border-[#222222] pb-1 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
+                className="inline-flex min-h-11 items-center  border-[#6B1E2E]  text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
               >
                 View Categories
               </Link>
@@ -97,7 +97,7 @@ export default async function HomePage() {
       {/* Category Section */}
       <section
         id="categories"
-        className="border-t border-[#B08D57]/45 bg-[#F1EADF] py-16 sm:py-20 lg:py-24"
+        className="border-t border-[#6B1E2E]/45 bg-[#F1EADF] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -105,11 +105,11 @@ export default async function HomePage() {
               <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
                 Browse By Form
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
                 Shop by Category
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#5C5752]">
+            <p className="max-w-sm text-sm leading-relaxed text-[#6B1E2E]">
               Four core wardrobes built around breathable Indian weaves and
               considered tailoring.
             </p>
@@ -130,12 +130,12 @@ export default async function HomePage() {
                     className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="mt-3.5 flex items-center justify-between border-b border-[#B08D57]/45 pb-2.5 transition-colors duration-300 group-hover:border-[#6B1E2E]">
+                <div className="mt-3.5 flex items-center justify-between border-b border-[#6b1e2e]/45 pb-2.5 transition-colors duration-300 group-hover:border-[#6B1E2E]">
                   <div>
                     <h3 className="font-serif text-xl font-normal text-[#222222] transition-colors group-hover:text-[#6B1E2E]">
                       {category.name}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#6E6860]">
+                    <p className="mt-0.5 text-xs text-[#6B1E2E]">
                       {category.subtitle}
                     </p>
                   </div>
@@ -153,18 +153,18 @@ export default async function HomePage() {
       {/* Editorial About Note */}
       <section
         id="about"
-        className="border-t border-[#B08D57]/45 bg-[#FAF7F2] py-14 sm:py-16 lg:py-20"
+        className="border-t border-[#6b1e2e]/45 bg-[#F1EADF] py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-10">
           <div className="lg:col-span-5">
             <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
               The Atelier
             </p>
-            <h2 className="mt-2 font-serif text-2xl font-normal leading-snug text-[#222222] sm:text-3xl">
+            <h2 className="mt-2 font-serif text-2xl font-normal leading-snug text-[#6b1e2e] sm:text-3xl">
               Woven slowly, finished cleanly.
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[#5C5752] sm:text-base lg:col-span-7">
+          <p className="text-sm leading-relaxed text-[#6B1E2E] sm:text-base lg:col-span-7">
             Each Bloom garment begins with undyed yarns, regional handlooms,
             and unhurried pattern work. Rather than chasing fast seasonal
             cycles, we release focused editions meant to be worn, re-styled,
@@ -176,19 +176,19 @@ export default async function HomePage() {
       {/* New Arrivals Grid */}
       <section
         id="new-arrivals"
-        className="border-t border-[#B08D57]/45 bg-[#F1EADF] py-16 sm:py-20 lg:py-24"
+        className="border-t border-[#6B1E2E]/45 bg-[#F1EADF] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="flex items-end justify-between border-b border-[#B08D57]/45 pb-5">
+          <div className="flex items-end justify-between border-b border-[#6B1E2E]/45 pb-5">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
                 Just Landed
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
                 New Arrivals
               </h2>
             </div>
-            <span className="text-xs uppercase tracking-[0.16em] text-[#6E6860]">
+            <span className="text-xs uppercase tracking-[0.16em] text-[#6B1E2E]">
               {products.length} Pieces
             </span>
           </div>
