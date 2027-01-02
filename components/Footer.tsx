@@ -4,28 +4,28 @@
 //   return (
 //     <footer
 //       id="contact"
-//       className="border-t border-[#B08D57]/45 bg-[#FAF7F2] text-[#222222]"
+//       className="border-t border-[#6B1E2E]/45 bg-[#F2EADF] text-[#6B1E2E]"
 //     >
 //       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
 //         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5">
 //           <div className="sm:col-span-2 lg:col-span-1">
 //             <Link
 //               href="/"
-//               className="font-serif text-2xl tracking-tight text-[#222222] transition-colors hover:text-[#6B1E2E]"
+//               className="font-serif text-2xl tracking-tight text-[#6B1E2E] transition-colors hover:text-[#6B1E2E]"
 //             >
 //               Bloom
 //             </Link>
-//             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#5C5752]">
+//             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#6B1E2E]">
 //               Thoughtfully tailored kurtis, dresses, tops, and sarees in natural
 //               weaves designed for everyday ease.
 //             </p>
 //           </div>
 
 //           <div>
-//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
 //               Shop
 //             </h3>
-//             <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
+//             <ul className="mt-4 space-y-2.5 text-sm text-[#6B1E2E]">
 //               <li>
 //                 <Link href="/shop" className="transition-colors hover:text-[#6B1E2E]">
 //                   All pieces
@@ -67,10 +67,10 @@
 //           </div>
 
 //           <div>
-//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
 //               Help
 //             </h3>
-//             <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
+//             <ul className="mt-4 space-y-2.5 text-sm text-[#6B1E2E]">
 //               <li>
 //                 <Link
 //                   href="/shipping"
@@ -107,10 +107,10 @@
 //           </div>
 
 //           <div>
-//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
 //               About
 //             </h3>
-//             <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
+//             <ul className="mt-4 space-y-2.5 text-sm text-[#6B1E2E]">
 //               <li>
 //                 <Link href="/about" className="transition-colors hover:text-[#6B1E2E]">
 //                   Our story
@@ -125,10 +125,10 @@
 //           </div>
 
 //           <div>
-//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+//             <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
 //               Contact
 //             </h3>
-//             <ul className="mt-4 space-y-2.5 text-sm text-[#5C5752]">
+//             <ul className="mt-4 space-y-2.5 text-sm text-[#6B1E2E]">
 //               <li>
 //                 <Link href="/contact" className="transition-colors hover:text-[#6B1E2E]">
 //                   Contact the studio
@@ -156,7 +156,7 @@
 //           </div>
 //         </div>
 
-//         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#B08D57]/45 pt-8 text-xs text-[#6E6860] sm:flex-row sm:items-center">
+//         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#6B1E2E]/45 pt-8 text-xs text-[#6B1E2E] sm:flex-row sm:items-center">
 //           <p>&copy; {new Date().getFullYear()} Bloom. All rights reserved.</p>
 //           <p>Handwoven textiles &amp; small-batch womenswear.</p>
 //         </div>
@@ -171,7 +171,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#F1EADF] px-6 py-12 text-[#6B1E2E] sm:px-10 lg:px-16">
+    <footer className="w-full bg-[#F2EADF] px-6 py-12 text-[#6B1E2E] sm:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl">
 
         {/* Main Footer */}
@@ -199,7 +199,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6B1E2E]/50 transition-all hover:bg-[#6B1E2E] hover:text-[#FAF7F2]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6B1E2E]/50 transition-all hover:bg-[#6B1E2E] hover:text-[#F2EADF]"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
                   stroke="currentColor" strokeWidth="1.7"
@@ -214,7 +214,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6B1E2E]/50 transition-all hover:bg-[#6B1E2E] hover:text-[#FAF7F2]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6B1E2E]/50 transition-all hover:bg-[#6B1E2E] hover:text-[#F2EADF]"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
                   stroke="currentColor" strokeWidth="1.7"
@@ -229,7 +229,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6B1E2E]/50 transition-all hover:bg-[#6B1E2E] hover:text-[#FAF7F2]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6B1E2E]/50 transition-all hover:bg-[#6B1E2E] hover:text-[#F2EADF]"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
                   stroke="currentColor" strokeWidth="1.7"

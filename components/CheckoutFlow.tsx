@@ -325,7 +325,7 @@ export default function CheckoutFlow({
 
   if (!isLoaded) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-[#5C5752] sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-[#6B1E2E] sm:px-6 lg:px-10">
         Loading your checkout...
       </div>
     );
@@ -334,10 +334,10 @@ export default function CheckoutFlow({
   if (!buyNow && items.length === 0) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-10">
-        <h1 className="font-serif text-3xl font-normal text-[#222222]">
+        <h1 className="font-serif text-3xl font-normal text-[#6B1E2E]">
           Your cart is empty
         </h1>
-        <p className="mt-3 text-sm text-[#5C5752]">
+        <p className="mt-3 text-sm text-[#6B1E2E]">
           Taking you back to your cart.
         </p>
         {!redirecting && (
@@ -353,13 +353,13 @@ export default function CheckoutFlow({
   }
 
   const fieldClass =
-    "mt-2 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none transition-colors focus:border-[#6B1E2E]";
+    "mt-2 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none transition-colors focus:border-[#6B1E2E]";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <nav
         aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
+        className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6B1E2E]"
       >
         <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
           Home
@@ -369,10 +369,10 @@ export default function CheckoutFlow({
           Cart
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-        <span className="text-[#222222]">Checkout</span>
+        <span className="text-[#6B1E2E]">Checkout</span>
       </nav>
 
-      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
         Checkout
       </h1>
 
@@ -384,11 +384,11 @@ export default function CheckoutFlow({
                 <p className="text-xs uppercase tracking-[0.16em] text-[#6B1E2E]">
                   Step 1 of 2
                 </p>
-                <h2 className="mt-2 font-serif text-2xl font-normal text-[#222222]">
+                <h2 className="mt-2 font-serif text-2xl font-normal text-[#6B1E2E]">
                   Review your order
                 </h2>
                 {reviewItems.length > 0 ? (
-                  <div className="mt-5 divide-y divide-[#B08D57]/35 border-y border-[#B08D57]/35">
+                  <div className="mt-5 divide-y divide-[#6B1E2E]/35 border-y border-[#6B1E2E]/35">
                     {reviewItems.map((item) => (
                       <article
                         key={`${item.id}-${item.size}-${item.color}`}
@@ -403,7 +403,7 @@ export default function CheckoutFlow({
                             })
                           }
                           aria-label={`Preview ${item.name}`}
-                          className="aspect-[3/4] overflow-hidden rounded-[2px] bg-[#E5E4E0]"
+                          className="aspect-[3/4] overflow-hidden rounded-md bg-[#F2EADF]"
                         >
                           <EditorialImage
                             src={item.image}
@@ -412,8 +412,8 @@ export default function CheckoutFlow({
                             sizes="96px"
                           />
                         </button>
-                        <div className="min-w-0 text-sm text-[#5C5752]">
-                          <h3 className="font-serif text-lg text-[#222222]">
+                        <div className="min-w-0 text-sm text-[#6B1E2E]">
+                          <h3 className="font-serif text-lg text-[#6B1E2E]">
                             {item.name}
                           </h3>
                           <p className="mt-1">
@@ -423,27 +423,27 @@ export default function CheckoutFlow({
                           <p className="mt-1">Quantity: {item.quantity}</p>
                           <p className="mt-1 text-xs">Sold by Bloom</p>
                         </div>
-                        <p className="col-start-2 text-sm font-medium text-[#222222] sm:col-start-3 sm:row-start-1 sm:self-center">
+                        <p className="col-start-2 text-sm font-medium text-[#6B1E2E] sm:col-start-3 sm:row-start-1 sm:self-center">
                           {priceFormatter.format(item.price * item.quantity)}
                         </p>
                       </article>
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-5 rounded-[2px] border border-[#B08D57]/45 bg-[#F1EADF] p-5 text-sm text-[#5C5752]">
+                  <p className="mt-5 rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] p-5 text-sm text-[#6B1E2E]">
                     This selected item is no longer in your cart. Return to the
                     product page and try again.
                   </p>
                 )}
-                <p className="mt-4 text-sm text-[#5C5752]">
+                <p className="mt-4 text-sm text-[#6B1E2E]">
                   Estimated delivery: {estimatedDelivery} (5 to 7 days from
                   today)
                 </p>
               </section>
 
-              <section className="border-t border-[#B08D57]/45 pt-6">
+              <section className="border-t border-[#6B1E2E]/45 pt-6">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="font-serif text-2xl font-normal text-[#222222]">
+                  <h2 className="font-serif text-2xl font-normal text-[#6B1E2E]">
                     Delivery details
                   </h2>
                   {hasDeliveryDetails && (
@@ -456,8 +456,8 @@ export default function CheckoutFlow({
                   )}
                 </div>
                 {hasDeliveryDetails && profile ? (
-                  <address className="mt-4 text-sm not-italic leading-relaxed text-[#5C5752]">
-                    <span className="font-medium text-[#222222]">
+                  <address className="mt-4 text-sm not-italic leading-relaxed text-[#6B1E2E]">
+                    <span className="font-medium text-[#6B1E2E]">
                       {profile.fullName}
                     </span>
                     <br />
@@ -470,8 +470,8 @@ export default function CheckoutFlow({
                     {profile.country}
                   </address>
                 ) : (
-                  <div className="mt-4 rounded-[2px] border border-[#B08D57]/45 bg-[#F1EADF] p-5">
-                    <p className="text-sm text-[#5C5752]">
+                  <div className="mt-4 rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] p-5">
+                    <p className="text-sm text-[#6B1E2E]">
                       Add your delivery address
                     </p>
                     <Link
@@ -491,7 +491,7 @@ export default function CheckoutFlow({
                   setStep(2);
                 }}
                 disabled={!hasDeliveryDetails || reviewItems.length === 0}
-                className="min-h-12 w-full rounded-[2px] bg-[#6B1E2E] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:min-w-56 lg:min-h-0"
+                className="min-h-12 w-full rounded-md bg-[#6B1E2E] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:min-w-56 lg:min-h-0"
               >
                 Continue
               </button>
@@ -502,12 +502,12 @@ export default function CheckoutFlow({
                 <p className="text-xs uppercase tracking-[0.16em] text-[#6B1E2E]">
                   Step 2 of 2
                 </p>
-                <h2 className="mt-2 font-serif text-2xl font-normal text-[#222222]">
+                <h2 className="mt-2 font-serif text-2xl font-normal text-[#6B1E2E]">
                   Choose payment method
                 </h2>
                 <fieldset className="mt-5 space-y-3">
                   <legend className="sr-only">Payment method</legend>
-                  <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[2px] border border-[#D6CFC3] px-4 text-sm text-[#5C5752]">
+                  <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-[#6B1E2E]/45 px-4 text-sm text-[#6B1E2E]">
                     <input
                       type="radio"
                       name="paymentMethod"
@@ -518,7 +518,7 @@ export default function CheckoutFlow({
                     />
                     Cash on delivery
                   </label>
-                  <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[2px] border border-[#D6CFC3] px-4 text-sm text-[#5C5752]">
+                  <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-[#6B1E2E]/45 px-4 text-sm text-[#6B1E2E]">
                     <input
                       type="radio"
                       name="paymentMethod"
@@ -532,12 +532,12 @@ export default function CheckoutFlow({
                 </fieldset>
               </section>
 
-              <section className="border-t border-[#B08D57]/45 pt-6">
-                <h2 className="font-serif text-xl font-normal text-[#222222]">
+              <section className="border-t border-[#6B1E2E]/45 pt-6">
+                <h2 className="font-serif text-xl font-normal text-[#6B1E2E]">
                   Delivering to
                 </h2>
                 {profile && (
-                  <p className="mt-3 text-sm leading-relaxed text-[#5C5752]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#6B1E2E]">
                     {profile.fullName} · {profile.phone}
                     <br />
                     {profile.address}, {profile.city}, {profile.state}{" "}
@@ -547,7 +547,7 @@ export default function CheckoutFlow({
               </section>
 
               {storageError && (
-                <p role="alert" className="text-sm text-red-700">
+                <p role="alert" className="text-sm text-maroon">
                   {storageError}
                 </p>
               )}
@@ -559,14 +559,14 @@ export default function CheckoutFlow({
                     setStorageError("");
                     setStep(1);
                   }}
-                  className="inline-flex min-h-12 items-center justify-center rounded-[2px] border border-[#6B1E2E] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
+                  className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#6B1E2E] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="min-h-12 flex-1 rounded-[2px] bg-[#6B1E2E] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-60"
+                  className="min-h-12 flex-1 rounded-md bg-[#6B1E2E] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-60"
                 >
                   {isProcessing
                     ? paymentMethod === "online"
@@ -579,26 +579,26 @@ export default function CheckoutFlow({
           )}
         </div>
 
-        <aside className="h-fit rounded-[2px] border border-[#B08D57]/45 bg-[#F1EADF] p-6 sm:p-7">
-          <h2 className="font-serif text-2xl font-normal text-[#222222]">
+        <aside className="h-fit rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] p-6 sm:p-7">
+          <h2 className="font-serif text-2xl font-normal text-[#6B1E2E]">
             Order summary
           </h2>
-          <div className="mt-5 space-y-3 border-t border-[#B08D57]/45 pt-5 text-sm">
-            <div className="flex justify-between gap-4 text-[#5C5752]">
+          <div className="mt-5 space-y-3 border-t border-[#6B1E2E]/45 pt-5 text-sm">
+            <div className="flex justify-between gap-4 text-[#6B1E2E]">
               <span>Subtotal</span>
               <span>{priceFormatter.format(subtotal)}</span>
             </div>
-            <div className="flex justify-between gap-4 text-[#5C5752]">
+            <div className="flex justify-between gap-4 text-[#6B1E2E]">
               <span>Shipping</span>
               <span>
                 {shipping === 0 ? "Free" : priceFormatter.format(shipping)}
               </span>
             </div>
-            <p className="text-xs text-[#6E6860]">
+            <p className="text-xs text-[#6B1E2E]">
               Free shipping on orders above Rs. 1999
             </p>
           </div>
-          <div className="mt-5 flex justify-between gap-4 border-t border-[#B08D57]/45 pt-5 text-sm font-medium text-[#222222]">
+          <div className="mt-5 flex justify-between gap-4 border-t border-[#6B1E2E]/45 pt-5 text-sm font-medium text-[#6B1E2E]">
             <span>Total</span>
             <span>{priceFormatter.format(total)}</span>
           </div>
@@ -607,7 +607,7 @@ export default function CheckoutFlow({
 
       {previewImage && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-maroon/75 p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Product image preview"
@@ -621,11 +621,11 @@ export default function CheckoutFlow({
               type="button"
               onClick={() => setPreviewImage(null)}
               aria-label="Close image preview"
-              className="absolute right-2 top-2 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-[#FAF7F2] text-[#222222]"
+              className="absolute right-2 top-2 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-[#F2EADF] text-[#6B1E2E]"
             >
               <X className="h-5 w-5" />
             </button>
-            <div className="aspect-[3/4] max-h-[85vh] overflow-hidden rounded-[2px] bg-[#E5E4E0]">
+            <div className="aspect-[3/4] max-h-[85vh] overflow-hidden rounded-md bg-[#F2EADF]">
               <EditorialImage
                 src={previewImage.src}
                 alt={previewImage.alt}

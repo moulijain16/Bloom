@@ -62,32 +62,32 @@ export default function ProductsManager({
       {saved && (
         <p
           role="status"
-          className="mb-5 border border-[#B08D57]/45 bg-[#F1EADF] px-4 py-3 text-sm text-[#6B1E2E]"
+          className="mb-5 border border-[#6B1E2E]/45 bg-[#F2EADF] px-4 py-3 text-sm text-[#6B1E2E]"
         >
           Product saved
         </p>
       )}
       {errorMessage && (
-        <p role="alert" className="mb-5 text-sm text-red-700">
+        <p role="alert" className="mb-5 text-sm text-maroon">
           {errorMessage}
         </p>
       )}
       <label className="block max-w-md">
-        <span className="mb-2 block text-xs uppercase tracking-[0.14em] text-[#5C5752]">
+        <span className="mb-2 block text-xs uppercase tracking-[0.14em] text-[#6B1E2E]">
           Search products
         </span>
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by name, slug, or category"
-          className="min-h-11 w-full border border-[#D6CFC3] bg-transparent px-3 text-sm text-[#222222] outline-none focus:border-[#6B1E2E]"
+          className="min-h-11 w-full border border-[#6B1E2E]/45 bg-transparent px-3 text-sm text-[#6B1E2E] outline-none focus:border-[#6B1E2E]"
         />
       </label>
 
-      <div className="mt-5 overflow-x-auto border-y border-[#B08D57]/45">
+      <div className="mt-5 overflow-x-auto border-y border-[#6B1E2E]/45">
         <table className="w-full min-w-[700px] border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#B08D57]/35 text-xs uppercase tracking-[0.13em] text-[#5C5752]">
+            <tr className="border-b border-[#6B1E2E]/35 text-xs uppercase tracking-[0.13em] text-[#6B1E2E]">
               <th className="py-3 pr-4 font-medium">Product</th>
               <th className="py-3 pr-4 font-medium">Category</th>
               <th className="py-3 pr-4 font-medium">Price</th>
@@ -95,12 +95,12 @@ export default function ProductsManager({
               <th className="py-3 text-right font-medium">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#B08D57]/25">
+          <tbody className="divide-y divide-[#6B1E2E]/25">
             {filteredProducts.map((product) => (
               <tr key={product.id}>
                 <td className="py-3 pr-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="relative h-14 w-12 shrink-0 bg-[#F1EADF]">
+                    <div className="relative h-14 w-12 shrink-0 bg-[#F2EADF]">
                       {product.image && (
                         <Image
                           src={product.image}
@@ -114,14 +114,14 @@ export default function ProductsManager({
                     <span className="max-w-[220px] truncate">{product.name}</span>
                   </div>
                 </td>
-                <td className="py-3 pr-4 text-[#5C5752]">{product.category}</td>
+                <td className="py-3 pr-4 text-[#6B1E2E]">{product.category}</td>
                 <td className="py-3 pr-4">₹{product.price.toLocaleString("en-IN")}</td>
                 <td className="py-3 pr-4">{product.stock}</td>
                 <td className="py-3 text-right">
                   <div className="flex justify-end gap-2">
                     <Link
                       href={`/admin/products/${product.id}/edit`}
-                      className="inline-flex min-h-11 items-center border border-[#B08D57]/60 px-3 text-xs uppercase tracking-[0.1em] hover:text-[#6B1E2E]"
+                      className="inline-flex min-h-11 items-center border border-[#6B1E2E]/60 px-3 text-xs uppercase tracking-[0.1em] hover:text-[#6B1E2E]"
                     >
                       Edit
                     </Link>
@@ -129,7 +129,7 @@ export default function ProductsManager({
                       type="button"
                       disabled={deletingId === product.id}
                       onClick={() => void deleteProduct(product)}
-                      className="min-h-11 border border-[#B08D57]/60 px-3 text-xs uppercase tracking-[0.1em] text-[#6B1E2E] hover:bg-[#F1EADF] disabled:opacity-50"
+                      className="min-h-11 border border-[#6B1E2E]/60 px-3 text-xs uppercase tracking-[0.1em] text-[#6B1E2E] hover:bg-[#F2EADF] disabled:opacity-50"
                     >
                       {deletingId === product.id ? "Deleting…" : "Delete"}
                     </button>
@@ -139,7 +139,7 @@ export default function ProductsManager({
             ))}
             {filteredProducts.length === 0 && (
               <tr>
-                <td colSpan={5} className="py-10 text-center text-sm text-[#5C5752]">
+                <td colSpan={5} className="py-10 text-center text-sm text-[#6B1E2E]">
                   {products.length === 0
                     ? "No products yet. Add the first product to get started."
                     : "No products match that search."}

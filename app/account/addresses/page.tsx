@@ -14,13 +14,13 @@ export default async function AccountAddressesPage() {
   return (
     <CustomerAccountLayout active="addresses">
       <section>
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+        <h1 className="font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
           Addresses
         </h1>
-        <div className="mt-6 border border-[#B08D57]/45 bg-[#F1EADF] p-5 sm:p-7">
+        <div className="mt-6 border border-[#6B1E2E]/45 bg-[#F2EADF] p-5 sm:p-7">
           {hasAddress ? (
-            <address className="text-sm not-italic leading-relaxed text-[#5C5752]">
-              <span className="font-medium text-[#222222]">{fullName}</span>
+            <address className="text-sm not-italic leading-relaxed text-[#6B1E2E]">
+              <span className="font-medium text-[#6B1E2E]">{fullName}</span>
               <br />
               {profile?.phone}
               <br />
@@ -33,13 +33,13 @@ export default async function AccountAddressesPage() {
               {profile?.country}
             </address>
           ) : (
-            <p className="text-sm text-[#5C5752]">
+            <p className="text-sm text-[#6B1E2E]">
               No delivery address has been saved yet.
             </p>
           )}
           <Link
             href="/account"
-            className="mt-5 inline-flex min-h-11 items-center rounded-[2px] border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
+            className="mt-5 inline-flex min-h-11 items-center rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
           >
             Edit
           </Link>

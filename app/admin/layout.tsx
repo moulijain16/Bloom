@@ -18,7 +18,7 @@ export default async function AdminLayout({
         Bloom administration
       </p>
       <div className="mt-5 grid min-w-0 gap-7 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
-        <aside className="hidden border-r border-[#B08D57]/45 pr-5 lg:block">
+        <aside className="hidden border-r border-[#6B1E2E]/45 pr-5 lg:block">
           <AdminNavigation />
         </aside>
         <div className="min-w-0">

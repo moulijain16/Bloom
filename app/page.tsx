@@ -66,14 +66,14 @@ export default async function HomePage() {
             <div className="mt-8 flex items-center gap-6">
               <Link
                 href="/shop"
-                className="inline-flex min-h-11 items-center gap-3 rounded-[2px] bg-[#6B1E2E] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors duration-300 hover:bg-[#541623] lg:min-h-0"
+                className="inline-flex min-h-11 items-center gap-3 rounded-md bg-[#6B1E2E] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#F2EADF] transition-colors duration-300 hover:bg-[#541623] lg:min-h-0"
               >
                 Shop Now
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Link>
               <Link
                 href="#categories"
-                className="inline-flex min-h-11 items-center  border-[#6B1E2E]  text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
+                className="inline-flex min-h-11 items-center  border-[#6B1E2E]  text-xs uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
               >
                 View Categories
               </Link>
@@ -81,7 +81,7 @@ export default async function HomePage() {
           </div>
 
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-[#E5E4E0] sm:aspect-[5/4] lg:aspect-[6/5]">
+            <div className="aspect-[4/5] w-full overflow-hidden rounded-md bg-[#F2EADF] sm:aspect-[5/4] lg:aspect-[6/5]">
               <EditorialImage
                 src={heroImage}
                 alt="Bloom seasonal womenswear lookbook"
@@ -97,7 +97,7 @@ export default async function HomePage() {
       {/* Category Section */}
       <section
         id="categories"
-        className="border-t border-[#6B1E2E]/45 bg-[#F1EADF] py-16 sm:py-20 lg:py-24"
+        className="border-t border-[#6B1E2E]/45 bg-[#F2EADF] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -122,7 +122,7 @@ export default async function HomePage() {
                 href={`/shop?category=${encodeURIComponent(category.name)}`}
                 className="group block"
               >
-                <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#E5E4E0]">
+                <div className="aspect-[3/4] w-full overflow-hidden rounded-md bg-[#F2EADF]">
                   <EditorialImage
                     src={category.resolvedImage}
                     alt={category.name}
@@ -130,9 +130,9 @@ export default async function HomePage() {
                     className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="mt-3.5 flex items-center justify-between border-b border-[#6b1e2e]/45 pb-2.5 transition-colors duration-300 group-hover:border-[#6B1E2E]">
+                <div className="mt-3.5 flex items-center justify-between border-b border-[#6B1E2E]/45 pb-2.5 transition-colors duration-300 group-hover:border-[#6B1E2E]">
                   <div>
-                    <h3 className="font-serif text-xl font-normal text-[#222222] transition-colors group-hover:text-[#6B1E2E]">
+                    <h3 className="font-serif text-xl font-normal text-[#6B1E2E] transition-colors group-hover:text-[#6B1E2E]">
                       {category.name}
                     </h3>
                     <p className="mt-0.5 text-xs text-[#6B1E2E]">
@@ -140,7 +140,7 @@ export default async function HomePage() {
                     </p>
                   </div>
                   <ArrowRight
-                    className="h-4 w-4 text-[#5C5752] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#6B1E2E]"
+                    className="h-4 w-4 text-[#6B1E2E] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#6B1E2E]"
                     strokeWidth={1.5}
                   />
                 </div>
@@ -153,14 +153,14 @@ export default async function HomePage() {
       {/* Editorial About Note */}
       <section
         id="about"
-        className="border-t border-[#6b1e2e]/45 bg-[#F1EADF] py-14 sm:py-16 lg:py-20"
+        className="border-t border-[#6B1E2E]/45 bg-[#F2EADF] py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-10">
           <div className="lg:col-span-5">
             <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
               The Atelier
             </p>
-            <h2 className="mt-2 font-serif text-2xl font-normal leading-snug text-[#6b1e2e] sm:text-3xl">
+            <h2 className="mt-2 font-serif text-2xl font-normal leading-snug text-[#6B1E2E] sm:text-3xl">
               Woven slowly, finished cleanly.
             </h2>
           </div>
@@ -176,7 +176,7 @@ export default async function HomePage() {
       {/* New Arrivals Grid */}
       <section
         id="new-arrivals"
-        className="border-t border-[#6B1E2E]/45 bg-[#F1EADF] py-16 sm:py-20 lg:py-24"
+        className="border-t border-[#6B1E2E]/45 bg-[#F2EADF] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex items-end justify-between border-b border-[#6B1E2E]/45 pb-5">

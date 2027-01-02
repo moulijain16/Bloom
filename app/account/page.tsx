@@ -33,20 +33,20 @@ export default async function AccountPage() {
 
   return (
     <CustomerAccountLayout active="profile">
-      <section className="border border-[#B08D57]/45 bg-[#F1EADF] p-5 sm:p-8">
+      <section className="border border-[#6B1E2E]/45 bg-[#F2EADF] p-5 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
               Your Bloom account
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+            <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
               My Profile
             </h1>
           </div>
           {profile?.role === "admin" && (
             <Link
               href="/admin"
-              className="inline-flex min-h-11 items-center rounded-[2px] bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+              className="inline-flex min-h-11 items-center rounded-md bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2EADF] transition-colors hover:bg-[#541623]"
             >
               Go to admin panel
             </Link>

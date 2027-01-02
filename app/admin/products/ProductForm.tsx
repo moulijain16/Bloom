@@ -100,7 +100,7 @@ function readImageMap(value: Json | undefined): Record<string, string[]> {
 
 function getInitialColors(product?: ProductRecord): ColorRow[] {
   if (!product) {
-    return [{ id: "new-color-0", name: "", hex: "#B08D57", photos: [] }];
+    return [{ id: "new-color-0", name: "", hex: "#6B1E2E", photos: [] }];
   }
   const colors = readStringList(product.colors);
   const colorHex = readStringMap(product.color_hex);
@@ -119,7 +119,7 @@ function getInitialColors(product?: ProductRecord): ColorRow[] {
 }
 
 const inputClassName =
-  "min-h-11 w-full border border-[#D6CFC3] bg-[#FAF7F2] px-3 py-2 text-sm text-[#222222] outline-none focus:border-[#6B1E2E]";
+  "min-h-11 w-full border border-[#6B1E2E]/45 bg-[#F2EADF] px-3 py-2 text-sm text-[#6B1E2E] outline-none focus:border-[#6B1E2E]";
 
 export default function ProductForm({
   product,
@@ -375,10 +375,10 @@ export default function ProductForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="border border-[#B08D57]/45 bg-[#F1EADF] p-5 sm:p-7"
+      className="border border-[#6B1E2E]/45 bg-[#F2EADF] p-5 sm:p-7"
     >
       {formError && (
-        <p role="alert" className="mb-5 text-sm text-red-700">
+        <p role="alert" className="mb-5 text-sm text-maroon">
           {formError}
         </p>
       )}
@@ -396,7 +396,7 @@ export default function ProductForm({
             }}
             className={inputClassName}
           />
-          {errors.name && <span className="mt-1 block text-sm text-red-700">{errors.name}</span>}
+          {errors.name && <span className="mt-1 block text-sm text-maroon">{errors.name}</span>}
         </label>
 
         <label className="block">
@@ -411,7 +411,7 @@ export default function ProductForm({
             }}
             className={inputClassName}
           />
-          {errors.slug && <span className="mt-1 block text-sm text-red-700">{errors.slug}</span>}
+          {errors.slug && <span className="mt-1 block text-sm text-maroon">{errors.slug}</span>}
         </label>
 
         <label className="block">
@@ -426,7 +426,7 @@ export default function ProductForm({
             onChange={(event) => setPrice(event.target.value)}
             className={inputClassName}
           />
-          {errors.price && <span className="mt-1 block text-sm text-red-700">{errors.price}</span>}
+          {errors.price && <span className="mt-1 block text-sm text-maroon">{errors.price}</span>}
         </label>
 
         <label className="block">
@@ -444,7 +444,7 @@ export default function ProductForm({
               </option>
             ))}
           </select>
-          {errors.category && <span className="mt-1 block text-sm text-red-700">{errors.category}</span>}
+          {errors.category && <span className="mt-1 block text-sm text-maroon">{errors.category}</span>}
         </label>
 
         <label className="block md:col-span-2">
@@ -457,7 +457,7 @@ export default function ProductForm({
             onChange={(event) => setDescription(event.target.value)}
             className={`${inputClassName} min-h-28`}
           />
-          {errors.description && <span className="mt-1 block text-sm text-red-700">{errors.description}</span>}
+          {errors.description && <span className="mt-1 block text-sm text-maroon">{errors.description}</span>}
         </label>
 
         <fieldset className="md:col-span-2">
@@ -468,7 +468,7 @@ export default function ProductForm({
             {SIZES.map((size) => (
               <label
                 key={size}
-                className="flex min-h-11 cursor-pointer items-center gap-2 border border-[#B08D57]/45 bg-[#FAF7F2] px-3 text-sm"
+                className="flex min-h-11 cursor-pointer items-center gap-2 border border-[#6B1E2E]/45 bg-[#F2EADF] px-3 text-sm"
               >
                 <input
                   type="checkbox"
@@ -480,7 +480,7 @@ export default function ProductForm({
               </label>
             ))}
           </div>
-          {errors.sizes && <span className="mt-1 block text-sm text-red-700">{errors.sizes}</span>}
+          {errors.sizes && <span className="mt-1 block text-sm text-maroon">{errors.sizes}</span>}
         </fieldset>
 
         <fieldset className="md:col-span-2">
@@ -491,7 +491,7 @@ export default function ProductForm({
             {colors.map((color, index) => (
               <div
                 key={color.id}
-                className="border border-[#B08D57]/35 bg-[#FAF7F2] p-3 sm:p-4"
+                className="border border-[#6B1E2E]/35 bg-[#F2EADF] p-3 sm:p-4"
               >
                 <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
                   <label className="block">
@@ -505,7 +505,7 @@ export default function ProductForm({
                       className={inputClassName}
                     />
                     {errors[`color-${index}-name`] && (
-                      <span className="mt-1 block text-sm text-red-700">
+                      <span className="mt-1 block text-sm text-maroon">
                         {errors[`color-${index}-name`]}
                       </span>
                     )}
@@ -518,17 +518,17 @@ export default function ProductForm({
                         onChange={(event) =>
                           updateColor(index, "hex", event.target.value)
                         }
-                        placeholder="#B08D57"
+                        placeholder="#6B1E2E"
                         className={inputClassName}
                       />
                       <span
                         aria-label={`${color.name || "Color"} swatch`}
-                        className="h-7 w-7 shrink-0 rounded-full border border-[#C9C1B4]"
+                        className="h-7 w-7 shrink-0 rounded-full border border-[#6B1E2E]/45"
                         style={{ backgroundColor: color.hex }}
                       />
                     </span>
                     {errors[`color-${index}-hex`] && (
-                      <span className="mt-1 block text-sm text-red-700">
+                      <span className="mt-1 block text-sm text-maroon">
                         {errors[`color-${index}-hex`]}
                       </span>
                     )}
@@ -541,7 +541,7 @@ export default function ProductForm({
                         current.filter((item) => item.id !== color.id)
                       )
                     }
-                    className="min-h-11 border border-[#B08D57]/45 px-3 text-sm text-[#6B1E2E] hover:bg-[#FAF7F2] disabled:opacity-50"
+                    className="min-h-11 border border-[#6B1E2E]/45 px-3 text-sm text-[#6B1E2E] hover:bg-[#F2EADF] disabled:opacity-50"
                     aria-label={`Remove ${color.name || "color"}`}
                   >
                     Remove
@@ -549,7 +549,7 @@ export default function ProductForm({
                 </div>
 
                 <div className="mt-3">
-                  <label className="inline-flex min-h-11 cursor-pointer items-center border border-[#6B1E2E] px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E] hover:bg-[#F1EADF]">
+                  <label className="inline-flex min-h-11 cursor-pointer items-center border border-[#6B1E2E] px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E] hover:bg-[#F2EADF]">
                     Add photos
                     <input
                       type="file"
@@ -569,19 +569,19 @@ export default function ProductForm({
                     />
                   </label>
                   {uploadingColorId === color.id && (
-                    <p role="status" className="mt-2 text-xs text-[#5C5752]">
+                    <p role="status" className="mt-2 text-xs text-[#6B1E2E]">
                       {optimizingColorId === color.id
                         ? "Optimizing image..."
                         : "Uploading photos..."}
                     </p>
                   )}
                   {photoErrors[color.id] && (
-                    <p role="alert" className="mt-2 text-sm text-red-700">
+                    <p role="alert" className="mt-2 text-sm text-maroon">
                       {photoErrors[color.id]}
                     </p>
                   )}
                   {errors[`color-${color.id}-photos`] && color.photos.length === 0 && (
-                    <p className="mt-2 text-sm text-red-700">
+                    <p className="mt-2 text-sm text-maroon">
                       {errors[`color-${color.id}-photos`]}
                     </p>
                   )}
@@ -591,9 +591,9 @@ export default function ProductForm({
                       {color.photos.map((photoUrl, photoIndex) => (
                         <article
                           key={`${photoUrl}-${photoIndex}`}
-                          className="min-w-0 border border-[#B08D57]/35 bg-[#F1EADF] p-2"
+                          className="min-w-0 border border-[#6B1E2E]/35 bg-[#F2EADF] p-2"
                         >
-                          <div className="relative aspect-[3/4] overflow-hidden bg-[#FAF7F2]">
+                          <div className="relative aspect-[3/4] overflow-hidden bg-[#F2EADF]">
                             <Image
                               src={photoUrl}
                               alt={`${color.name || "Color"} photo ${photoIndex + 1}`}
@@ -611,7 +611,7 @@ export default function ProductForm({
                                   photos.filter((_, itemIndex) => itemIndex !== photoIndex)
                                 )
                               }
-                              className="min-h-11 flex-1 border border-[#B08D57]/45 px-2 text-[10px] uppercase tracking-[0.08em] text-[#6B1E2E]"
+                              className="min-h-11 flex-1 border border-[#6B1E2E]/45 px-2 text-[10px] uppercase tracking-[0.08em] text-[#6B1E2E]"
                             >
                               Remove
                             </button>
@@ -626,7 +626,7 @@ export default function ProductForm({
                                   return next;
                                 })
                               }
-                              className="min-h-11 flex-1 border border-[#B08D57]/45 px-2 text-[10px] uppercase tracking-[0.08em] text-[#6B1E2E] disabled:opacity-40"
+                              className="min-h-11 flex-1 border border-[#6B1E2E]/45 px-2 text-[10px] uppercase tracking-[0.08em] text-[#6B1E2E] disabled:opacity-40"
                             >
                               Make first
                             </button>
@@ -644,7 +644,7 @@ export default function ProductForm({
                                 })
                               }
                               aria-label="Move photo left"
-                              className="min-h-11 min-w-11 border border-[#B08D57]/45 text-sm text-[#6B1E2E] disabled:opacity-40"
+                              className="min-h-11 min-w-11 border border-[#6B1E2E]/45 text-sm text-[#6B1E2E] disabled:opacity-40"
                             >
                               ←
                             </button>
@@ -662,7 +662,7 @@ export default function ProductForm({
                                 })
                               }
                               aria-label="Move photo right"
-                              className="min-h-11 min-w-11 border border-[#B08D57]/45 text-sm text-[#6B1E2E] disabled:opacity-40"
+                              className="min-h-11 min-w-11 border border-[#6B1E2E]/45 text-sm text-[#6B1E2E] disabled:opacity-40"
                             >
                               →
                             </button>
@@ -675,7 +675,7 @@ export default function ProductForm({
               </div>
             ))}
           </div>
-          {errors.colors && <span className="mt-1 block text-sm text-red-700">{errors.colors}</span>}
+          {errors.colors && <span className="mt-1 block text-sm text-maroon">{errors.colors}</span>}
           <button
             type="button"
             onClick={() =>
@@ -684,12 +684,12 @@ export default function ProductForm({
                 {
                   id: `new-color-${crypto.randomUUID()}`,
                   name: "",
-                  hex: "#B08D57",
+                  hex: "#6B1E2E",
                   photos: [],
                 },
               ])
             }
-            className="mt-3 min-h-11 border border-[#B08D57]/60 px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E] hover:bg-[#FAF7F2]"
+            className="mt-3 min-h-11 border border-[#6B1E2E]/60 px-4 text-xs uppercase tracking-[0.12em] text-[#6B1E2E] hover:bg-[#F2EADF]"
           >
             Add color
           </button>
@@ -707,7 +707,7 @@ export default function ProductForm({
             onChange={(event) => setStock(event.target.value)}
             className={inputClassName}
           />
-          {errors.stock && <span className="mt-1 block text-sm text-red-700">{errors.stock}</span>}
+          {errors.stock && <span className="mt-1 block text-sm text-maroon">{errors.stock}</span>}
         </label>
 
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
@@ -722,18 +722,18 @@ export default function ProductForm({
 
       </div>
 
-      <div className="mt-7 flex flex-wrap gap-3 border-t border-[#B08D57]/35 pt-5">
+      <div className="mt-7 flex flex-wrap gap-3 border-t border-[#6B1E2E]/35 pt-5">
         <button
           type="submit"
           disabled={saving || uploadingColorId !== null}
-          className="min-h-11 bg-[#6B1E2E] px-6 text-xs uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:opacity-50"
+          className="min-h-11 bg-[#6B1E2E] px-6 text-xs uppercase tracking-[0.14em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save product"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/admin/products")}
-          className="min-h-11 border border-[#B08D57]/60 px-6 text-xs uppercase tracking-[0.14em] text-[#222222]"
+          className="min-h-11 border border-[#6B1E2E]/60 px-6 text-xs uppercase tracking-[0.14em] text-[#6B1E2E]"
         >
           Cancel
         </button>

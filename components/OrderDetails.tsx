@@ -29,11 +29,11 @@ export default function OrderDetails({
 }) {
   return (
     <div className="mt-7 space-y-8">
-      <div className="grid gap-6 border-b border-[#B08D57]/45 pb-7 sm:grid-cols-2">
+      <div className="grid gap-6 border-b border-[#6B1E2E]/45 pb-7 sm:grid-cols-2">
         <section>
-          <h2 className="font-serif text-xl text-[#222222]">Delivery address</h2>
-          <address className="mt-3 text-sm not-italic leading-relaxed text-[#5C5752]">
-            <span className="font-medium text-[#222222]">
+          <h2 className="font-serif text-xl text-[#6B1E2E]">Delivery address</h2>
+          <address className="mt-3 text-sm not-italic leading-relaxed text-[#6B1E2E]">
+            <span className="font-medium text-[#6B1E2E]">
               {order.customer.fullName}
             </span>
             <br />
@@ -55,11 +55,11 @@ export default function OrderDetails({
         </section>
 
         <section>
-          <h2 className="font-serif text-xl text-[#222222]">Payment</h2>
-          <dl className="mt-3 space-y-2 text-sm text-[#5C5752]">
+          <h2 className="font-serif text-xl text-[#6B1E2E]">Payment</h2>
+          <dl className="mt-3 space-y-2 text-sm text-[#6B1E2E]">
             <div className="flex flex-wrap justify-between gap-2">
               <dt>Method</dt>
-              <dd className="text-[#222222]">
+              <dd className="text-[#6B1E2E]">
                 {order.paymentMethod === "cod"
                   ? "Cash on delivery"
                   : "Razorpay"}
@@ -67,14 +67,14 @@ export default function OrderDetails({
             </div>
             <div className="flex flex-wrap justify-between gap-2">
               <dt>Payment status</dt>
-              <dd className="text-[#222222]">
+              <dd className="text-[#6B1E2E]">
                 {titleCase(order.paymentStatus)}
               </dd>
             </div>
             {showGatewayPaymentId && order.razorpayPaymentId && (
               <div className="flex flex-col gap-1 pt-1">
                 <dt>Razorpay payment ID</dt>
-                <dd className="break-all text-[#222222]">
+                <dd className="break-all text-[#6B1E2E]">
                   {order.razorpayPaymentId}
                 </dd>
               </div>
@@ -84,14 +84,14 @@ export default function OrderDetails({
       </div>
 
       <section>
-        <h2 className="font-serif text-2xl text-[#222222]">Items</h2>
-        <div className="mt-4 divide-y divide-[#B08D57]/35 border-y border-[#B08D57]/35">
+        <h2 className="font-serif text-2xl text-[#6B1E2E]">Items</h2>
+        <div className="mt-4 divide-y divide-[#6B1E2E]/35 border-y border-[#6B1E2E]/35">
           {order.items.map((item) => (
             <article
               key={item.id}
               className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-4 py-4 sm:grid-cols-[5rem_minmax(0,1fr)_auto]"
             >
-              <div className="aspect-[3/4] overflow-hidden rounded-[2px] bg-[#E5E4E0]">
+              <div className="aspect-[3/4] overflow-hidden rounded-md bg-[#F2EADF]">
                 <EditorialImage
                   src={item.image}
                   alt={`${item.name} in ${item.color}`}
@@ -99,8 +99,8 @@ export default function OrderDetails({
                   sizes="80px"
                 />
               </div>
-              <div className="min-w-0 text-sm text-[#5C5752]">
-                <h3 className="font-serif text-lg text-[#222222]">
+              <div className="min-w-0 text-sm text-[#6B1E2E]">
+                <h3 className="font-serif text-lg text-[#6B1E2E]">
                   {item.name}
                 </h3>
                 <p className="mt-1">
@@ -111,7 +111,7 @@ export default function OrderDetails({
                   {priceFormatter.format(item.price)} each
                 </p>
               </div>
-              <p className="col-start-2 text-sm font-medium text-[#222222] sm:col-start-3 sm:row-start-1">
+              <p className="col-start-2 text-sm font-medium text-[#6B1E2E] sm:col-start-3 sm:row-start-1">
                 {priceFormatter.format(item.price * item.quantity)}
               </p>
             </article>
@@ -119,14 +119,14 @@ export default function OrderDetails({
         </div>
       </section>
 
-      <section className="max-w-md border-t border-[#B08D57]/45 pt-5">
-        <h2 className="font-serif text-xl text-[#222222]">Price details</h2>
+      <section className="max-w-md border-t border-[#6B1E2E]/45 pt-5">
+        <h2 className="font-serif text-xl text-[#6B1E2E]">Price details</h2>
         <dl className="mt-4 space-y-3 text-sm">
-          <div className="flex justify-between gap-4 text-[#5C5752]">
+          <div className="flex justify-between gap-4 text-[#6B1E2E]">
             <dt>Subtotal</dt>
             <dd>{priceFormatter.format(order.subtotal)}</dd>
           </div>
-          <div className="flex justify-between gap-4 text-[#5C5752]">
+          <div className="flex justify-between gap-4 text-[#6B1E2E]">
             <dt>Shipping</dt>
             <dd>
               {order.shipping === 0
@@ -134,7 +134,7 @@ export default function OrderDetails({
                 : priceFormatter.format(order.shipping)}
             </dd>
           </div>
-          <div className="flex justify-between gap-4 border-t border-[#B08D57]/35 pt-3 font-medium text-[#222222]">
+          <div className="flex justify-between gap-4 border-t border-[#6B1E2E]/35 pt-3 font-medium text-[#6B1E2E]">
             <dt>Total</dt>
             <dd>{priceFormatter.format(order.total)}</dd>
           </div>
@@ -146,21 +146,21 @@ export default function OrderDetails({
 
 export function OrderHeading({ order }: { order: OrderView }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#B08D57]/45 pb-5">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#6B1E2E]/45 pb-5">
       <div className="min-w-0">
-        <h1 className="mt-2 break-words font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+        <h1 className="mt-2 break-words font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
           Order details
         </h1>
-        <p className="mt-2 text-sm text-[#5C5752]">
+        <p className="mt-2 text-sm text-[#6B1E2E]">
           {dateFormatter.format(new Date(order.date))}
         </p>
-        <p className="mt-1 text-xs text-[#6E6860]">
+        <p className="mt-1 text-xs text-[#6B1E2E]">
           Order no. {order.displayNumber}
         </p>
       </div>
-      <p className="text-sm text-[#5C5752]">
+      <p className="text-sm text-[#6B1E2E]">
         Status:{" "}
-        <span className="font-medium text-[#222222]">
+        <span className="font-medium text-[#6B1E2E]">
           {titleCase(order.status)}
         </span>
       </p>

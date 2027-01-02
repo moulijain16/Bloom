@@ -20,7 +20,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-IN", {
 });
 
 const inputClass =
-  "mt-2 min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none focus:border-[#6B1E2E]";
+  "mt-2 min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none focus:border-[#6B1E2E]";
 
 function RatingStars({
   rating,
@@ -35,7 +35,7 @@ function RatingStars({
         <span
           key={index}
           aria-hidden="true"
-          className={index < Math.round(rating) ? "text-[#B08D57]" : "text-[#D6CFC3]"}
+          className={index < Math.round(rating) ? "text-[#6B1E2E]" : "text-[#F2EADF]"}
         >
           ★
         </span>
@@ -325,26 +325,26 @@ export default function CustomerReviews({
 
   return (
     <div className="pb-5">
-      <section className="grid gap-6 border-b border-[#B08D57]/35 pb-6 sm:grid-cols-[minmax(10rem,0.8fr)_minmax(0,1.2fr)]">
+      <section className="grid gap-6 border-b border-[#6B1E2E]/35 pb-6 sm:grid-cols-[minmax(10rem,0.8fr)_minmax(0,1.2fr)]">
         <div>
-          <p className="font-serif text-4xl text-[#222222]">
+          <p className="font-serif text-4xl text-[#6B1E2E]">
             {averageRating.toFixed(1)}
-            <span className="ml-1 text-lg text-[#5C5752]">out of 5</span>
+            <span className="ml-1 text-lg text-[#6B1E2E]">out of 5</span>
           </p>
           <RatingStars
             rating={averageRating}
             label={`${averageRating.toFixed(1)} out of 5 stars`}
           />
-          <p className="mt-1 text-sm text-[#5C5752]">
+          <p className="mt-1 text-sm text-[#6B1E2E]">
             {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
           </p>
         </div>
         <div className="space-y-2">
           {ratingCounts.map(({ rating: value, count }) => (
-            <div key={value} className="flex items-center gap-3 text-xs text-[#5C5752]">
+            <div key={value} className="flex items-center gap-3 text-xs text-[#6B1E2E]">
               <span className="w-8 shrink-0">{value} star</span>
               <div
-                className="h-2 flex-1 overflow-hidden rounded-full bg-[#D6CFC3]"
+                className="h-2 flex-1 overflow-hidden rounded-full bg-[#F2EADF]"
                 role="progressbar"
                 aria-label={`${value} star reviews`}
                 aria-valuemin={0}
@@ -352,7 +352,7 @@ export default function CustomerReviews({
                 aria-valuenow={count}
               >
                 <div
-                  className="h-full rounded-full bg-[#B08D57]"
+                  className="h-full rounded-full bg-[#6B1E2E]"
                   style={{
                     width: `${reviews.length ? (count / reviews.length) * 100 : 0}%`,
                   }}
@@ -407,13 +407,13 @@ export default function CustomerReviews({
       {showForm && (
         <form
           onSubmit={submitReview}
-          className="mb-6 space-y-4 border border-[#B08D57]/40 bg-[#F1EADF] p-4 sm:p-5"
+          className="mb-6 space-y-4 border border-[#6B1E2E]/40 bg-[#F2EADF] p-4 sm:p-5"
         >
-          <h3 className="font-serif text-xl text-[#222222]">
+          <h3 className="font-serif text-xl text-[#6B1E2E]">
             {isEditing ? "Edit your review" : "Write a Review"}
           </h3>
           <fieldset>
-            <legend className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+            <legend className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
               Your rating
             </legend>
             <div className="mt-2 flex gap-1">
@@ -428,7 +428,7 @@ export default function CustomerReviews({
                   aria-label={`${value} star${value === 1 ? "" : "s"}`}
                   aria-pressed={rating === value}
                   className={`min-h-11 min-w-11 text-2xl ${
-                    value <= rating ? "text-[#B08D57]" : "text-[#D6CFC3]"
+                    value <= rating ? "text-[#6B1E2E]" : "text-[#F2EADF]"
                   }`}
                 >
                   ★
@@ -436,13 +436,13 @@ export default function CustomerReviews({
               ))}
             </div>
             {ratingError && (
-              <p role="alert" className="mt-1 text-sm text-red-700">
+              <p role="alert" className="mt-1 text-sm text-maroon">
                 Please choose a rating.
               </p>
             )}
           </fieldset>
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
               Title (optional)
             </span>
             <input
@@ -451,12 +451,12 @@ export default function CustomerReviews({
               onChange={(event) => setTitle(event.target.value)}
               className={inputClass}
             />
-            <span className="mt-1 block text-right text-xs text-[#6E6860]">
+            <span className="mt-1 block text-right text-xs text-[#6B1E2E]">
               {title.length}/100
             </span>
           </label>
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
               Comment (optional)
             </span>
             <textarea
@@ -466,15 +466,15 @@ export default function CustomerReviews({
               onChange={(event) => setComment(event.target.value)}
               className={`${inputClass} resize-y`}
             />
-            <span className="mt-1 block text-right text-xs text-[#6E6860]">
+            <span className="mt-1 block text-right text-xs text-[#6B1E2E]">
               {comment.length}/1000
             </span>
           </label>
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
               Photos (optional, up to 3)
             </p>
-            <p className="mt-1 text-xs text-[#6E6860]">
+            <p className="mt-1 text-xs text-[#6B1E2E]">
               JPG, PNG or WebP · 2 MB maximum per photo
             </p>
             {photoItems.length < REVIEW_PHOTO_LIMIT && (
@@ -503,14 +503,14 @@ export default function CustomerReviews({
                       fill
                       sizes="80px"
                       unoptimized
-                      className="rounded-[2px] object-cover"
+                      className="rounded-md object-cover"
                     />
                     <button
                       type="button"
                       onClick={() => removePhoto(photo)}
                       disabled={isSaving}
                       aria-label="Remove photo"
-                      className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#6B1E2E] text-white disabled:opacity-60"
+                      className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#6B1E2E] text-[#F2EADF] disabled:opacity-60"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -520,7 +520,7 @@ export default function CustomerReviews({
             )}
           </div>
           {errorMessage && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm text-maroon">
               {errorMessage}
             </p>
           )}
@@ -528,7 +528,7 @@ export default function CustomerReviews({
             <button
               type="submit"
               disabled={isSaving}
-              className="min-h-11 bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] disabled:opacity-60"
+              className="min-h-11 bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2EADF] disabled:opacity-60"
             >
               {isSaving ? "Saving..." : isEditing ? "Save review" : "Submit review"}
             </button>
@@ -554,22 +554,22 @@ export default function CustomerReviews({
       )}
 
       {successMessage && (
-        <p role="status" className="mb-5 text-sm text-green-800">
+        <p role="status" className="mb-5 text-sm text-maroon">
           {successMessage}
         </p>
       )}
       {errorMessage && !showForm && (
-        <p role="alert" className="mb-5 text-sm text-red-700">
+        <p role="alert" className="mb-5 text-sm text-maroon">
           {errorMessage}
         </p>
       )}
 
       {reviews.length === 0 ? (
-        <p className="border-t border-[#B08D57]/35 py-5 text-sm text-[#5C5752]">
+        <p className="border-t border-[#6B1E2E]/35 py-5 text-sm text-[#6B1E2E]">
           No reviews yet. Be the first to review.
         </p>
       ) : (
-        <div className="divide-y divide-[#B08D57]/35 border-t border-[#B08D57]/35">
+        <div className="divide-y divide-[#6B1E2E]/35 border-t border-[#6B1E2E]/35">
           {reviews.map((review) => (
             <article key={review.id} className="py-5">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -578,18 +578,18 @@ export default function CustomerReviews({
                   label={`${review.rating} out of 5 stars`}
                 />
                 {review.verifiedPurchase && (
-                  <span className="text-xs text-green-800">
+                  <span className="text-xs text-maroon">
                     Verified purchase
                   </span>
                 )}
               </div>
               {review.title && (
-                <h3 className="mt-2 text-sm font-medium text-[#222222]">
+                <h3 className="mt-2 text-sm font-medium text-[#6B1E2E]">
                   {review.title}
                 </h3>
               )}
               {review.comment && (
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[#5C5752]">
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[#6B1E2E]">
                   {review.comment}
                 </p>
               )}
@@ -601,7 +601,7 @@ export default function CustomerReviews({
                       type="button"
                       onClick={() => setLargePhoto(photoUrl)}
                       aria-label={`View review photo ${index + 1}`}
-                      className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#B08D57]/50 sm:h-20 sm:w-20"
+                      className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-[#6B1E2E]/50 sm:h-20 sm:w-20"
                     >
                       <Image
                         src={photoUrl}
@@ -615,7 +615,7 @@ export default function CustomerReviews({
                   ))}
                 </div>
               )}
-              <p className="mt-3 text-xs text-[#6E6860]">
+              <p className="mt-3 text-xs text-[#6B1E2E]">
                 {review.reviewerName} ·{" "}
                 {dateFormatter.format(new Date(review.createdAt))}
               </p>
@@ -628,7 +628,7 @@ export default function CustomerReviews({
           role="dialog"
           aria-modal="true"
           aria-label="Review photo"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-maroon/80 p-4"
         >
           <button
             type="button"
@@ -640,7 +640,7 @@ export default function CustomerReviews({
             type="button"
             onClick={() => setLargePhoto(null)}
             aria-label="Close photo"
-            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#FAF7F2] text-[#6B1E2E]"
+            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#F2EADF] text-[#6B1E2E]"
           >
             <X className="h-5 w-5" />
           </button>

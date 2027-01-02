@@ -34,13 +34,13 @@ export default function LogoutButton({
         onClick={handleLogout}
         className={
           className ??
-          "min-h-11 rounded-[2px] border border-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E] hover:text-[#FAF7F2] lg:min-h-0"
+          "min-h-11 rounded-md border border-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E] hover:text-[#F2EADF] lg:min-h-0"
         }
       >
         {label}
       </button>
       {error && (
-        <p role="alert" className="mt-2 text-xs text-red-700">
+        <p role="alert" className="mt-2 text-xs text-maroon">
           {error}
         </p>
       )}

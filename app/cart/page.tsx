@@ -24,37 +24,37 @@ export default function CartPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
+        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6B1E2E]"
       >
         <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-        <span className="text-[#222222]">Cart</span>
+        <span className="text-[#6B1E2E]">Cart</span>
       </nav>
 
-      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
         Your Cart
       </h1>
 
       {!isLoaded ? (
-        <p className="mt-10 text-sm text-[#5C5752]">Loading your cart...</p>
+        <p className="mt-10 text-sm text-[#6B1E2E]">Loading your cart...</p>
       ) : items.length === 0 ? (
-        <div className="mt-10 border-t border-[#B08D57]/45 py-16 text-center">
+        <div className="mt-10 border-t border-[#6B1E2E]/45 py-16 text-center">
           <ShoppingBag
             className="mx-auto h-8 w-8 text-[#6B1E2E]"
             strokeWidth={1.25}
             aria-hidden="true"
           />
-          <h2 className="mt-5 font-serif text-2xl font-normal text-[#222222]">
+          <h2 className="mt-5 font-serif text-2xl font-normal text-[#6B1E2E]">
             Your cart is waiting
           </h2>
-          <p className="mt-2 text-sm text-[#5C5752]">
+          <p className="mt-2 text-sm text-[#6B1E2E]">
             Find something lovely to make your own.
           </p>
           <Link
             href="/shop"
-            className="mt-7 inline-flex min-h-11 items-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
+            className="mt-7 inline-flex min-h-11 items-center rounded-md bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] lg:min-h-0"
           >
             Explore the collection
           </Link>
@@ -65,9 +65,9 @@ export default function CartPage() {
             {items.map((item) => (
               <article
                 key={`${item.id}-${item.size}-${item.color}`}
-                className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 border-b border-[#B08D57]/35 pb-6 sm:grid-cols-[8rem_minmax(0,1fr)_auto]"
+                className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 border-b border-[#6B1E2E]/35 pb-6 sm:grid-cols-[8rem_minmax(0,1fr)_auto]"
               >
-                <div className="aspect-[3/4] overflow-hidden rounded-[2px] bg-[#E5E4E0]">
+                <div className="aspect-[3/4] overflow-hidden rounded-md bg-[#F2EADF]">
                   <EditorialImage
                     src={item.image}
                     alt={`${item.name} in ${item.color}`}
@@ -77,7 +77,7 @@ export default function CartPage() {
                 </div>
 
                 <div className="min-w-0">
-                  <h2 className="font-serif text-lg font-normal text-[#222222]">
+                  <h2 className="font-serif text-lg font-normal text-[#6B1E2E]">
                     <Link
                       href={`/product/${item.slug}`}
                       className="transition-colors hover:text-[#6B1E2E]"
@@ -85,15 +85,15 @@ export default function CartPage() {
                       {item.name}
                     </Link>
                   </h2>
-                  <p className="mt-2 text-xs text-[#5C5752]">
+                  <p className="mt-2 text-xs text-[#6B1E2E]">
                     Size: {item.size}
                   </p>
-                  <p className="mt-1 text-xs text-[#5C5752]">
+                  <p className="mt-1 text-xs text-[#6B1E2E]">
                     <span className="inline-flex items-center gap-1.5">
                       Color:
                       <span
                         aria-hidden="true"
-                        className="h-3.5 w-3.5 rounded-full border border-[#C9C1B4]"
+                        className="h-3.5 w-3.5 rounded-full border border-[#6B1E2E]/45"
                         style={{
                           backgroundColor: resolveColorHex(
                             item.color,
@@ -104,12 +104,12 @@ export default function CartPage() {
                       {item.color}
                     </span>
                   </p>
-                  <p className="mt-2 text-sm font-medium text-[#222222]">
+                  <p className="mt-2 text-sm font-medium text-[#6B1E2E]">
                     {priceFormatter.format(item.price)}
                   </p>
 
                   <div className="mt-4 flex items-center gap-3">
-                    <div className="flex items-center rounded-[2px] border border-[#D6CFC3]">
+                    <div className="flex items-center rounded-md border border-[#6B1E2E]/45">
                       <button
                         type="button"
                         onClick={() =>
@@ -121,11 +121,11 @@ export default function CartPage() {
                           )
                         }
                         aria-label={`Decrease ${item.name} quantity`}
-                        className="min-h-11 min-w-11 px-2.5 py-2 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
+                        className="min-h-11 min-w-11 px-2.5 py-2 text-[#6B1E2E] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
                       >
                         <Minus className="h-3 w-3" strokeWidth={1.5} />
                       </button>
-                      <span className="min-w-8 text-center text-xs text-[#222222]">
+                      <span className="min-w-8 text-center text-xs text-[#6B1E2E]">
                         {item.quantity}
                       </span>
                       <button
@@ -139,7 +139,7 @@ export default function CartPage() {
                           )
                         }
                         aria-label={`Increase ${item.name} quantity`}
-                        className="min-h-11 min-w-11 px-2.5 py-2 text-[#222222] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
+                        className="min-h-11 min-w-11 px-2.5 py-2 text-[#6B1E2E] transition-colors hover:text-[#6B1E2E] lg:min-h-0 lg:min-w-0"
                       >
                         <Plus className="h-3 w-3" strokeWidth={1.5} />
                       </button>
@@ -149,7 +149,7 @@ export default function CartPage() {
                       onClick={() =>
                         removeFromCart(item.id, item.size, item.color)
                       }
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs text-[#6E6860] transition-colors hover:text-[#6B1E2E] lg:min-h-0"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs text-[#6B1E2E] transition-colors hover:text-[#6B1E2E] lg:min-h-0"
                       aria-label={`Remove ${item.name} from cart`}
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -158,7 +158,7 @@ export default function CartPage() {
                   </div>
                 </div>
 
-                <p className="col-span-2 self-end text-right text-sm font-medium text-[#222222] sm:col-span-1 sm:self-start">
+                <p className="col-span-2 self-end text-right text-sm font-medium text-[#6B1E2E] sm:col-span-1 sm:self-start">
                   {priceFormatter.format(item.price * item.quantity)}
                 </p>
               </article>
@@ -172,40 +172,40 @@ export default function CartPage() {
             </Link>
           </div>
 
-          <aside className="h-fit rounded-[2px] border border-[#B08D57]/45 bg-[#F1EADF] p-6 sm:p-7">
-            <h2 className="font-serif text-2xl font-normal text-[#222222]">
+          <aside className="h-fit rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] p-6 sm:p-7">
+            <h2 className="font-serif text-2xl font-normal text-[#6B1E2E]">
               Order summary
             </h2>
-            <div className="mt-6 space-y-3 border-b border-[#B08D57]/45 pb-5 text-sm">
-              <div className="flex justify-between gap-4 text-[#5C5752]">
+            <div className="mt-6 space-y-3 border-b border-[#6B1E2E]/45 pb-5 text-sm">
+              <div className="flex justify-between gap-4 text-[#6B1E2E]">
                 <span>Subtotal</span>
                 <span>{priceFormatter.format(subtotal)}</span>
               </div>
-              <div className="flex justify-between gap-4 text-[#5C5752]">
+              <div className="flex justify-between gap-4 text-[#6B1E2E]">
                 <span>Shipping</span>
                 <span>
                   {shipping === 0 ? "Free" : priceFormatter.format(shipping)}
                 </span>
               </div>
               {shipping > 0 && (
-                <p className="text-xs text-[#6E6860]">
+                <p className="text-xs text-[#6B1E2E]">
                   Free shipping on orders above Rs. 1,999.
                 </p>
               )}
             </div>
-            <div className="mt-5 flex justify-between gap-4 text-sm font-medium text-[#222222]">
+            <div className="mt-5 flex justify-between gap-4 text-sm font-medium text-[#6B1E2E]">
               <span>Total</span>
               <span>{priceFormatter.format(subtotal + shipping)}</span>
             </div>
             <Link
               href="/checkout"
-              className="mt-7 flex min-h-11 w-full items-center justify-center rounded-[2px] bg-[#6B1E2E] px-5 py-3.5 text-center text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
+              className="mt-7 flex min-h-11 w-full items-center justify-center rounded-md bg-[#6B1E2E] px-5 py-3.5 text-center text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] lg:min-h-0"
             >
               Proceed to checkout
             </Link>
             <Link
               href="/shop"
-              className="mt-4 block text-center text-xs uppercase tracking-[0.14em] text-[#5C5752] transition-colors hover:text-[#6B1E2E]"
+              className="mt-4 block text-center text-xs uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:text-[#6B1E2E]"
             >
               Continue shopping
             </Link>

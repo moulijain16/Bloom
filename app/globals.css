@@ -1,16 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bloom-cream: #FAF7F2;
+  --bloom-cream: #F2EADF;
   --bloom-maroon: #6B1E2E;
+  --bloom-maroon-dark: #541623;
   color-scheme: light;
 }
 
 @theme {
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --color-cream: #FAF7F2;
+  --color-cream: #F2EADF;
   --color-maroon: #6B1E2E;
+}
+
+button,
+[role="button"] {
+  border-radius: 6px;
 }
 
 html,

@@ -76,7 +76,7 @@ export default function ContactPage() {
   }
 
   const inputClass =
-    "mt-2 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none transition-colors placeholder:text-[#8A837A] focus:border-[#6B1E2E]";
+    "mt-2 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none transition-colors placeholder:text-[#6B1E2E] focus:border-[#6B1E2E]";
 
   function renderField(
     field: keyof ContactDetails,
@@ -100,18 +100,18 @@ export default function ContactPage() {
       onBlur: () => validateField(field),
       "aria-invalid": Boolean(error),
       "aria-describedby": error ? `${fieldId}-error` : undefined,
-      className: `${inputClass} ${error ? "border-red-600" : ""}`,
+      className: `${inputClass} ${error ? "border-maroon" : ""}`,
     };
 
     return (
       <div>
         <label
           htmlFor={fieldId}
-          className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]"
+          className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]"
         >
           {label}
           {options.optional && (
-            <span className="ml-1 normal-case tracking-normal text-[#6E6860]">
+            <span className="ml-1 normal-case tracking-normal text-[#6B1E2E]">
               {" "}
               (optional)
             </span>
@@ -130,7 +130,7 @@ export default function ContactPage() {
           />
         )}
         {error && (
-          <p id={`${fieldId}-error`} className="mt-1.5 text-xs text-red-700">
+          <p id={`${fieldId}-error`} className="mt-1.5 text-xs text-maroon">
             {error}
           </p>
         )}
@@ -142,19 +142,19 @@ export default function ContactPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
+        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6B1E2E]"
       >
         <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-        <span className="text-[#222222]">Contact</span>
+        <span className="text-[#6B1E2E]">Contact</span>
       </nav>
 
-      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
         Talk to our studio
       </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C5752]">
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6B1E2E]">
         Questions about a piece, an order, or the cloth itself? Leave us a note
         and we’ll get back to you.
       </p>
@@ -164,7 +164,7 @@ export default function ContactPage() {
           {submitted && (
             <p
               role="status"
-              className="border border-[#B08D57]/50 bg-[#F1EADF] px-4 py-3 text-sm text-[#5C5752]"
+              className="border border-[#6B1E2E]/50 bg-[#F2EADF] px-4 py-3 text-sm text-[#6B1E2E]"
             >
               Thank you, we will reply within 2 days
             </p>
@@ -182,17 +182,17 @@ export default function ContactPage() {
           {renderField("message", "Message", { multiline: true })}
           <button
             type="submit"
-            className="min-h-11 rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
+            className="min-h-11 rounded-md bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] lg:min-h-0"
           >
             Send message
           </button>
         </form>
 
-        <aside className="h-fit border border-[#B08D57]/45 bg-[#F1EADF] p-6 sm:p-7">
-          <h2 className="font-serif text-2xl font-normal text-[#222222]">
+        <aside className="h-fit border border-[#6B1E2E]/45 bg-[#F2EADF] p-6 sm:p-7">
+          <h2 className="font-serif text-2xl font-normal text-[#6B1E2E]">
             Visit or write
           </h2>
-          <div className="mt-6 space-y-6 text-sm text-[#5C5752]">
+          <div className="mt-6 space-y-6 text-sm text-[#6B1E2E]">
             <div className="flex gap-3">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#6B1E2E]" strokeWidth={1.5} />
               <a

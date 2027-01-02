@@ -67,7 +67,7 @@ export default function ProductCard({
       onBlur={() => setHovered(false)}
       className="group"
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] border border-maroon/30 bg-cream transition-colors duration-300 group-hover:border-maroon">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md border border-maroon/30 bg-cream transition-colors duration-300 group-hover:border-maroon">
         <Link
           href={`/product/${product.slug}`}
           className="relative block h-full w-full"

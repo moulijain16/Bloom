@@ -116,7 +116,7 @@ export default function ProfileForm({
   }
 
   const inputClass =
-    "mt-2 min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none transition-colors focus:border-[#6B1E2E]";
+    "mt-2 min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none transition-colors focus:border-[#6B1E2E]";
 
   function renderTextField(
     field: ProfileField,
@@ -134,8 +134,8 @@ export default function ProfileForm({
   ) {
     const error = errors[field];
     const fieldId = `profile-${field}`;
-    const className = `${inputClass} ${error ? "border-red-600" : ""} ${
-      options.readOnly ? "cursor-not-allowed text-[#6E6860]" : ""
+    const className = `${inputClass} ${error ? "border-maroon" : ""} ${
+      options.readOnly ? "cursor-not-allowed text-[#6B1E2E]" : ""
     }`;
     const sharedProps = {
       id: fieldId,
@@ -163,7 +163,7 @@ export default function ProfileForm({
       <div className={options.wide ? "md:col-span-2" : undefined}>
         <label
           htmlFor={fieldId}
-          className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]"
+          className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]"
         >
           {label}
           {options.required ? "*" : ""}
@@ -183,7 +183,7 @@ export default function ProfileForm({
           />
         )}
         {error && (
-          <p id={`${fieldId}-error`} className="mt-1.5 text-xs text-red-700">
+          <p id={`${fieldId}-error`} className="mt-1.5 text-xs text-maroon">
             {error}
           </p>
         )}
@@ -196,14 +196,14 @@ export default function ProfileForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {formError && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-maroon">
           {formError}
         </p>
       )}
       {successMessage && (
         <p
           role="status"
-          className="border border-[#B08D57]/50 bg-[#F1EADF] px-4 py-3 text-sm text-[#5C5752]"
+          className="border border-[#6B1E2E]/50 bg-[#F2EADF] px-4 py-3 text-sm text-[#6B1E2E]"
         >
           {successMessage}
         </p>
@@ -254,7 +254,7 @@ export default function ProfileForm({
         <div>
           <label
             htmlFor="profile-state"
-            className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]"
+            className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]"
           >
             State
           </label>
@@ -265,7 +265,7 @@ export default function ProfileForm({
             onChange={(event) => updateField("state", event.target.value)}
             aria-invalid={Boolean(stateError)}
             aria-describedby={stateError ? "profile-state-error" : undefined}
-            className={`${inputClass} ${stateError ? "border-red-600" : ""}`}
+            className={`${inputClass} ${stateError ? "border-maroon" : ""}`}
           >
             <option value="">Select a state or union territory</option>
             {INDIAN_STATES_AND_TERRITORIES.map((state) => (
@@ -275,7 +275,7 @@ export default function ProfileForm({
             ))}
           </select>
           {stateError && (
-            <p id="profile-state-error" className="mt-1.5 text-xs text-red-700">
+            <p id="profile-state-error" className="mt-1.5 text-xs text-maroon">
               {stateError}
             </p>
           )}
@@ -285,7 +285,7 @@ export default function ProfileForm({
       <button
         type="submit"
         disabled={isSaving}
-        className="min-h-11 rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-70 lg:min-h-0"
+        className="min-h-11 rounded-md bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-70 lg:min-h-0"
       >
         {isSaving ? "Saving..." : "Save changes"}
       </button>

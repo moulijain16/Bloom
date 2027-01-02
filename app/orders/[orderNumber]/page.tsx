@@ -22,10 +22,10 @@ export default async function CustomerOrderDetailPage({
   if (!order) {
     return (
       <CustomerAccountLayout active="orders">
-        <h1 className="font-serif text-3xl font-normal text-[#222222]">
+        <h1 className="font-serif text-3xl font-normal text-[#6B1E2E]">
           Order not found
         </h1>
-        <p className="mt-3 text-sm text-[#5C5752]">
+        <p className="mt-3 text-sm text-[#6B1E2E]">
           This order may not belong to your account.
         </p>
         <Link
@@ -57,7 +57,7 @@ export default async function CustomerOrderDetailPage({
     <CustomerAccountLayout active="orders">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
+        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6B1E2E]"
       >
         <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
           Home
@@ -70,7 +70,7 @@ export default async function CustomerOrderDetailPage({
           My orders
         </Link>
         <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-        <span className="text-[#222222]">Order details</span>
+        <span className="text-[#6B1E2E]">Order details</span>
       </nav>
 
       <div className="mt-6">
@@ -94,7 +94,7 @@ export default async function CustomerOrderDetailPage({
       </div>
       <Link
         href="/orders"
-        className="mt-8 inline-flex min-h-11 items-center rounded-[2px] border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
+        className="mt-8 inline-flex min-h-11 items-center rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5"
       >
         Back to my orders
       </Link>

@@ -91,14 +91,14 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
       <div className="space-y-8">
         {/* Category filter */}
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
             Category
           </h2>
           <div className="mt-3.5 space-y-2.5">
             {CATEGORY_OPTIONS.map((category) => (
               <label
                 key={category}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#6B1E2E] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -109,7 +109,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                       categories: toggleValue(filters.categories, category),
                     })
                   }
-                  className="h-4 w-4 rounded-[2px] border-[#C9C1B4] accent-[#6B1E2E]"
+                  className="h-4 w-4 rounded-md border-[#6B1E2E]/45 accent-[#6B1E2E]"
                 />
                 <span>{category}</span>
               </label>
@@ -118,15 +118,15 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
         </div>
 
         {/* Price range filter */}
-        <div className="border-t border-[#B08D57]/45 pt-6">
-          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+        <div className="border-t border-[#6B1E2E]/45 pt-6">
+          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
             Price Range
           </h2>
           <div className="mt-3.5 space-y-2.5">
             {PRICE_RANGE_OPTIONS.map((option) => (
               <label
                 key={option.key}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#6B1E2E] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -140,7 +140,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                       ) as PriceRangeKey[],
                     })
                   }
-                  className="h-4 w-4 rounded-[2px] border-[#C9C1B4] accent-[#6B1E2E]"
+                  className="h-4 w-4 rounded-md border-[#6B1E2E]/45 accent-[#6B1E2E]"
                 />
                 <span>{option.label}</span>
               </label>
@@ -149,15 +149,15 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
         </div>
 
         {/* Size filter */}
-        <div className="border-t border-[#B08D57]/45 pt-6">
-          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+        <div className="border-t border-[#6B1E2E]/45 pt-6">
+          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
             Size
           </h2>
           <div className="mt-3.5 grid grid-cols-2 gap-2.5">
             {SIZE_OPTIONS.map((size) => (
               <label
                 key={size}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#6B1E2E] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -168,7 +168,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                       sizes: toggleValue(filters.sizes, size),
                     })
                   }
-                  className="h-4 w-4 rounded-[2px] border-[#C9C1B4] accent-[#6B1E2E]"
+                  className="h-4 w-4 rounded-md border-[#6B1E2E]/45 accent-[#6B1E2E]"
                 />
                 <span>{size}</span>
               </label>
@@ -177,15 +177,15 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
         </div>
 
         {/* Color filter */}
-        <div className="border-t border-[#B08D57]/45 pt-6">
-          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#222222]">
+        <div className="border-t border-[#6B1E2E]/45 pt-6">
+          <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-[#6B1E2E]">
             Color
           </h2>
           <div className="mt-3.5 max-h-56 space-y-2.5 overflow-y-auto pr-1">
             {allColors.map((color) => (
               <label
                 key={color}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#222222] lg:min-h-0"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-[#6B1E2E] lg:min-h-0"
               >
                 <input
                   type="checkbox"
@@ -196,11 +196,11 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                       colors: toggleValue(filters.colors, color),
                     })
                   }
-                  className="h-4 w-4 rounded-[2px] border-[#C9C1B4] accent-[#6B1E2E]"
+                  className="h-4 w-4 rounded-md border-[#6B1E2E]/45 accent-[#6B1E2E]"
                 />
                 <span
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0 rounded-full border border-[#C9C1B4]"
+                  className="h-4 w-4 shrink-0 rounded-full border border-[#6B1E2E]/45"
                   style={{
                     backgroundColor:
                       colorHexByName.get(color) ?? DEFAULT_COLOR_HEX,
@@ -213,11 +213,11 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
         </div>
 
         {/* Clear all filters */}
-        <div className="border-t border-[#B08D57]/45 pt-6">
+        <div className="border-t border-[#6B1E2E]/45 pt-6">
           <button
             type="button"
             onClick={clearAllFilters}
-            className="min-h-11 w-full rounded-[2px] border border-[#222222] px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
+            className="min-h-11 w-full rounded-md border border-[#6B1E2E] px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#6B1E2E] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:min-h-0"
           >
             Clear all filters
           </button>
@@ -231,21 +231,21 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
+        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6B1E2E]"
       >
         <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-        <span className="text-[#222222]">Shop</span>
+        <span className="text-[#6B1E2E]">Shop</span>
       </nav>
 
       {/* Page heading */}
-      <div className="mt-5 border-b border-[#B08D57]/45 pb-8">
-        <h1 className="font-serif text-4xl font-normal tracking-tight text-[#222222] sm:text-5xl">
+      <div className="mt-5 border-b border-[#6B1E2E]/45 pb-8">
+        <h1 className="font-serif text-4xl font-normal tracking-tight text-[#6B1E2E] sm:text-5xl">
           Shop
         </h1>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5C5752]">
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#6B1E2E]">
           Handwoven kurtis, breathable linen dresses, tailored tops, and artisan
           sarees made in small seasonal batches.
         </p>
@@ -260,12 +260,12 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
         {/* Main product area */}
         <div className="min-w-0 flex-1">
           {/* Toolbar above grid */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#B08D57]/45 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#6B1E2E]/45 pb-4">
             <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[#D6CFC3] px-3.5 py-2 text-xs uppercase tracking-[0.15em] text-[#222222] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:hidden"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[#6B1E2E]/45 px-3.5 py-2 text-xs uppercase tracking-[0.15em] text-[#6B1E2E] transition-colors hover:border-[#6B1E2E] hover:text-[#6B1E2E] lg:hidden"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Filters
@@ -274,7 +274,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                 )}
               </button>
 
-              <p className="text-xs uppercase tracking-[0.15em] text-[#5C5752]">
+              <p className="text-xs uppercase tracking-[0.15em] text-[#6B1E2E]">
                 Showing {filteredProducts.length}{" "}
                 {filteredProducts.length === 1 ? "product" : "products"}
               </p>
@@ -283,7 +283,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
             <div className="flex items-center gap-3">
               <label
                 htmlFor="shop-sort"
-                className="text-xs uppercase tracking-[0.15em] text-[#6E6860]"
+                className="text-xs uppercase tracking-[0.15em] text-[#6B1E2E]"
               >
                 Sort
               </label>
@@ -296,7 +296,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
                     sort: e.target.value as SortOption,
                   })
                 }
-                className="min-h-11 rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3 py-2 text-xs text-[#222222] transition-colors focus:border-[#6B1E2E] focus:outline-none lg:min-h-0"
+                className="min-h-11 rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3 py-2 text-xs text-[#6B1E2E] transition-colors focus:border-[#6B1E2E] focus:outline-none lg:min-h-0"
               >
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -309,7 +309,7 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
 
           {/* Active search indicator */}
           {filters.search.trim() && (
-            <div className="mt-4 flex items-center justify-between border border-[#B08D57]/45 bg-[#F1EADF] px-4 py-2.5 text-xs text-[#222222]">
+            <div className="mt-4 flex items-center justify-between border border-[#6B1E2E]/45 bg-[#F2EADF] px-4 py-2.5 text-xs text-[#6B1E2E]">
               <span>
                 Search results for{" "}
                 <strong className="font-medium">&ldquo;{filters.search.trim()}&rdquo;</strong>
@@ -333,17 +333,17 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
               ))}
             </div>
           ) : (
-            <div className="mt-12 border border-[#E5DFD5] px-6 py-16 text-center">
-              <p className="font-serif text-2xl font-normal text-[#222222]">
+            <div className="mt-12 border border-[#6B1E2E] px-6 py-16 text-center">
+              <p className="font-serif text-2xl font-normal text-[#6B1E2E]">
                 No pieces match these filters
               </p>
-              <p className="mt-2 text-sm text-[#5C5752]">
+              <p className="mt-2 text-sm text-[#6B1E2E]">
                 Try removing one or more filters to view the full collection.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[#6B1E2E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] lg:min-h-0"
               >
                 Clear filters
               </button>
@@ -356,18 +356,18 @@ export default function ShopCatalog({ products }: ShopCatalogProps) {
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#222222]/40"
+            className="fixed inset-0 bg-[#6B1E2E]/40"
             onClick={() => setMobileFiltersOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-[#E5DFD5] bg-[#FAF7F2] p-6">
-            <div className="mb-6 flex items-center justify-between border-b border-[#B08D57]/45 pb-4">
-              <span className="font-serif text-xl text-[#222222]">Filters</span>
+          <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-[#6B1E2E] bg-[#F2EADF] p-6">
+            <div className="mb-6 flex items-center justify-between border-b border-[#6B1E2E]/45 pb-4">
+              <span className="font-serif text-xl text-[#6B1E2E]">Filters</span>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="flex h-11 w-11 items-center justify-center text-[#222222] hover:text-[#6B1E2E]"
+                className="flex h-11 w-11 items-center justify-center text-[#6B1E2E] hover:text-[#6B1E2E]"
               >
                 <X className="h-5 w-5" strokeWidth={1.5} />
               </button>

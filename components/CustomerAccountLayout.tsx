@@ -39,22 +39,22 @@ export default async function CustomerAccountLayout({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
       <div className="grid min-w-0 gap-7 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-        <aside className="h-fit min-w-0 border border-[#B08D57]/45 bg-[#F1EADF] p-4 sm:p-5">
+        <aside className="h-fit min-w-0 border border-[#6B1E2E]/45 bg-[#F2EADF] p-4 sm:p-5">
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6B1E2E] font-serif text-lg text-[#FAF7F2]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6B1E2E] font-serif text-lg text-[#F2EADF]"
             >
               {initials}
             </div>
-            <p className="min-w-0 break-words font-serif text-lg text-[#222222]">
+            <p className="min-w-0 break-words font-serif text-lg text-[#6B1E2E]">
               {fullName}
             </p>
           </div>
 
           <nav
             aria-label="My account"
-            className="mt-4 flex gap-1 overflow-x-auto border-t border-[#B08D57]/35 pt-3 lg:flex-col lg:overflow-visible"
+            className="mt-4 flex gap-1 overflow-x-auto border-t border-[#6B1E2E]/35 pt-3 lg:flex-col lg:overflow-visible"
           >
             {ACCOUNT_LINKS.map((link) => {
               const isActive = link.key === active;
@@ -65,8 +65,8 @@ export default async function CustomerAccountLayout({
                   aria-current={isActive ? "page" : undefined}
                   className={`flex min-h-11 shrink-0 items-center px-3 text-sm transition-colors lg:w-full ${
                     isActive
-                      ? "bg-[#6B1E2E] text-[#FAF7F2]"
-                      : "text-[#222222] hover:bg-[#FAF7F2] hover:text-[#6B1E2E]"
+                      ? "bg-[#6B1E2E] text-[#F2EADF]"
+                      : "text-[#6B1E2E] hover:bg-[#F2EADF] hover:text-[#6B1E2E]"
                   }`}
                 >
                   {link.label}
@@ -75,7 +75,7 @@ export default async function CustomerAccountLayout({
             })}
             <LogoutButton
               label="Logout"
-              className="min-h-11 shrink-0 px-3 text-left text-sm text-[#222222] transition-colors hover:bg-[#FAF7F2] hover:text-[#6B1E2E] lg:w-full"
+              className="min-h-11 shrink-0 px-3 text-left text-sm text-[#6B1E2E] transition-colors hover:bg-[#F2EADF] hover:text-[#6B1E2E] lg:w-full"
             />
           </nav>
         </aside>

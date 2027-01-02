@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 const inputClass =
-  "mt-2 min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none transition-colors focus:border-[#6B1E2E]";
+  "mt-2 min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none transition-colors focus:border-[#6B1E2E]";
 
 export default function PasswordChangeForm({ email }: { email: string }) {
   const [isChanging, setIsChanging] = useState(false);
@@ -77,13 +77,13 @@ export default function PasswordChangeForm({ email }: { email: string }) {
   }
 
   return (
-    <section className="mt-7 border-t border-[#B08D57]/45 pt-6">
+    <section className="mt-7 border-t border-[#6B1E2E]/45 pt-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+          <h2 className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
             Password
           </h2>
-          <p className="mt-2 text-sm tracking-[0.18em] text-[#222222]">
+          <p className="mt-2 text-sm tracking-[0.18em] text-[#6B1E2E]">
             ••••••••
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function PasswordChangeForm({ email }: { email: string }) {
       </div>
 
       {successMessage && (
-        <p role="status" className="mt-4 text-sm text-green-800">
+        <p role="status" className="mt-4 text-sm text-maroon">
           {successMessage}
         </p>
       )}
@@ -110,7 +110,7 @@ export default function PasswordChangeForm({ email }: { email: string }) {
       {isChanging && (
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
               Current password
             </span>
             <input
@@ -123,7 +123,7 @@ export default function PasswordChangeForm({ email }: { email: string }) {
             />
           </label>
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
               New password
             </span>
             <input
@@ -137,7 +137,7 @@ export default function PasswordChangeForm({ email }: { email: string }) {
             />
           </label>
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
               Confirm new password
             </span>
             <input
@@ -151,7 +151,7 @@ export default function PasswordChangeForm({ email }: { email: string }) {
             />
           </label>
           {errorMessage && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm text-maroon">
               {errorMessage}
             </p>
           )}
@@ -159,7 +159,7 @@ export default function PasswordChangeForm({ email }: { email: string }) {
             <button
               type="submit"
               disabled={isSaving}
-              className="min-h-11 rounded-[2px] bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:opacity-60"
+              className="min-h-11 rounded-md bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:opacity-60"
             >
               {isSaving ? "Saving..." : "Save"}
             </button>
@@ -167,7 +167,7 @@ export default function PasswordChangeForm({ email }: { email: string }) {
               type="button"
               onClick={cancelChange}
               disabled={isSaving}
-              className="min-h-11 rounded-[2px] border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] disabled:opacity-60"
+              className="min-h-11 rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E] disabled:opacity-60"
             >
               Cancel
             </button>

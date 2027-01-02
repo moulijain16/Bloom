@@ -56,26 +56,26 @@ export default function FaqPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6E6860]"
+        className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6B1E2E]"
       >
         <Link href="/" className="transition-colors hover:text-[#6B1E2E]">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-        <span className="text-[#222222]">FAQ</span>
+        <span className="text-[#6B1E2E]">FAQ</span>
       </nav>
-      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+      <h1 className="mt-5 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
         Frequently asked questions
       </h1>
-      <div className="mt-8 max-w-4xl divide-y divide-[#B08D57]/45 border-y border-[#B08D57]/45">
+      <div className="mt-8 max-w-4xl divide-y divide-[#6B1E2E]/45 border-y border-[#6B1E2E]/45">
         {questions.map(({ question, answer }, index) => (
           <details
             key={question}
             className={`group px-5 py-5 sm:px-8 ${
-              index % 2 === 1 ? "bg-[#F1EADF]" : ""
+              index % 2 === 1 ? "bg-[#F2EADF]" : ""
             }`}
           >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center font-serif text-lg text-[#222222] marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6B1E2E] lg:block lg:min-h-0">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center font-serif text-lg text-[#6B1E2E] marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6B1E2E] lg:block lg:min-h-0">
               <span className="flex items-center justify-between gap-4">
                 {question}
                 <span
@@ -86,7 +86,7 @@ export default function FaqPage() {
                 </span>
               </span>
             </summary>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5C5752]">
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#6B1E2E]">
               {answer}
             </p>
           </details>

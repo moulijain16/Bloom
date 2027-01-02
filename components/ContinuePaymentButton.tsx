@@ -170,12 +170,12 @@ export default function ContinuePaymentButton({
         type="button"
         onClick={continuePayment}
         disabled={isOpening}
-        className="min-h-11 rounded-[2px] border border-[#6B1E2E] px-4 text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E] hover:text-[#FAF7F2] disabled:opacity-60"
+        className="min-h-11 rounded-md border border-[#6B1E2E] px-4 text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E] hover:text-[#F2EADF] disabled:opacity-60"
       >
         {isOpening ? "Opening..." : "Continue payment"}
       </button>
       {errorMessage && (
-        <p role="alert" className="mt-2 max-w-xs text-xs text-red-700">
+        <p role="alert" className="mt-2 max-w-xs text-xs text-maroon">
           {errorMessage}
         </p>
       )}

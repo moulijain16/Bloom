@@ -18,7 +18,7 @@ type ExchangePreference = {
 };
 
 const fieldClass =
-  "mt-2 min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none focus:border-[#6B1E2E]";
+  "mt-2 min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none focus:border-[#6B1E2E]";
 
 export default function CustomerOrderActions({
   orderNumber,
@@ -163,8 +163,8 @@ export default function CustomerOrderActions({
   return (
     <div className="mt-8 space-y-5">
       {status === "placed" || status === "packed" ? (
-        <section className="border border-[#B08D57]/45 bg-[#F1EADF] p-5">
-          <h2 className="font-serif text-xl text-[#222222]">Cancel order</h2>
+        <section className="border border-[#6B1E2E]/45 bg-[#F2EADF] p-5">
+          <h2 className="font-serif text-xl text-[#6B1E2E]">Cancel order</h2>
           {!showCancelForm ? (
             <button
               type="button"
@@ -172,14 +172,14 @@ export default function CustomerOrderActions({
                 setErrorMessage("");
                 setShowCancelForm(true);
               }}
-              className="mt-3 min-h-11 rounded-[2px] border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E]"
+              className="mt-3 min-h-11 rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E]"
             >
               Cancel order
             </button>
           ) : (
             <form onSubmit={submitCancellation} className="mt-4 space-y-4">
               <label className="block">
-                <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+                <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
                   Reason for cancellation
                 </span>
                 <textarea
@@ -196,14 +196,14 @@ export default function CustomerOrderActions({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="min-h-11 rounded-[2px] bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] disabled:opacity-60"
+                  className="min-h-11 rounded-md bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2EADF] disabled:opacity-60"
                 >
                   {isSaving ? "Cancelling..." : "Confirm cancellation"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowCancelForm(false)}
-                  className="min-h-11 rounded-[2px] border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E]"
+                  className="min-h-11 rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E]"
                 >
                   Keep order
                 </button>
@@ -212,28 +212,28 @@ export default function CustomerOrderActions({
           )}
         </section>
       ) : status === "shipped" || status === "delivered" ? (
-        <p className="border border-[#B08D57]/45 bg-[#F1EADF] px-5 py-4 text-sm text-[#5C5752]">
+        <p className="border border-[#6B1E2E]/45 bg-[#F2EADF] px-5 py-4 text-sm text-[#6B1E2E]">
           Cancellation is no longer available. You can return this order after
           delivery.
         </p>
       ) : null}
 
       {status === "delivered" && (
-        <section className="border border-[#B08D57]/45 bg-[#F1EADF] p-5">
-          <h2 className="font-serif text-xl text-[#222222]">
+        <section className="border border-[#6B1E2E]/45 bg-[#F2EADF] p-5">
+          <h2 className="font-serif text-xl text-[#6B1E2E]">
             Return or exchange
           </h2>
           {canReturn ? (
             showReturnForm ? (
               <form onSubmit={submitReturnRequest} className="mt-4 space-y-5">
                 <fieldset className="space-y-2">
-                  <legend className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+                  <legend className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
                     Request type
                   </legend>
                   {(["return", "exchange"] as const).map((type) => (
                     <label
                       key={type}
-                      className="flex min-h-11 items-center gap-3 text-sm text-[#5C5752]"
+                      className="flex min-h-11 items-center gap-3 text-sm text-[#6B1E2E]"
                     >
                       <input
                         type="radio"
@@ -249,7 +249,7 @@ export default function CustomerOrderActions({
                 </fieldset>
 
                 <fieldset className="space-y-3">
-                  <legend className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+                  <legend className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
                     Choose items
                   </legend>
                   {items.map((item) => {
@@ -262,9 +262,9 @@ export default function CustomerOrderActions({
                     return (
                       <div
                         key={item.id}
-                        className="border border-[#B08D57]/35 bg-[#FAF7F2] p-3"
+                        className="border border-[#6B1E2E]/35 bg-[#F2EADF] p-3"
                       >
-                        <label className="flex min-h-11 items-start gap-3 text-sm text-[#222222]">
+                        <label className="flex min-h-11 items-start gap-3 text-sm text-[#6B1E2E]">
                           <input
                             type="checkbox"
                             checked={selected}
@@ -276,7 +276,7 @@ export default function CustomerOrderActions({
                             {item.name} · {item.size} · {item.color} · Qty{" "}
                             {item.quantity}
                             {alreadyRequested && (
-                              <span className="block text-xs text-[#6E6860]">
+                              <span className="block text-xs text-[#6B1E2E]">
                                 A request has already been submitted for this
                                 item.
                               </span>
@@ -286,7 +286,7 @@ export default function CustomerOrderActions({
                         {requestType === "exchange" && selected && (
                           <div className="mt-3 grid gap-3 sm:grid-cols-2">
                             <label>
-                              <span className="text-xs text-[#5C5752]">
+                              <span className="text-xs text-[#6B1E2E]">
                                 New size
                               </span>
                               <input
@@ -305,7 +305,7 @@ export default function CustomerOrderActions({
                               />
                             </label>
                             <label>
-                              <span className="text-xs text-[#5C5752]">
+                              <span className="text-xs text-[#6B1E2E]">
                                 New color
                               </span>
                               <input
@@ -331,7 +331,7 @@ export default function CustomerOrderActions({
                 </fieldset>
 
                 <label className="block">
-                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
                     Reason
                   </span>
                   <textarea
@@ -344,7 +344,7 @@ export default function CustomerOrderActions({
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
                     Details
                   </span>
                   <textarea
@@ -357,7 +357,7 @@ export default function CustomerOrderActions({
                 </label>
                 {requestType === "return" && paymentMethod === "cod" && (
                   <label className="block">
-                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]">
+                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]">
                       UPI ID for refund
                     </span>
                     <input
@@ -373,14 +373,14 @@ export default function CustomerOrderActions({
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="min-h-11 rounded-[2px] bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] disabled:opacity-60"
+                    className="min-h-11 rounded-md bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2EADF] disabled:opacity-60"
                   >
                     {isSaving ? "Submitting..." : "Submit request"}
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowReturnForm(false)}
-                    className="min-h-11 rounded-[2px] border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E]"
+                    className="min-h-11 rounded-md border border-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#6B1E2E]"
                   >
                     Cancel
                   </button>
@@ -393,13 +393,13 @@ export default function CustomerOrderActions({
                   setErrorMessage("");
                   setShowReturnForm(true);
                 }}
-                className="mt-3 min-h-11 rounded-[2px] bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2]"
+                className="mt-3 min-h-11 rounded-md bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2EADF]"
               >
                 Return or exchange
               </button>
             )
           ) : (
-            <p className="mt-2 text-sm text-[#5C5752]">
+            <p className="mt-2 text-sm text-[#6B1E2E]">
               Return window closed
             </p>
           )}
@@ -407,12 +407,12 @@ export default function CustomerOrderActions({
       )}
 
       {successMessage && (
-        <p role="status" className="text-sm text-green-800">
+        <p role="status" className="text-sm text-maroon">
           {successMessage}
         </p>
       )}
       {errorMessage && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-maroon">
           {errorMessage}
         </p>
       )}

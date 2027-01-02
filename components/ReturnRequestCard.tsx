@@ -17,7 +17,7 @@ export default function ReturnRequestCard({
   admin?: boolean;
 }) {
   return (
-    <article className="border border-[#B08D57]/45 bg-[#F1EADF] p-5 sm:p-6">
+    <article className="border border-[#6B1E2E]/45 bg-[#F2EADF] p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           {admin ? (
@@ -36,38 +36,38 @@ export default function ReturnRequestCard({
             </Link>
           )}
           {admin && (
-            <p className="mt-1 text-sm text-[#222222]">{request.customerName}</p>
+            <p className="mt-1 text-sm text-[#6B1E2E]">{request.customerName}</p>
           )}
         </div>
-        <span className="text-xs uppercase tracking-[0.12em] text-[#5C5752]">
+        <span className="text-xs uppercase tracking-[0.12em] text-[#6B1E2E]">
           {request.type}
         </span>
       </div>
 
       <div className="mt-4">
-        <p className="text-sm font-medium text-[#222222]">
+        <p className="text-sm font-medium text-[#6B1E2E]">
           {request.itemName}
         </p>
-        <p className="mt-1 text-xs text-[#5C5752]">
+        <p className="mt-1 text-xs text-[#6B1E2E]">
           Size: {request.itemSize} · Color: {request.itemColor} · Qty:{" "}
           {request.quantity} · {priceFormatter.format(request.lineTotal)}
         </p>
       </div>
 
-      <dl className="mt-4 space-y-2 text-sm text-[#5C5752]">
+      <dl className="mt-4 space-y-2 text-sm text-[#6B1E2E]">
         <div>
-          <dt className="font-medium text-[#222222]">Reason</dt>
+          <dt className="font-medium text-[#6B1E2E]">Reason</dt>
           <dd>{request.reason}</dd>
         </div>
         {request.details && (
           <div>
-            <dt className="font-medium text-[#222222]">Details</dt>
+            <dt className="font-medium text-[#6B1E2E]">Details</dt>
             <dd>{request.details}</dd>
           </div>
         )}
         {(request.newSize || request.newColor) && (
           <div>
-            <dt className="font-medium text-[#222222]">Exchange preference</dt>
+            <dt className="font-medium text-[#6B1E2E]">Exchange preference</dt>
             <dd>
               {[request.newSize && `Size: ${request.newSize}`, request.newColor && `Color: ${request.newColor}`]
                 .filter(Boolean)
@@ -77,7 +77,7 @@ export default function ReturnRequestCard({
         )}
         {admin && request.upiId && (
           <div>
-            <dt className="font-medium text-[#222222]">Refund UPI ID</dt>
+            <dt className="font-medium text-[#6B1E2E]">Refund UPI ID</dt>
             <dd>{request.upiId}</dd>
           </div>
         )}

@@ -148,7 +148,7 @@ export default function SignupForm() {
   }
 
   const inputClass =
-    "mt-2 min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none transition-colors focus:border-[#6B1E2E]";
+    "mt-2 min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none transition-colors focus:border-[#6B1E2E]";
 
   function renderTextField(
     field: TextSignupField,
@@ -166,7 +166,7 @@ export default function SignupForm() {
   ) {
     const error = errors[field];
     const fieldId = `signup-${field}`;
-    const className = `${inputClass} ${error ? "border-red-600" : ""}`;
+    const className = `${inputClass} ${error ? "border-maroon" : ""}`;
     const sharedProps = {
       id: fieldId,
       name: field,
@@ -188,7 +188,7 @@ export default function SignupForm() {
       <div className={options.wide ? "md:col-span-2" : undefined}>
         <label
           htmlFor={fieldId}
-          className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]"
+          className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]"
         >
           {label}
           {options.required ? "*" : ""}
@@ -208,7 +208,7 @@ export default function SignupForm() {
           />
         )}
         {error && (
-          <p id={`${fieldId}-error`} className="mt-1.5 text-xs text-red-700">
+          <p id={`${fieldId}-error`} className="mt-1.5 text-xs text-maroon">
             {error}
           </p>
         )}
@@ -222,14 +222,14 @@ export default function SignupForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-6">
       {formError && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-maroon">
           {formError}
         </p>
       )}
       {successMessage && (
         <p
           role="status"
-          className="border border-[#B08D57]/50 bg-[#F1EADF] px-4 py-3 text-sm text-[#5C5752]"
+          className="border border-[#6B1E2E]/50 bg-[#F2EADF] px-4 py-3 text-sm text-[#6B1E2E]"
         >
           {successMessage}
         </p>
@@ -287,7 +287,7 @@ export default function SignupForm() {
         <div>
           <label
             htmlFor="signup-state"
-            className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]"
+            className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]"
           >
             State
           </label>
@@ -298,7 +298,7 @@ export default function SignupForm() {
             onChange={(event) => updateField("state", event.target.value)}
             aria-invalid={Boolean(stateError)}
             aria-describedby={stateError ? "signup-state-error" : undefined}
-            className={`${inputClass} ${stateError ? "border-red-600" : ""}`}
+            className={`${inputClass} ${stateError ? "border-maroon" : ""}`}
           >
             <option value="">Select a state or union territory</option>
             {INDIAN_STATES_AND_TERRITORIES.map((state) => (
@@ -308,7 +308,7 @@ export default function SignupForm() {
             ))}
           </select>
           {stateError && (
-            <p id="signup-state-error" className="mt-1.5 text-xs text-red-700">
+            <p id="signup-state-error" className="mt-1.5 text-xs text-maroon">
               {stateError}
             </p>
           )}
@@ -316,7 +316,7 @@ export default function SignupForm() {
       </div>
 
       <div>
-        <label className="flex items-start gap-3 text-sm leading-relaxed text-[#5C5752]">
+        <label className="flex items-start gap-3 text-sm leading-relaxed text-[#6B1E2E]">
           <input
             type="checkbox"
             checked={values.acceptedTerms}
@@ -339,7 +339,7 @@ export default function SignupForm() {
           </span>
         </label>
         {termsError && (
-          <p id="signup-terms-error" className="mt-1.5 text-xs text-red-700">
+          <p id="signup-terms-error" className="mt-1.5 text-xs text-maroon">
             {termsError}
           </p>
         )}
@@ -348,11 +348,11 @@ export default function SignupForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="min-h-11 w-full rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-70 lg:min-h-0"
+        className="min-h-11 w-full rounded-md bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-70 lg:min-h-0"
       >
         {isSubmitting ? "Creating account..." : "Create account"}
       </button>
-      <p className="text-center text-sm text-[#5C5752]">
+      <p className="text-center text-sm text-[#6B1E2E]">
         Already have an account?{" "}
         <Link
           href="/login"

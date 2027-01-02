@@ -43,7 +43,7 @@ export default function AdminNavigation() {
           <Link
             key={link.href}
             href={link.href}
-            className="flex min-h-11 items-center px-3 text-sm text-[#222222] transition-colors hover:bg-[#F1EADF] hover:text-[#6B1E2E]"
+            className="flex min-h-11 items-center px-3 text-sm text-[#6B1E2E] transition-colors hover:bg-[#F2EADF] hover:text-[#6B1E2E]"
           >
             {link.label}
           </Link>
@@ -52,7 +52,7 @@ export default function AdminNavigation() {
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="flex min-h-11 w-full items-center px-3 text-left text-sm text-[#222222] transition-colors hover:bg-[#F1EADF] hover:text-[#6B1E2E] disabled:opacity-50"
+          className="flex min-h-11 w-full items-center px-3 text-left text-sm text-[#6B1E2E] transition-colors hover:bg-[#F2EADF] hover:text-[#6B1E2E] disabled:opacity-50"
         >
           {loggingOut ? "Logging out…" : "Log out"}
         </button>
@@ -66,7 +66,7 @@ export default function AdminNavigation() {
           <Link
             key={link.href}
             href={link.href}
-            className="flex min-h-11 shrink-0 items-center border border-[#B08D57]/45 px-3 text-xs text-[#222222] transition-colors hover:bg-[#F1EADF] hover:text-[#6B1E2E]"
+            className="flex min-h-11 shrink-0 items-center border border-[#6B1E2E]/45 px-3 text-xs text-[#6B1E2E] transition-colors hover:bg-[#F2EADF] hover:text-[#6B1E2E]"
           >
             {link.label}
           </Link>
@@ -75,13 +75,13 @@ export default function AdminNavigation() {
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="min-h-11 shrink-0 border border-[#B08D57]/45 px-3 text-xs text-[#222222] transition-colors hover:bg-[#F1EADF] hover:text-[#6B1E2E] disabled:opacity-50"
+          className="min-h-11 shrink-0 border border-[#6B1E2E]/45 px-3 text-xs text-[#6B1E2E] transition-colors hover:bg-[#F2EADF] hover:text-[#6B1E2E] disabled:opacity-50"
         >
           {loggingOut ? "Logging out…" : "Log out"}
         </button>
       </nav>
       {errorMessage && (
-        <p role="alert" className="mt-2 text-xs text-red-700">
+        <p role="alert" className="mt-2 text-xs text-maroon">
           {errorMessage}
         </p>
       )}

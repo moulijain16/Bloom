@@ -20,7 +20,7 @@ export default async function AdminOrderDetailPage({
   if (!order) {
     return (
       <section>
-        <h1 className="font-serif text-3xl text-[#222222]">Order not found</h1>
+        <h1 className="font-serif text-3xl text-[#6B1E2E]">Order not found</h1>
         <Link
           href="/admin/orders"
           className="mt-5 inline-flex min-h-11 items-center text-sm text-[#6B1E2E] underline underline-offset-4"
@@ -51,28 +51,28 @@ export default async function AdminOrderDetailPage({
         orderNumber={order.displayNumber}
         initialStatus={order.status}
       />
-      <section className="mt-8 border border-[#B08D57]/45 bg-[#F1EADF] p-5 sm:p-6">
-        <h2 className="font-serif text-xl text-[#222222]">
+      <section className="mt-8 border border-[#6B1E2E]/45 bg-[#F2EADF] p-5 sm:p-6">
+        <h2 className="font-serif text-xl text-[#6B1E2E]">
           Cancellation and refund
         </h2>
-        <p className="mt-3 text-sm text-[#5C5752]">
+        <p className="mt-3 text-sm text-[#6B1E2E]">
           Refund status:{" "}
-          <span className="font-medium text-[#222222]">
+          <span className="font-medium text-[#6B1E2E]">
             {order.refundStatus}
           </span>
         </p>
         {order.cancellationReason && (
-          <p className="mt-2 text-sm text-[#5C5752]">
+          <p className="mt-2 text-sm text-[#6B1E2E]">
             Cancellation reason: {order.cancellationReason}
           </p>
         )}
       </section>
       <section className="mt-8">
-        <h2 className="font-serif text-2xl text-[#222222]">
+        <h2 className="font-serif text-2xl text-[#6B1E2E]">
           Return and exchange requests
         </h2>
         {(order.returnRequests?.length ?? 0) === 0 ? (
-          <p className="mt-4 border border-[#B08D57]/35 bg-[#F1EADF] px-4 py-5 text-sm text-[#5C5752]">
+          <p className="mt-4 border border-[#6B1E2E]/35 bg-[#F2EADF] px-4 py-5 text-sm text-[#6B1E2E]">
             No return or exchange requests for this order.
           </p>
         ) : (

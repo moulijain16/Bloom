@@ -6,16 +6,16 @@ export default function NotFound() {
       <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
         404 · Page not found
       </p>
-      <h1 className="mt-4 font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+      <h1 className="mt-4 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
         This page has wandered off
       </h1>
-      <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5C5752]">
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-[#6B1E2E]">
         The address may have changed, or there may be nothing here. Let’s take
         you back to Bloom.
       </p>
       <Link
         href="/"
-        className="mt-7 inline-flex min-h-11 items-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] lg:min-h-0"
+        className="mt-7 inline-flex min-h-11 items-center rounded-md bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] lg:min-h-0"
       >
         Back to home
       </Link>

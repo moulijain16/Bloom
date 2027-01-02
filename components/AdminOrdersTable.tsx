@@ -22,7 +22,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-IN", {
 });
 
 const controlClass =
-  "min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3 text-sm text-[#222222] outline-none focus:border-[#6B1E2E]";
+  "min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3 text-sm text-[#6B1E2E] outline-none focus:border-[#6B1E2E]";
 
 function titleCase(value: string) {
   return value[0].toUpperCase() + value.slice(1);
@@ -51,16 +51,16 @@ export default function AdminOrdersTable({
 
   return (
     <section>
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#B08D57]/45 pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#6B1E2E]/45 pb-5">
         <div>
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-[#222222]">
+          <h1 className="font-serif text-3xl font-normal tracking-tight text-[#6B1E2E]">
             Orders
           </h1>
-          <p className="mt-2 text-sm text-[#5C5752]">
+          <p className="mt-2 text-sm text-[#6B1E2E]">
             Review orders and keep their delivery status up to date.
           </p>
         </div>
-        <p className="text-sm text-[#5C5752]">
+        <p className="text-sm text-[#6B1E2E]">
           {filteredOrders.length}{" "}
           {filteredOrders.length === 1 ? "order" : "orders"}
         </p>
@@ -110,15 +110,15 @@ export default function AdminOrdersTable({
       </div>
 
       {filteredOrders.length === 0 ? (
-        <p className="mt-6 border border-[#B08D57]/35 bg-[#F1EADF] px-4 py-6 text-sm text-[#5C5752]">
+        <p className="mt-6 border border-[#6B1E2E]/35 bg-[#F2EADF] px-4 py-6 text-sm text-[#6B1E2E]">
           {orders.length === 0
             ? "No orders have been placed yet."
             : "No orders match those filters."}
         </p>
       ) : (
-        <div className="mt-6 overflow-x-auto border border-[#B08D57]/45">
+        <div className="mt-6 overflow-x-auto border border-[#6B1E2E]/45">
           <table className="w-full min-w-[850px] border-collapse text-left text-sm">
-            <thead className="bg-[#F1EADF] text-xs uppercase tracking-[0.1em] text-[#5C5752]">
+            <thead className="bg-[#F2EADF] text-xs uppercase tracking-[0.1em] text-[#6B1E2E]">
               <tr>
                 <th className="px-4 py-3 font-medium">Order number</th>
                 <th className="px-4 py-3 font-medium">Date</th>
@@ -129,11 +129,11 @@ export default function AdminOrdersTable({
                 <th className="px-4 py-3 font-medium">Order status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#B08D57]/30 bg-[#FAF7F2]">
+            <tbody className="divide-y divide-[#6B1E2E]/30 bg-[#F2EADF]">
               {filteredOrders.map((order) => (
                 <tr
                   key={`${order.displayNumber}-${order.createdAt}`}
-                  className="transition-colors hover:bg-[#F1EADF]/70"
+                  className="transition-colors hover:bg-[#F2EADF]/70"
                 >
                   <td className="px-4 py-4">
                     <Link
@@ -143,24 +143,24 @@ export default function AdminOrdersTable({
                       {order.displayNumber}
                     </Link>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4 text-[#5C5752]">
+                  <td className="whitespace-nowrap px-4 py-4 text-[#6B1E2E]">
                     {dateFormatter.format(new Date(order.createdAt))}
                   </td>
-                  <td className="px-4 py-4 text-[#222222]">
+                  <td className="px-4 py-4 text-[#6B1E2E]">
                     {order.customerName}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4 text-[#222222]">
+                  <td className="whitespace-nowrap px-4 py-4 text-[#6B1E2E]">
                     {priceFormatter.format(order.total)}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4 text-[#5C5752]">
+                  <td className="whitespace-nowrap px-4 py-4 text-[#6B1E2E]">
                     {order.paymentMethod === "cod"
                       ? "Cash on delivery"
                       : "Razorpay"}
                   </td>
-                  <td className="px-4 py-4 text-[#5C5752]">
+                  <td className="px-4 py-4 text-[#6B1E2E]">
                     {titleCase(order.paymentStatus)}
                   </td>
-                  <td className="px-4 py-4 text-[#5C5752]">
+                  <td className="px-4 py-4 text-[#6B1E2E]">
                     {titleCase(order.status)}
                   </td>
                 </tr>

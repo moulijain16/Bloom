@@ -87,12 +87,12 @@ export default function AdminReturnStatusButton({
         type="button"
         onClick={advanceStatus}
         disabled={isSaving}
-        className="min-h-11 rounded-[2px] border border-[#6B1E2E] px-4 text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5 disabled:opacity-60"
+        className="min-h-11 rounded-md border border-[#6B1E2E] px-4 text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E] transition-colors hover:bg-[#6B1E2E]/5 disabled:opacity-60"
       >
         {isSaving ? "Updating..." : `Mark ${statusLabel(nextStatus)}`}
       </button>
       {errorMessage && (
-        <p role="alert" className="mt-2 text-xs text-red-700">
+        <p role="alert" className="mt-2 text-xs text-maroon">
           {errorMessage}
         </p>
       )}

@@ -60,15 +60,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
           Unavailable
         </p>
-        <h1 className="mt-3 font-serif text-3xl font-normal text-[#222222] sm:text-4xl">
+        <h1 className="mt-3 font-serif text-3xl font-normal text-[#6B1E2E] sm:text-4xl">
           Piece not found
         </h1>
-        <p className="mt-3 text-sm text-[#5C5752]">
+        <p className="mt-3 text-sm text-[#6B1E2E]">
           The piece you are looking for is no longer available in this edition.
         </p>
         <Link
           href="/shop"
-          className="mt-7 inline-flex items-center justify-center rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+          className="mt-7 inline-flex items-center justify-center rounded-md bg-[#6B1E2E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623]"
         >
           Back to shop
         </Link>
@@ -148,13 +148,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <ProductDetailView product={rawProduct} reviews={reviews} />
 
       {/* You may also like */}
-      <section className="border-t border-[#B08D57]/45 bg-[#F1EADF] py-16 sm:py-20">
+      <section className="border-t border-[#6B1E2E]/45 bg-[#F2EADF] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="border-b border-[#B08D57]/45 pb-5">
+          <div className="border-b border-[#6B1E2E]/45 pb-5">
             <p className="text-xs uppercase tracking-[0.2em] text-[#6B1E2E]">
               Curated Pairing
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#222222]">
+            <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#6B1E2E]">
               You may also like
             </h2>
           </div>

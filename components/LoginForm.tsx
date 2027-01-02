@@ -42,19 +42,19 @@ export default function LoginForm() {
   }
 
   const inputClass =
-    "mt-2 min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3.5 py-3 text-sm text-[#222222] outline-none transition-colors focus:border-[#6B1E2E]";
+    "mt-2 min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3.5 py-3 text-sm text-[#6B1E2E] outline-none transition-colors focus:border-[#6B1E2E]";
 
   return (
     <form onSubmit={handleSubmit} className="mt-7 space-y-5">
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-maroon">
           {error}
         </p>
       )}
       <div>
         <label
           htmlFor="login-email"
-          className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]"
+          className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]"
         >
           Email
         </label>
@@ -72,7 +72,7 @@ export default function LoginForm() {
       <div>
         <label
           htmlFor="login-password"
-          className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C5752]"
+          className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B1E2E]"
         >
           Password
         </label>
@@ -90,11 +90,11 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="min-h-11 w-full rounded-[2px] bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-70 lg:min-h-0"
+        className="min-h-11 w-full rounded-md bg-[#6B1E2E] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-70 lg:min-h-0"
       >
         {isSubmitting ? "Signing in..." : "Log in"}
       </button>
-      <p className="text-center text-sm text-[#5C5752]">
+      <p className="text-center text-sm text-[#6B1E2E]">
         New to Bloom?{" "}
         <Link
           href="/signup"

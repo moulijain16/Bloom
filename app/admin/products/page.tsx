@@ -20,18 +20,18 @@ export default async function AdminProductsPage({
   const { saved } = await searchParams;
   return (
     <section>
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#B08D57]/45 pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#6B1E2E]/45 pb-5">
         <div>
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-[#222222]">
+          <h1 className="font-serif text-3xl font-normal tracking-tight text-[#6B1E2E]">
             Products
           </h1>
-          <p className="mt-2 text-sm text-[#5C5752]">
+          <p className="mt-2 text-sm text-[#6B1E2E]">
             Add, edit, and manage the Bloom collection.
           </p>
         </div>
         <Link
           href="/admin/products/new"
-          className="inline-flex min-h-11 items-center justify-center bg-[#6B1E2E] px-5 text-xs uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623]"
+          className="inline-flex min-h-11 items-center justify-center bg-[#6B1E2E] px-5 text-xs uppercase tracking-[0.14em] text-[#F2EADF] transition-colors hover:bg-[#541623]"
         >
           Add product
         </Link>

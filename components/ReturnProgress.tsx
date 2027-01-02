@@ -32,7 +32,7 @@ export default function ReturnProgress({
 
   return (
     <div className="relative mt-5" aria-label={`Request status: ${statusLabel(status)}`}>
-      <div className="absolute left-[12.5%] right-[12.5%] top-2.5 h-px bg-[#D6CFC3]" />
+      <div className="absolute left-[12.5%] right-[12.5%] top-2.5 h-px bg-[#F2EADF]" />
       <div
         className="absolute left-[12.5%] top-2.5 h-px bg-[#6B1E2E]"
         style={{ width: progressWidth }}
@@ -47,12 +47,12 @@ export default function ReturnProgress({
               className={`z-10 h-5 w-5 rounded-full border-2 ${
                 index <= currentStep
                   ? "border-[#6B1E2E] bg-[#6B1E2E]"
-                  : "border-[#B9B1A6] bg-[#F1EADF]"
+                  : "border-[#6B1E2E] bg-[#F2EADF]"
               }`}
             />
             <span
               className={`text-[9px] leading-tight sm:text-[10px] ${
-                index <= currentStep ? "text-[#6B1E2E]" : "text-[#6E6860]"
+                index <= currentStep ? "text-[#6B1E2E]" : "text-[#6B1E2E]"
               }`}
             >
               {statusLabel(step)}

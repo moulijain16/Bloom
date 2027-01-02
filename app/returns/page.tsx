@@ -8,15 +8,15 @@ export default async function ReturnsPage() {
   return (
     <CustomerAccountLayout active="returns">
       <section>
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-[#222222] sm:text-4xl">
+        <h1 className="font-serif text-3xl font-normal tracking-tight text-[#6B1E2E] sm:text-4xl">
           Return Requests
         </h1>
         {requests.length === 0 ? (
-          <div className="mt-6 border border-[#B08D57]/45 bg-[#F1EADF] p-6">
-            <p className="font-serif text-xl text-[#222222]">
+          <div className="mt-6 border border-[#6B1E2E]/45 bg-[#F2EADF] p-6">
+            <p className="font-serif text-xl text-[#6B1E2E]">
               No return or exchange requests
             </p>
-            <p className="mt-2 text-sm text-[#5C5752]">
+            <p className="mt-2 text-sm text-[#6B1E2E]">
               Requests for delivered orders will appear here.
             </p>
           </div>

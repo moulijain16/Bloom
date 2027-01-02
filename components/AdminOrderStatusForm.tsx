@@ -9,7 +9,7 @@ import {
 } from "@/data/orderView";
 
 const controlClass =
-  "min-h-11 w-full rounded-[2px] border border-[#D6CFC3] bg-[#FAF7F2] px-3 text-sm text-[#222222] outline-none focus:border-[#6B1E2E]";
+  "min-h-11 w-full rounded-md border border-[#6B1E2E]/45 bg-[#F2EADF] px-3 text-sm text-[#6B1E2E] outline-none focus:border-[#6B1E2E]";
 
 function titleCase(value: string) {
   return value[0].toUpperCase() + value.slice(1);
@@ -72,9 +72,9 @@ export default function AdminOrderStatusForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-8 border border-[#B08D57]/45 bg-[#F1EADF] p-5 sm:p-6"
+      className="mt-8 border border-[#6B1E2E]/45 bg-[#F2EADF] p-5 sm:p-6"
     >
-      <h2 className="font-serif text-xl text-[#222222]">Update order status</h2>
+      <h2 className="font-serif text-xl text-[#6B1E2E]">Update order status</h2>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
         <label className="min-w-0 flex-1">
           <span className="sr-only">Order status</span>
@@ -97,18 +97,18 @@ export default function AdminOrderStatusForm({
         <button
           type="submit"
           disabled={isSaving}
-          className="min-h-11 rounded-[2px] bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-60"
+          className="min-h-11 rounded-md bg-[#6B1E2E] px-5 text-xs font-medium uppercase tracking-[0.14em] text-[#F2EADF] transition-colors hover:bg-[#541623] disabled:cursor-wait disabled:opacity-60"
         >
           {isSaving ? "Updating..." : "Update status"}
         </button>
       </div>
       {message && (
-        <p role="status" className="mt-3 text-sm text-green-800">
+        <p role="status" className="mt-3 text-sm text-maroon">
           {message}
         </p>
       )}
       {errorMessage && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
+        <p role="alert" className="mt-3 text-sm text-maroon">
           {errorMessage}
         </p>
       )}

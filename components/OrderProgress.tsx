@@ -9,7 +9,7 @@ export default function OrderProgress({
 }) {
   if (status === "cancelled") {
     return (
-      <p className="mt-5 inline-flex min-h-11 items-center rounded-[2px] bg-[#6B1E2E]/10 px-4 text-sm font-medium text-[#6B1E2E]">
+      <p className="mt-5 inline-flex min-h-11 items-center rounded-md bg-[#6B1E2E]/10 px-4 text-sm font-medium text-[#6B1E2E]">
         Cancelled
       </p>
     );
@@ -20,7 +20,7 @@ export default function OrderProgress({
 
   return (
     <div className="relative mt-6" aria-label={`Order progress: ${status}`}>
-      <div className="absolute left-[12.5%] right-[12.5%] top-2.5 h-px bg-[#D6CFC3]" />
+      <div className="absolute left-[12.5%] right-[12.5%] top-2.5 h-px bg-[#F2EADF]" />
       <div
         className="absolute left-[12.5%] top-2.5 h-px bg-[#6B1E2E]"
         style={{ width: progressWidth }}
@@ -37,12 +37,12 @@ export default function OrderProgress({
                 className={`z-10 h-5 w-5 rounded-full border-2 ${
                   complete
                     ? "border-[#6B1E2E] bg-[#6B1E2E]"
-                    : "border-[#B9B1A6] bg-[#F1EADF]"
+                    : "border-[#6B1E2E] bg-[#F2EADF]"
                 }`}
               />
               <span
                 className={`text-[10px] uppercase tracking-[0.08em] sm:text-xs ${
-                  complete ? "text-[#6B1E2E]" : "text-[#6E6860]"
+                  complete ? "text-[#6B1E2E]" : "text-[#6B1E2E]"
                 }`}
               >
                 {step[0].toUpperCase() + step.slice(1)}

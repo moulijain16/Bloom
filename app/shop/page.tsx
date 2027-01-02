@@ -16,7 +16,7 @@ export default async function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-[#5C5752] sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-[#6B1E2E] sm:px-6 lg:px-10">
           Loading collection...
         </div>
       }

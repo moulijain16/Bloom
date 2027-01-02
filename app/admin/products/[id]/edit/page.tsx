@@ -30,7 +30,7 @@ export default async function EditAdminProductPage({
         >
           ← Products
         </Link>
-        <h1 className="mt-4 font-serif text-3xl font-normal text-[#222222]">
+        <h1 className="mt-4 font-serif text-3xl font-normal text-[#6B1E2E]">
           Edit product
         </h1>
       </div>
